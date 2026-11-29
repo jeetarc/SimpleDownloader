@@ -9,8 +9,10 @@ package com.jeetarc.simpledownloader;
 import android.net.Uri;
 import android.provider.MediaStore;
 import com.jeetarc.simpledownloader.util.TypeResolver;
+
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 
@@ -244,9 +246,10 @@ public final class DownloadRequest {
 		public Builder setChecksum(String algorithm, String checksum) {
 			if (algorithm == null || algorithm.trim().isEmpty()) throw new IllegalArgumentException("setChecksum(String, String): algorithm cannot be null or empty. Use SHA-256, SHA-1 or MD5.");
 			if (checksum == null || checksum.trim().isEmpty()) throw new IllegalArgumentException("setChecksum(String, String): checksum cannot be null or empty.");
-			checksumAlgorithm = algorithm.trim();
-			checksumValue = checksum.trim().toLowerCase(java.util.Locale.US);
-			return this;
+			String hash = checksum.contains(":") ? checksum.substring(checksum.indexOf(":") + 1) : checksum;
+            checksumAlgorithm = algorithm.trim();
+            checksumValue = hash.trim().toLowerCase(Locale.US);
+            return this;
 		}
 		
 		public Builder setPriority(Priority priority) {
@@ -428,7 +431,7 @@ public final class DownloadRequest {
 	}
 	
 	private static String createTimeBasedName() {
-		java.text.SimpleDateFormat format = new java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.US);
+		java.text.SimpleDateFormat format = new java.text.SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US);
 		return format.format(new java.util.Date());
 	}
 	
