@@ -31,8 +31,8 @@ import okhttp3.OkHttpClient;
 * The DownloaderRegistry handles the rules that apply across instances, along with global slot limits, adaptive concurrency, and the shared database.
 */
 public class SimpleDownloader {
-    public static final String VERSION = "1.0.2";
-
+    public static final String VERSION = BuildConfig.LIBRARY_VERSION;
+    
     public static final int NETWORK_TYPE_NONE = NetworkManager.NETWORK_TYPE_NONE;
     public static final int NETWORK_TYPE_UNKNOWN = NetworkManager.NETWORK_TYPE_UNKNOWN;
     public static final int NETWORK_TYPE_WIFI = NetworkManager.NETWORK_TYPE_WIFI;
