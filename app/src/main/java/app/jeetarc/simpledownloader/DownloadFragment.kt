@@ -30,6 +30,8 @@ import com.jeetarc.simpledownloader.DownloadRequest
 import com.jeetarc.simpledownloader.FileName
 
 import app.jeetarc.simpledownloader.databinding.DownloadFragmentBinding
+import com.jeetarc.simpledownloader.SimpleDownloader
+
 
 class DownloadFragment : Fragment() {
 	private lateinit var binding: DownloadFragmentBinding
@@ -94,6 +96,8 @@ class DownloadFragment : Fragment() {
 	}
 	
 	private fun setupUi() {
+        binding.txtVersion.text = "SimpleDownloader: v${SimpleDownloader.VERSION}"
+        
 		binding.linearUrl1.background = createRoundedBackground()
 		binding.linearUrl2.background = createRoundedBackground()
 		binding.linearUrl3.background = createRoundedBackground()
@@ -165,13 +169,14 @@ class DownloadFragment : Fragment() {
 	private fun startDownload() {
 		val inputUrl = binding.txtInputUrl.text.toString().trim()
 		val inputHeaders = binding.txtInputHeaders.text.toString().trim()
+        val inputChecksum = binding.txtInputChecksum.text.toString().trim()
 		
 		if (inputUrl.isEmpty()) {
 			App.showToast("Enter a URL to start download")
 			return
 		}
 		
-		val requestBuilder = DownloadRequest.builder().setFileUrl(inputUrl)
+		val reqBuilder = DownloadRequest.builder().setFileUrl(inputUrl)
 		
 		if (STORAGE_MEDIA_STORE) {
 			if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
@@ -179,7 +184,7 @@ class DownloadFragment : Fragment() {
 				return
 			}
 			
-			requestBuilder.setOutput(MediaStore.Downloads.EXTERNAL_CONTENT_URI, FileName.AUTO)
+			reqBuilder.setOutput(MediaStore.Downloads.EXTERNAL_CONTENT_URI, FileName.AUTO)
 			
 		} else if (STORAGE_TREE_URI) {
 			if (savedTreeUri == null) {
@@ -189,10 +194,10 @@ class DownloadFragment : Fragment() {
 				return
 			}
 			
-			requestBuilder.setOutput(savedTreeUri, FileName.AUTO)
+			reqBuilder.setOutput(savedTreeUri, FileName.AUTO)
 			
 		} else if (STORAGE_FOLDER_PATH) {
-			requestBuilder.setOutput(getFolderPath(), FileName.AUTO)
+			reqBuilder.setOutput(getFolderPath(), FileName.AUTO)
 			
 		} else {
 			App.showToast("Please select a storage mode")
@@ -202,14 +207,16 @@ class DownloadFragment : Fragment() {
 		if (inputHeaders.isNotEmpty()) {
 			try {
 				val headers: HashMap<String, String> = Gson().fromJson(inputHeaders, object : TypeToken<HashMap<String, String>>() {}.type)
-				requestBuilder.setHeaders(headers)
+				reqBuilder.setHeaders(headers)
 			} catch (e: Exception) {
 				App.showToast("Unsupported format for headers. Use JSON format")
 				return
 			}
 		}
+        
+        if (inputChecksum.isNotEmpty()) reqBuilder.setChecksum("SHA-256", inputChecksum)
 		
-		app.getDownloader().startDownload(requestBuilder.build())
+		app.getDownloader().startDownload(reqBuilder.build())
 		goToTaskListPage()
 	}
 	
