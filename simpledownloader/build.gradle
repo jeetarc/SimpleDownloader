@@ -3,6 +3,8 @@ plugins {
     id "maven-publish"
 }
 
+version = "1.0.2" // library version
+
 android {
     namespace "com.jeetarc.simpledownloader"
     compileSdk 35
@@ -10,6 +12,7 @@ android {
     defaultConfig {
         minSdk 21
         consumerProguardFiles "consumer-rules.pro"
+        buildConfigField "String", "LIBRARY_VERSION", "\"${project.version}\""
     }
 
     compileOptions {
@@ -21,6 +24,10 @@ android {
         singleVariant("release") {
             withSourcesJar()
         }
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 }
 
@@ -38,7 +45,7 @@ afterEvaluate {
                 from components.release
                 groupId = "com.github.jeetarc"
                 artifactId = "SimpleDownloader"
-                version = "1.0.2"
+                version = project.version
             }
         }
     }
