@@ -12,6 +12,8 @@ import android.content.Context;
 import android.net.Uri;
 import android.os.Build;
 import android.graphics.Bitmap;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 /**
  * Configures the notification channel, appearance, actions, and update
@@ -28,6 +30,7 @@ public final class DownloadNotification {
     final boolean vibrationEnabled;
     final long[] vibrationPattern;
 
+    String groupKey = "simpledownloader_download_group";
     int smallIcon = android.R.drawable.stat_sys_download;
     int completeIcon = android.R.drawable.stat_sys_download_done;
     int errorIcon = android.R.drawable.stat_notify_error;
@@ -43,7 +46,7 @@ public final class DownloadNotification {
     boolean showCompleteNotification = true;
     boolean showErrorNotification = true;
     long notificationUpdateIntervalMs = 1000L;
-
+    private Factory factory;
     private static final DownloadNotification DEFAULT_INSTANCE = new DownloadNotification.Builder().build();
 
     private DownloadNotification(Builder builder) {
@@ -66,6 +69,7 @@ public final class DownloadNotification {
         channelDescription = source.channelDescription;
         channelImportance = source.channelImportance;
         foregroundNotificationId = source.foregroundNotificationId;
+        groupKey = source.groupKey;
         smallIcon = source.smallIcon;
         completeIcon = source.completeIcon;
         errorIcon = source.errorIcon;
@@ -85,6 +89,7 @@ public final class DownloadNotification {
         showCompleteNotification = source.showCompleteNotification;
         showErrorNotification = source.showErrorNotification;
         notificationUpdateIntervalMs = source.notificationUpdateIntervalMs;
+        factory = source.factory;
     }
 
     public static final class Builder {
@@ -121,8 +126,9 @@ public final class DownloadNotification {
             return this;
         }
 
-        public Builder setForegroundNotificationId(int foregroundNotificationId) {
-            if (foregroundNotificationId > 0) this.foregroundNotificationId = foregroundNotificationId;
+        public Builder setForegroundId(int foregroundNotificationId) {
+            if (foregroundNotificationId <= 0) throw new IllegalArgumentException("Foreground ID must be greater than 0.");
+            this.foregroundNotificationId = foregroundNotificationId;
             return this;
         }
 
@@ -198,6 +204,11 @@ public final class DownloadNotification {
         return this;
     }
 
+    public DownloadNotification setGroupKey(String key) {
+        if (key != null && !key.trim().isEmpty()) this.groupKey = key;
+        return this;
+    }
+
     public DownloadNotification setThumbnail(Bitmap bitmap) {
         this.thumbnail = bitmap;
         return this;
@@ -241,5 +252,42 @@ public final class DownloadNotification {
     public DownloadNotification setNotificationUpdateInterval(long millis) {
         if (millis > 0) this.notificationUpdateIntervalMs = millis;
         return this;
+    }
+
+    public DownloadNotification setFactory(Factory factory) {
+        this.factory = factory;
+        return this;
+    }
+
+    public Factory getFactory() {
+        return factory;
+    }
+
+    public DownloadNotification clearFactory() {
+        this.factory = null;
+        return this;
+    }
+
+    public abstract static class Factory {
+        @Nullable
+        public Notification buildSummary(@NonNull Notification.Builder builder, int count, boolean foregroundMode) {
+            return null;
+        }
+                
+        @Nullable
+        public Notification buildProgress(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Bitmap thumbnail, @NonNull String message,
+        @Nullable String subText, boolean indeterminate) {
+            return null;
+        }
+
+        @Nullable
+        public Notification buildComplete(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Uri fileUri, @Nullable Bitmap thumbnail) {
+            return null;
+        }
+
+        @Nullable
+        public Notification buildFailed(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Throwable error, @Nullable Bitmap thumbnail) {
+            return null;
+        }
     }
 }
