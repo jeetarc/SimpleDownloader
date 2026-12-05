@@ -40,14 +40,14 @@ public final class DownloadService extends Service {
     static final String ACTION_ATTACH_LIFECYCLE = "com.jeetarc.simpledownloader.action.ATTACH_LIFECYCLE";
     static final String ACTION_ATTACH_RESUME = "com.jeetarc.simpledownloader.action.ATTACH_RESUME";
     static final String ACTION_DELETE = "com.jeetarc.simpledownloader.action.DELETE";
-    
+
     public static final String ACTION_PAUSE = "com.jeetarc.simpledownloader.action.PAUSE";
     public static final String ACTION_RESUME = "com.jeetarc.simpledownloader.action.RESUME";
     public static final String ACTION_CANCEL = "com.jeetarc.simpledownloader.action.CANCEL";
     public static final String ACTION_RETRY = "com.jeetarc.simpledownloader.action.RETRY";
     public static final String ACTION_DISMISS = "com.jeetarc.simpledownloader.action.DISMISS";
     public static final String ACTION_REMOVE = "com.jeetarc.simpledownloader.action.REMOVE";
-    
+
     private static volatile DownloadService runningService;
     private final ExecutorService notificationExecutor = Executors.newSingleThreadExecutor();
     private NotificationManager notificationManager;
@@ -72,14 +72,8 @@ public final class DownloadService extends Service {
     static void onTaskProgress(final DownloadTask task) {
         final DownloadService service = runningService;
         if (service == null || task == null) return;
-
-        service.executeNotificationWork(new Runnable() {
-            @Override
-            public void run() {
-                if (runningService != service) return;
-                service.handleProgress(task);
-            }
-        });
+        if (runningService != service) return;
+        service.handleProgress(task);
     }
 
     static void onTaskPaused(DownloadTask task) {
@@ -110,8 +104,7 @@ public final class DownloadService extends Service {
                 Context app = task.mContext.getApplicationContext();
                 NotificationManager manager = (NotificationManager)app.getSystemService(Context.NOTIFICATION_SERVICE);
                 if (manager != null) {
-                    DownloadNotification notification =
-                        task.mNotification == null ? DownloadNotification.getInstance() : task.mNotification;
+                    DownloadNotification notification = task.mNotification == null ? DownloadNotification.getInstance() : task.mNotification;
                     NotificationBuilder builder = new NotificationBuilder(app, notification);
                     manager.cancel(builder.finishedNotificationId(task.mId));
                 }
@@ -181,8 +174,9 @@ public final class DownloadService extends Service {
 
         try {
             if (foreground) app.startForegroundService(intent);
-            else app.startService(intent);
-            
+            else
+                app.startService(intent);
+
         } catch (RuntimeException error) {
             Logs.err("Unable to start DownloadService.", error);
         }
@@ -235,7 +229,7 @@ public final class DownloadService extends Service {
             handleDismiss(taskId);
             return START_NOT_STICKY;
         }
-        
+
         if (ACTION_REMOVE.equals(action)) {
             DownloadTask task = findTask(taskId);
             if (task != null) task.remove();
@@ -513,8 +507,7 @@ public final class DownloadService extends Service {
     }
 
     private String resolveProgressText(DownloadTask task) {
-        if (task.mStatus == Status.WAITING_FOR_NETWORK)
-            return "Waiting for network • " + formatBytesRatio(task.mBytesDownloaded, task.mTotalBytes);
+        if (task.mStatus == Status.WAITING_FOR_NETWORK) return "Waiting for network • " + formatBytesRatio(task.mBytesDownloaded, task.mTotalBytes);
         if (task.mStatus == Status.RETRYING) return "Retrying..";
         if (task.mStatus == Status.PAUSED) return "Paused • " + formatBytesRatio(task.mBytesDownloaded, task.mTotalBytes);
         return getEtaText(task.mEta) + formatBytesRatio(task.mBytesDownloaded, task.mTotalBytes);
@@ -630,8 +623,10 @@ public final class DownloadService extends Service {
         }
 
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) startForeground(notificationBuilder.summaryNotificationId(), summary, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
-            else startForeground(notificationBuilder.summaryNotificationId(), summary);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
+                startForeground(notificationBuilder.summaryNotificationId(), summary, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+            else
+                startForeground(notificationBuilder.summaryNotificationId(), summary);
             foregroundStarted = true;
 
         } catch (RuntimeException error) {
