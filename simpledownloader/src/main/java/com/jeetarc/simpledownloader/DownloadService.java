@@ -36,16 +36,16 @@ import java.util.concurrent.RejectedExecutionException;
 * <p>Applications should not start or control this service directly.</p>
 */
 public final class DownloadService extends Service {
-    static final String ACTION_ATTACH_LIFECYCLE = "com.jeetarc.simpledownloader.action.ATTACH_LIFECYCLE";
-    static final String ACTION_ATTACH_RESUME = "com.jeetarc.simpledownloader.action.ATTACH_RESUME";
-    static final String ACTION_PAUSE = "com.jeetarc.simpledownloader.action.PAUSE";
-    static final String ACTION_RESUME = "com.jeetarc.simpledownloader.action.RESUME";
-    static final String ACTION_CANCEL = "com.jeetarc.simpledownloader.action.CANCEL";
-    static final String ACTION_RETRY = "com.jeetarc.simpledownloader.action.RETRY";
-    static final String ACTION_DISMISS = "com.jeetarc.simpledownloader.action.DISMISS";
-    static final String ACTION_DELETE = "com.jeetarc.simpledownloader.action.DELETE";
+    public static final String ACTION_ATTACH_LIFECYCLE = "com.jeetarc.simpledownloader.action.ATTACH_LIFECYCLE";
+    public static final String ACTION_ATTACH_RESUME = "com.jeetarc.simpledownloader.action.ATTACH_RESUME";
+    public static final String ACTION_PAUSE = "com.jeetarc.simpledownloader.action.PAUSE";
+    public static final String ACTION_RESUME = "com.jeetarc.simpledownloader.action.RESUME";
+    public static final String ACTION_CANCEL = "com.jeetarc.simpledownloader.action.CANCEL";
+    public static final String ACTION_RETRY = "com.jeetarc.simpledownloader.action.RETRY";
+    public static final String ACTION_DISMISS = "com.jeetarc.simpledownloader.action.DISMISS";
+    public static final String ACTION_DELETE = "com.jeetarc.simpledownloader.action.DELETE";
+    
     static final String EXTRA_TASK_ID = "SimpleDownloader_task_id";
-
     private static volatile DownloadService runningService;
     private final ExecutorService notificationExecutor = Executors.newSingleThreadExecutor();
     private NotificationManager notificationManager;
