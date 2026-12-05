@@ -688,6 +688,7 @@ public class SimpleDownloader {
     public void releaseAllCallbacks() {
         mDefaultListeners.clear();
         taskManager.releaseAllCallbacks();
+        mNotification.clearFactory();
     }
 
     public DownloadTask startDownload(DownloadRequest request) {
