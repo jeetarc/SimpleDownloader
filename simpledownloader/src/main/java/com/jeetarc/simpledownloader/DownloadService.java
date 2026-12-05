@@ -355,14 +355,14 @@ public final class DownloadService extends Service {
         if (task == null || !isNotificationAllowed(task)) return;
         task.mNotificationDismissed = false;
         addToGroup(task);
-        postProgressNotification(task, "Download starting...", null, task.mProgress, true, false, true);
+        postProgressNotification(task, "Download starting...", null, true, true);
     }
 
     private void handleProgress(DownloadTask task) {
         if (task == null || !task.isActive()) return;
         if (!isNotificationAllowed(task)) return;
         if (task.mNotificationDismissed) return;
-        postProgressNotification(task, resolveProgressText(task), speedSubText(task), task.mProgress, false, false, true);
+        postProgressNotification(task, resolveProgressText(task), speedSubText(task), false, true);
     }
 
     private void handlePaused(DownloadTask task) {
@@ -371,7 +371,7 @@ public final class DownloadService extends Service {
         if (!groupTasks.contains(task.mId)) return;
         if (!task.mDownloader.mHoldSlotOnPause) foregroundTasks.remove(task.mId);
         String text = "Paused • " + formatBytesRatio(task.mBytesDownloaded, task.mTotalBytes);
-        postProgressNotification(task, text, null, task.mProgress, false, true, true);
+        postProgressNotification(task, text, null, false, true);
         refreshSummary();
     }
 
@@ -380,7 +380,7 @@ public final class DownloadService extends Service {
         task.mNotificationDismissed = false;
         ensureActiveTaskInGroup(task);
         String text = "Resuming • " + formatBytesRatio(task.mBytesDownloaded, task.mTotalBytes);
-        postProgressNotification(task, text, speedSubText(task), task.mProgress, false, false, true);
+        postProgressNotification(task, text, speedSubText(task), false, true);
     }
 
     private void handleWaitingForNetwork(DownloadTask task) {
@@ -388,7 +388,7 @@ public final class DownloadService extends Service {
         if (task.mNotificationDismissed) return;
         if (!groupTasks.contains(task.mId)) addToGroup(task);
         String text = "Waiting for network • " + formatBytesRatio(task.mBytesDownloaded, task.mTotalBytes);
-        postProgressNotification(task, text, null, task.mProgress, false, false, true);
+        postProgressNotification(task, text, null, false, true);
     }
 
     private void handleRetry(DownloadTask task, int attempt) {
@@ -400,7 +400,7 @@ public final class DownloadService extends Service {
         String text = "Retrying..";
         int maxRetry = task.mMaxRetryCount;
         if (attempt > 0 && maxRetry > 0) text = "Retrying.. (" + attempt + " / " + maxRetry + ")";
-        postProgressNotification(task, text, null, task.mProgress, false, false, true);
+        postProgressNotification(task, text, null, false, true);
     }
 
     private void handleComplete(DownloadTask task) {
@@ -482,8 +482,7 @@ public final class DownloadService extends Service {
             clearTaskNotificationBuilder(task.mId);
 
         } else if (groupTasks.contains(task.mId)) {
-            postProgressNotification(task, resolveProgressText(task), speedSubText(task), task.mProgress, false,
-                task.mStatus == Status.PAUSED, true);
+            postProgressNotification(task, resolveProgressText(task), speedSubText(task), false, true);
         }
     }
 
@@ -523,12 +522,11 @@ public final class DownloadService extends Service {
         return Formatter.formatEta(eta) + " left • ";
     }
 
-    private void postProgressNotification(DownloadTask task, String text, String subText, int progress, boolean indeterminate,
-        boolean paused, boolean allowPost) {
+    private void postProgressNotification(DownloadTask task, String text, String subText, boolean indeterminate, boolean allowPost) {
         if (!allowPost || task.mNotificationDismissed || !groupTasks.contains(task.mId)) return;
         NotificationBuilder builder = taskBuilder(task);
         if (builder == null) return;
-        Notification notification = builder.buildTask(task, getThumbnail(task), text, subText, progress, indeterminate, paused);
+        Notification notification = builder.buildTask(task, getThumbnail(task), text, subText, indeterminate);
         postNotification(builder.progressNotificationId(task.mId), notification);
     }
 
@@ -624,8 +622,8 @@ public final class DownloadService extends Service {
         }
 
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) startForeground(notificationBuilder.summaryNotificationId(),
-                summary, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
+                startForeground(notificationBuilder.summaryNotificationId(), summary, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
             else
                 startForeground(notificationBuilder.summaryNotificationId(), summary);
             foregroundStarted = true;
