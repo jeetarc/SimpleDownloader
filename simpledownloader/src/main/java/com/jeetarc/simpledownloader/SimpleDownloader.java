@@ -32,7 +32,7 @@ import okhttp3.OkHttpClient;
 */
 public class SimpleDownloader {
     public static final String VERSION = BuildConfig.LIBRARY_VERSION;
-    
+
     public static final int NETWORK_TYPE_NONE = NetworkManager.NETWORK_TYPE_NONE;
     public static final int NETWORK_TYPE_UNKNOWN = NetworkManager.NETWORK_TYPE_UNKNOWN;
     public static final int NETWORK_TYPE_WIFI = NetworkManager.NETWORK_TYPE_WIFI;
@@ -110,8 +110,8 @@ public class SimpleDownloader {
     volatile boolean mEnableHistory = false;
     private volatile boolean mNotificationsEnabled;
     private volatile boolean mForegroundEnabled;
-    private volatile boolean mAutoRestore = true;
-    private volatile boolean mAutoRestoreDone;
+    private volatile boolean mRestoreTasks = true;
+    private volatile boolean mResumeActiveOnRestore = true;
     volatile boolean mRestoreAutoDispatchBlocked;
     private volatile boolean mResumeOnNetworkGain = true;
     volatile int mConnectTimeout = 15_000;
@@ -132,7 +132,8 @@ public class SimpleDownloader {
         if (context == null) throw new IllegalArgumentException("Context cannot be null.");
         mContext = context.getApplicationContext();
         mOwnerId = normalizeOwnerId(config.ownerId);
-        mAutoRestore = config.autoRestore;
+        mRestoreTasks = config.restoreTasks;
+        mResumeActiveOnRestore = config.resumeActiveOnRestore;
         mTaskComparator = config.taskComparator;
         mNotification = config.notification;
         mMaxConcurrent = config.maxConcurrent;
@@ -185,11 +186,8 @@ public class SimpleDownloader {
         private final Context context;
         private String ownerId;
         private OkHttpClient httpClient;
-        private boolean autoRestore = true;
-        private boolean restoreAll;
-        private boolean restoreFiltered;
-        private TaskField<?> restoreField;
-        private Object restoreValue;
+        private boolean restoreTasks = true;
+        private boolean resumeActiveOnRestore = true;
         private boolean sortingEnabled;
         private Comparator<DownloadTask> taskComparator;
         private int maxConcurrent = 0;
@@ -294,23 +292,13 @@ public class SimpleDownloader {
             return this;
         }
 
-        public Builder setAutoRestore(boolean enable) {
-            autoRestore = enable;
+        public Builder restoreTasks(boolean enable) {
+            restoreTasks = enable;
             return this;
         }
 
-        public Builder restoreTasks() {
-            restoreAll = true;
-            autoRestore = false;
-            return this;
-        }
-
-        public Builder restoreTasks(TaskField<?> field, Object value) {
-            if (field == null) throw new IllegalArgumentException("TaskField cannot be null.");
-            restoreFiltered = true;
-            restoreField = field;
-            restoreValue = value;
-            autoRestore = false;
+        public Builder setResumeActiveOnRestore(boolean enable) {
+            resumeActiveOnRestore = enable;
             return this;
         }
 
@@ -326,25 +314,13 @@ public class SimpleDownloader {
 
         public SimpleDownloader build() {
             if (builtDownloader != null) {
-                if (builtDownloader.mShutdown)
-                    throw new IllegalStateException("Builder's downloader has already been shut down.");
+                if (builtDownloader.mShutdown) throw new IllegalStateException("Builder's downloader has already been shut down.");
                 return builtDownloader;
             }
 
             Config config = new Config(this);
-            int restoreSelections = 0;
-
-            if (config.autoRestore) restoreSelections++;
-            if (config.restoreAll) restoreSelections++;
-            if (config.restoreFiltered) restoreSelections++;
-
-            if (restoreSelections > 1) throw new IllegalStateException("Only one restore method can be configured: "
-                + "setAutoRestore(true), restoreTasks(), " + "or restoreTasks(field, value).");
-            SimpleDownloader downloader = new SimpleDownloader(context, config);
-
-            if (config.autoRestore) downloader.restoreTasksInternal(true, null, null);
-            else if (config.restoreAll) downloader.restoreTasksInternal(false, null, null);
-            else if (config.restoreFiltered) downloader.restoreTasksInternal(false, config.restoreField, config.restoreValue);
+            SimpleDownloader downloader = new SimpleDownloader(context, new Config(this));
+            if (config.restoreTasks) downloader.restoreTasksInternal(config.resumeActiveOnRestore);
 
             builtDownloader = downloader;
             return downloader;
@@ -355,11 +331,8 @@ public class SimpleDownloader {
     private static final class Config {
         final String ownerId;
         final OkHttpClient httpClient;
-        final boolean autoRestore;
-        final boolean restoreAll;
-        final boolean restoreFiltered;
-        final TaskField<?> restoreField;
-        final Object restoreValue;
+        final boolean restoreTasks;
+        final boolean resumeActiveOnRestore;
         final boolean sortingEnabled;
         final Comparator<DownloadTask> taskComparator;
         final int maxConcurrent;
@@ -379,19 +352,15 @@ public class SimpleDownloader {
         Config(Builder builder) {
             this.ownerId = builder.ownerId;
             this.httpClient = builder.httpClient;
-            this.autoRestore = builder.autoRestore;
-            this.restoreAll = builder.restoreAll;
-            this.restoreFiltered = builder.restoreFiltered;
-            this.restoreField = builder.restoreField;
-            this.restoreValue = builder.restoreValue;
+            this.restoreTasks = builder.restoreTasks;
+            this.resumeActiveOnRestore = builder.resumeActiveOnRestore;
             this.sortingEnabled = builder.sortingEnabled;
             this.taskComparator = builder.taskComparator;
             this.maxConcurrent = builder.maxConcurrent;
             this.historyEnabled = builder.historyEnabled;
             this.foregroundEnabled = builder.foregroundEnabled;
             this.notificationsEnabled = builder.notificationsEnabled;
-            this.notification =
-                builder.notification == null ? DownloadNotification.getInstance() : builder.notification;
+            this.notification = builder.notification == null ? DownloadNotification.getInstance() : builder.notification;
             this.progressInterval = validateNonNegative(builder.progressInterval, "Progress interval");
             this.connectTimeout = validateTimeout(builder.connectTimeout, "Connect timeout");
             this.readTimeout = validateTimeout(builder.readTimeout, "Read timeout");
@@ -588,8 +557,7 @@ public class SimpleDownloader {
     public SimpleDownloader enableNotifications(boolean enable) {
         synchronized (mLock) {
             ensureNotShutdownLocked();
-            if (!enable && mForegroundEnabled)
-                throw new IllegalStateException("Cannot disable notifications while foreground mode is enabled.");
+            if (!enable && mForegroundEnabled) throw new IllegalStateException("Cannot disable notifications while foreground mode is enabled.");
             mNotificationsEnabled = enable;
         }
         return this;
@@ -720,8 +688,8 @@ public class SimpleDownloader {
                 if (overwriteKey != null && !overwriteTargets.add(overwriteKey))
                     throw new IllegalStateException("Duplicate output target in download batch: " + overwriteKey);
                 DownloadTask oldTask = taskManager.getTask(id);
-                if (oldTask != null && oldTask.cannotBeReplaced()) throw new IllegalStateException(
-                    "An unfinished task with ID " + id + " already exists and cannot be replaced.");
+                if (oldTask != null && oldTask.cannotBeReplaced())
+                    throw new IllegalStateException("An unfinished task with ID " + id + " already exists and cannot be replaced.");
                 if (DownloaderRegistry.INSTANCE.hasBusyOverwriteTargetLocked(overwriteKey, id, this))
                     throw new IllegalStateException("Output target is already used by another unfinished task: " + overwriteKey);
             }
@@ -743,8 +711,8 @@ public class SimpleDownloader {
         DownloadTask oldTask = taskManager.getTask(resolved.id);
 
         if (oldTask != null) {
-            if (oldTask.cannotBeReplaced()) throw new IllegalStateException(
-                "An unfinished task with ID " + resolved.id + " already exists and cannot be replaced.");
+            if (oldTask.cannotBeReplaced())
+                throw new IllegalStateException("An unfinished task with ID " + resolved.id + " already exists and cannot be replaced.");
             oldTask.removeForReplacement();
             Logs.info("A task with the same ID: " + resolved.id + " already exists. Replacing the old task with the new one.");
         }
@@ -755,8 +723,8 @@ public class SimpleDownloader {
         synchronized (DownloaderRegistry.LOCK) {
             if (request.hasId && oldTask == null) {
                 DownloaderRegistry.INSTANCE.ensureUniqueTaskIdLocked(resolved.id, this);
-                if (taskDatabase.hasUnfinishedTask(resolved.id)) throw new IllegalStateException(
-                    "Task ID " + resolved.id + " is already used by a persisted unfinished task.");
+                if (taskDatabase.hasUnfinishedTask(resolved.id))
+                    throw new IllegalStateException("Task ID " + resolved.id + " is already used by a persisted unfinished task.");
             }
 
             if (DownloaderRegistry.INSTANCE.hasBusyOverwriteTargetLocked(overwriteKey, resolved.id, this))
@@ -773,19 +741,20 @@ public class SimpleDownloader {
         return task;
     }
 
-    private List<DownloadTask> restoreTasksInternal(boolean autoRestore, TaskField<?> field, Object value) {
-
+    private List<DownloadTask> restoreTasksInternal(boolean resume) {
         synchronized (mLock) {
             ensureNotShutdownLocked();
-            mRestoreAutoDispatchBlocked = !autoRestore;
-            List<TaskState> states;
-            if (field == null) states = taskDatabase.loadTaskStatesForOwner(mOwnerId);
-            else
-                states = loadTaskStatesForField(field, value);
-            List<DownloadTask> restored = taskManager.restoreTasks(this, states, autoRestore);
+            boolean previousBlockState = mRestoreAutoDispatchBlocked;
+            mRestoreAutoDispatchBlocked = !resume;
 
-            if (autoRestore) mAutoRestoreDone = true;
-            return restored;
+            try {
+                List<TaskState> states = taskDatabase.loadTaskStatesForOwner(mOwnerId);
+                List<DownloadTask> restored = taskManager.restoreTasks(this, states, resume);
+                return restored;
+
+            } finally {
+                mRestoreAutoDispatchBlocked = previousBlockState || !resume;
+            }
         }
     }
 
