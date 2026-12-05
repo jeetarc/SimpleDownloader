@@ -36,16 +36,18 @@ import java.util.concurrent.RejectedExecutionException;
 * <p>Applications should not start or control this service directly.</p>
 */
 public final class DownloadService extends Service {
-    public static final String ACTION_ATTACH_LIFECYCLE = "com.jeetarc.simpledownloader.action.ATTACH_LIFECYCLE";
-    public static final String ACTION_ATTACH_RESUME = "com.jeetarc.simpledownloader.action.ATTACH_RESUME";
+    static final String EXTRA_TASK_ID = "SimpleDownloader_task_id";
+    static final String ACTION_ATTACH_LIFECYCLE = "com.jeetarc.simpledownloader.action.ATTACH_LIFECYCLE";
+    static final String ACTION_ATTACH_RESUME = "com.jeetarc.simpledownloader.action.ATTACH_RESUME";
+    static final String ACTION_DELETE = "com.jeetarc.simpledownloader.action.DELETE";
+    
     public static final String ACTION_PAUSE = "com.jeetarc.simpledownloader.action.PAUSE";
     public static final String ACTION_RESUME = "com.jeetarc.simpledownloader.action.RESUME";
     public static final String ACTION_CANCEL = "com.jeetarc.simpledownloader.action.CANCEL";
     public static final String ACTION_RETRY = "com.jeetarc.simpledownloader.action.RETRY";
     public static final String ACTION_DISMISS = "com.jeetarc.simpledownloader.action.DISMISS";
-    public static final String ACTION_DELETE = "com.jeetarc.simpledownloader.action.DELETE";
+    public static final String ACTION_REMOVE = "com.jeetarc.simpledownloader.action.REMOVE";
     
-    static final String EXTRA_TASK_ID = "SimpleDownloader_task_id";
     private static volatile DownloadService runningService;
     private final ExecutorService notificationExecutor = Executors.newSingleThreadExecutor();
     private NotificationManager notificationManager;
@@ -179,8 +181,8 @@ public final class DownloadService extends Service {
 
         try {
             if (foreground) app.startForegroundService(intent);
-            else
-                app.startService(intent);
+            else app.startService(intent);
+            
         } catch (RuntimeException error) {
             Logs.err("Unable to start DownloadService.", error);
         }
@@ -231,6 +233,12 @@ public final class DownloadService extends Service {
 
         if (ACTION_DISMISS.equals(action)) {
             handleDismiss(taskId);
+            return START_NOT_STICKY;
+        }
+        
+        if (ACTION_REMOVE.equals(action)) {
+            DownloadTask task = findTask(taskId);
+            if (task != null) task.remove();
             return START_NOT_STICKY;
         }
 
@@ -622,10 +630,8 @@ public final class DownloadService extends Service {
         }
 
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
-                startForeground(notificationBuilder.summaryNotificationId(), summary, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
-            else
-                startForeground(notificationBuilder.summaryNotificationId(), summary);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) startForeground(notificationBuilder.summaryNotificationId(), summary, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+            else startForeground(notificationBuilder.summaryNotificationId(), summary);
             foregroundStarted = true;
 
         } catch (RuntimeException error) {
