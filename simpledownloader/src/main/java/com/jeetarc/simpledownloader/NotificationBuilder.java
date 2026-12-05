@@ -56,7 +56,7 @@ final class NotificationBuilder {
         applyCommon(b);
         b.setGroup(config.groupKey).setSmallIcon(config.smallIcon).setOngoing(foregroundMode).setOnlyAlertOnce(true);
         if (foregroundMode) b.setCategory(Notification.CATEGORY_SERVICE);
-        DownloadNotification.Factory factory = config.getFactory();
+        DownloadNotification.Factory factory = config.factory;
 
         if (factory != null) {
             Notification custom = factory.buildSummary(b, count, foregroundMode);
@@ -71,7 +71,7 @@ final class NotificationBuilder {
         applyCommon(b);
         b.setCategory(Notification.CATEGORY_PROGRESS).setSmallIcon(config.smallIcon);
         if (groupAllowed()) b.setGroup(config.groupKey);
-        DownloadNotification.Factory factory = config.getFactory();
+        DownloadNotification.Factory factory = config.factory;
 
         if (factory != null) {
             Notification custom = factory.buildProgress(b, task, thumb, text, subText, indeterminate);
@@ -85,7 +85,7 @@ final class NotificationBuilder {
         Notification.Builder b = newBuilder();
         applyCommon(b);
         b.setCategory(Notification.CATEGORY_STATUS).setSmallIcon(config.completeIcon);
-        DownloadNotification.Factory factory = config.getFactory();
+        DownloadNotification.Factory factory = config.factory;
 
         if (factory != null) {
             Notification custom = factory.buildComplete(b, task, fileUri, thumb);
@@ -100,7 +100,7 @@ final class NotificationBuilder {
         applyCommon(b);
         b.setCategory(Notification.CATEGORY_ERROR).setSmallIcon(config.errorIcon);
 
-        DownloadNotification.Factory factory = config.getFactory();
+        DownloadNotification.Factory factory = config.factory;
 
         if (factory != null) {
             Notification custom = factory.buildFailed(b, task, error, thumb);
