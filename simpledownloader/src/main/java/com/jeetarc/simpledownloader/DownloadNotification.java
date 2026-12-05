@@ -46,7 +46,7 @@ public final class DownloadNotification {
     boolean showCompleteNotification = true;
     boolean showErrorNotification = true;
     long notificationUpdateIntervalMs = 1000L;
-    private Factory factory;
+    Factory factory;
     private static final DownloadNotification DEFAULT_INSTANCE = new DownloadNotification.Builder().build();
 
     private DownloadNotification(Builder builder) {
@@ -103,8 +103,7 @@ public final class DownloadNotification {
         private boolean vibrationEnabled = false;
         private long[] vibrationPattern = null;
 
-        public Builder() {
-        }
+        public Builder() {}
 
         public Builder setChannelId(String channelId) {
             if (channelId != null && channelId.trim().length() > 0) this.channelId = channelId.trim();
@@ -259,35 +258,151 @@ public final class DownloadNotification {
         return this;
     }
 
-    public Factory getFactory() {
-        return factory;
-    }
-
+    /**
+    * Sets a factory for building custom download notifications.
+    * Override the methods you want to customize and return a {@code Notification} object.
+    * {@code null} means library default.
+    *
+    * @param factory custom factory, or {@code null} to restore defaults.
+    */
     public DownloadNotification clearFactory() {
         this.factory = null;
         return this;
     }
 
     public abstract static class Factory {
-        @Nullable
+
+        /** 
+        * Builds a group summary notification that holds all download task notifications.
+        * Override this method only if you want to customize the summary notification.
+        */
         public Notification buildSummary(@NonNull Notification.Builder builder, int count, boolean foregroundMode) {
             return null;
         }
-                
-        @Nullable
+
         public Notification buildProgress(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Bitmap thumbnail, @NonNull String message,
         @Nullable String subText, boolean indeterminate) {
             return null;
         }
 
-        @Nullable
         public Notification buildComplete(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Uri fileUri, @Nullable Bitmap thumbnail) {
             return null;
         }
 
-        @Nullable
         public Notification buildFailed(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Throwable error, @Nullable Bitmap thumbnail) {
             return null;
         }
+    }
+
+    @NonNull
+    public String getChannelId() {
+        return channelId;
+    }
+
+    @NonNull
+    public String getChannelName() {
+        return channelName;
+    }
+
+    @Nullable
+    public String getChannelDescription() {
+        return channelDescription;
+    }
+
+    public int getChannelImportance() {
+        return channelImportance;
+    }
+
+    public int getForegroundId() {
+        return foregroundNotificationId;
+    }
+
+    public boolean isSoundEnabled() {
+        return soundEnabled;
+    }
+
+    @Nullable
+    public Uri getSoundUri() {
+        return soundUri;
+    }
+
+    public boolean isVibrationEnabled() {
+        return vibrationEnabled;
+    }
+
+    @Nullable
+    public long[] getVibrationPattern() {
+        return vibrationPattern == null ? null : vibrationPattern.clone();
+    }
+
+    @NonNull
+    public String getGroupKey() {
+        return groupKey;
+    }
+
+    public int getSmallIcon() {
+        return smallIcon;
+    }
+
+    public int getCompleteIcon() {
+        return completeIcon;
+    }
+
+    public int getErrorIcon() {
+        return errorIcon;
+    }
+
+    public int getLockscreenVisibility() {
+        return lockscreenVisibility;
+    }
+
+    public boolean isColorAccentEnabled() {
+        return colorAccentEnabled;
+    }
+
+    public int getColorAccent() {
+        return colorAccent;
+    }
+
+    public boolean isColorized() {
+        return colorized;
+    }
+
+    @Nullable
+    public Bitmap getThumbnail() {
+        return thumbnail;
+    }
+
+    public boolean isShowThumbnail() {
+        return showThumbnail;
+    }
+
+    public boolean isShowPauseAction() {
+        return showPauseAction;
+    }
+
+    public boolean isShowCancelAction() {
+        return showCancelAction;
+    }
+
+    public boolean isShowRetryAction() {
+        return showRetryAction;
+    }
+
+    public boolean isShowCompleteNotification() {
+        return showCompleteNotification;
+    }
+
+    public boolean isShowErrorNotification() {
+        return showErrorNotification;
+    }
+
+    public long getNotificationUpdateInterval() {
+        return notificationUpdateIntervalMs;
+    }
+
+    @Nullable
+    public Factory getFactory() {
+        return factory;
     }
 }
