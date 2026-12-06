@@ -372,6 +372,12 @@ public class SimpleDownloader {
         }
     }
 
+    @Nullable
+    public static DownloadTask findTask(long taskId) {
+        if (taskId < 0) return null;
+        return DownloaderRegistry.INSTANCE.findTaskAcrossInstances(taskId);
+    }
+
     private static String normalizeOwnerId(String ownerId) {
         if (ownerId == null) return DEFAULT_OWNER_ID;
         String value = ownerId.trim();
