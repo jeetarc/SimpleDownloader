@@ -17,6 +17,7 @@ import android.net.Uri;
 import android.os.Build;
 import com.jeetarc.simpledownloader.util.Formatter;
 
+
 final class NotificationBuilder {
     private static final int PROGRESS_ID_BASE = 100000;
     private static final int FINISHED_ID_BASE = 300000;
@@ -54,8 +55,11 @@ final class NotificationBuilder {
     Notification buildSummary(int count, boolean foregroundMode) {
         Notification.Builder b = newBuilder();
         applyCommon(b);
-        b.setGroup(config.groupKey).setSmallIcon(config.smallIcon).setOngoing(foregroundMode).setOnlyAlertOnce(true);
+        
+        b.setGroup(config.groupKey).setSmallIcon(config.smallIcon).setOngoing(foregroundMode).setOnlyAlertOnce(true)
+          .setContentIntent(config.clickIntent);
         if (foregroundMode) b.setCategory(Notification.CATEGORY_SERVICE);
+        
         DownloadNotification.Factory factory = config.factory;
 
         if (factory != null) {
@@ -69,8 +73,11 @@ final class NotificationBuilder {
     Notification buildTask(DownloadTask task, Bitmap thumb, String text, String subText, boolean indeterminate) {
         Notification.Builder b = newBuilder();
         applyCommon(b);
-        b.setCategory(Notification.CATEGORY_PROGRESS).setSmallIcon(config.smallIcon);
+        
+        b.setCategory(Notification.CATEGORY_PROGRESS).setSmallIcon(config.smallIcon)
+         .setContentIntent(config.clickIntent);
         if (groupAllowed()) b.setGroup(config.groupKey);
+        
         DownloadNotification.Factory factory = config.factory;
 
         if (factory != null) {
@@ -84,7 +91,10 @@ final class NotificationBuilder {
     Notification buildComplete(DownloadTask task, Uri fileUri, Bitmap thumb) {
         Notification.Builder b = newBuilder();
         applyCommon(b);
-        b.setCategory(Notification.CATEGORY_STATUS).setSmallIcon(config.completeIcon);
+        
+        b.setCategory(Notification.CATEGORY_STATUS).setSmallIcon(config.completeIcon)
+         .setContentIntent(config.clickIntent).setAutoCancel(config.autoCancel);
+        
         DownloadNotification.Factory factory = config.factory;
 
         if (factory != null) {
@@ -98,7 +108,9 @@ final class NotificationBuilder {
     Notification buildError(DownloadTask task, Throwable error, Bitmap thumb) {
         Notification.Builder b = newBuilder();
         applyCommon(b);
-        b.setCategory(Notification.CATEGORY_ERROR).setSmallIcon(config.errorIcon);
+        
+        b.setCategory(Notification.CATEGORY_ERROR).setSmallIcon(config.errorIcon)
+         .setContentIntent(config.clickIntent).setAutoCancel(config.autoCancel);
 
         DownloadNotification.Factory factory = config.factory;
 
@@ -116,7 +128,7 @@ final class NotificationBuilder {
 
         if (groupAllowed()) {
             groupStyle.setSummaryText(title);
-            b.setStyle(groupStyle).setContentTitle(title).setGroupSummary(true);
+            b.setStyle(groupStyle).setContentTitle(title + " Running").setGroupSummary(true);
         } else {
             b.setContentTitle(title + " Running");
         }
@@ -124,15 +136,13 @@ final class NotificationBuilder {
         return b.build();
     }
 
-    Notification defaultBuildProgress(Notification.Builder b, DownloadTask task, Bitmap thumb, String text, String subText,
-        boolean indeterminate) {
+    Notification defaultBuildProgress(Notification.Builder b, DownloadTask task, Bitmap thumb, String text, String subText, boolean indeterminate) {
         boolean paused = task.isPaused();
         int progress = task.mProgress;
 
-        b.setContentTitle(task.getFileName()).setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text))
-            .setOnlyAlertOnce(true).setOngoing(!paused || task.mDownloader.mHoldSlotOnPause).setShowWhen(true).setWhen(task.mCreatedAt)
-            .setProgress(100, Math.max(0, Math.min(100, progress)), indeterminate)
-            .setDeleteIntent(serviceAction(DownloadService.ACTION_DELETE, task.mId));
+        b.setContentTitle(task.getFileName()).setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text)).setOnlyAlertOnce(true)
+            .setOngoing(!paused || task.mDownloader.mHoldSlotOnPause).setShowWhen(true).setWhen(task.mCreatedAt)
+            .setProgress(100, Math.max(0, Math.min(100, progress)), indeterminate).setDeleteIntent(serviceAction(DownloadService.ACTION_DELETE, task.mId));
 
         if (subText != null) b.setSubText(subText);
         if (thumb != null) b.setLargeIcon(thumb);
@@ -156,28 +166,25 @@ final class NotificationBuilder {
             Intent openIntent = new Intent(Intent.ACTION_VIEW);
             openIntent.setDataAndType(fileUri, mime);
             openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            openPi = PendingIntent.getActivity(context, progressNotificationId(task.mId), openIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            openPi = PendingIntent.getActivity(context, progressNotificationId(task.mId), openIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType(mime);
             shareIntent.putExtra(Intent.EXTRA_STREAM, fileUri);
             shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            
+
             sharePi = PendingIntent.getActivity(context, finishedNotificationId(task.mId), Intent.createChooser(shareIntent, "Share file"),
-                      PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         }
 
         long size = task.mTotalBytes > 0 ? task.mTotalBytes : task.mBytesDownloaded;
         String text = "Download complete (" + Formatter.formatBytes(size) + ")";
 
         b.setContentTitle(task.getFileName()).setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text))
-            .setAutoCancel(true).setOngoing(false).setShowWhen(true);
+            .setOngoing(false).setShowWhen(true);
 
-        if (openPi != null) {
-            b.setContentIntent(openPi);
-            b.addAction(android.R.drawable.ic_menu_view, "Open", openPi);
-        }
-
+        if (openPi != null) b.addAction(android.R.drawable.ic_menu_view, "Open", openPi);
         if (sharePi != null) b.addAction(android.R.drawable.ic_menu_share, "Share", sharePi);
         if (thumb != null) b.setLargeIcon(thumb);
         return b.build();
@@ -188,7 +195,7 @@ final class NotificationBuilder {
         String text = "Download failed: " + message;
 
         b.setContentTitle(task.getFileName()).setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text))
-            .setAutoCancel(true).setOngoing(false).setShowWhen(true);
+            .setOngoing(false).setShowWhen(true);
 
         if (config.showRetryAction) b.addAction(android.R.drawable.ic_popup_sync, "Retry", serviceAction(DownloadService.ACTION_RETRY, task.mId));
         if (thumb != null) b.setLargeIcon(thumb);
@@ -217,7 +224,8 @@ final class NotificationBuilder {
         Intent intent = new Intent(context, DownloadService.class);
         intent.setAction(action);
         intent.putExtra(DownloadService.EXTRA_TASK_ID, taskId);
-        return PendingIntent.getService(context, (int)(taskId + action.hashCode()), intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        return PendingIntent.getService(context, (int)(taskId + action.hashCode()), intent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     private Notification.Builder newBuilder() {
