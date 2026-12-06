@@ -758,11 +758,6 @@ public class SimpleDownloader {
         }
     }
 
-    @SuppressWarnings({ "rawtypes", "unchecked" })
-    private List<TaskState> loadTaskStatesForField(TaskField<?> field, Object value) {
-        return taskDatabase.loadTaskStatesForOwner(mOwnerId, (TaskField)field, value);
-    }
-
     public int getBufferSize() {
         return mBufferSize;
     }
