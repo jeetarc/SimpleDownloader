@@ -76,10 +76,10 @@ public class SimpleDownloader {
         default void onCancelled(DownloadTask task) {
         }
 
-        default void onComplete(Uri outputUri, DownloadTask task) {
+        default void onComplete(@Nullable Uri outputUri, DownloadTask task) {
         }
 
-        default void onError(Uri outputUri, Exception error, DownloadTask task) {
+        default void onError(@Nullable Uri outputUri, Exception error, DownloadTask task) {
         }
 
         default void onRemoved(boolean outputDeleted, DownloadTask task) {
