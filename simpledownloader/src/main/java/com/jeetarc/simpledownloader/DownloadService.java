@@ -36,11 +36,11 @@ import java.util.concurrent.RejectedExecutionException;
 * <p>Applications should not start or control this service directly.</p>
 */
 public final class DownloadService extends Service {
-    static final String EXTRA_TASK_ID = "SimpleDownloader_task_id";
     static final String ACTION_ATTACH_LIFECYCLE = "com.jeetarc.simpledownloader.action.ATTACH_LIFECYCLE";
     static final String ACTION_ATTACH_RESUME = "com.jeetarc.simpledownloader.action.ATTACH_RESUME";
     static final String ACTION_DELETE = "com.jeetarc.simpledownloader.action.DELETE";
 
+    public static final String EXTRA_TASK_ID = "SimpleDownloader_task_id";
     public static final String ACTION_PAUSE = "com.jeetarc.simpledownloader.action.PAUSE";
     public static final String ACTION_RESUME = "com.jeetarc.simpledownloader.action.RESUME";
     public static final String ACTION_CANCEL = "com.jeetarc.simpledownloader.action.CANCEL";
