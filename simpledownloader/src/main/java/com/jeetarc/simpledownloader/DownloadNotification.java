@@ -8,6 +8,7 @@ package com.jeetarc.simpledownloader;
 
 import android.app.NotificationManager;
 import android.app.Notification;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.net.Uri;
 import android.os.Build;
@@ -38,6 +39,8 @@ public final class DownloadNotification {
     boolean colorAccentEnabled = false;
     int colorAccent = 0;
     boolean colorized = false;
+    boolean autoCancel = true;
+    PendingIntent clickIntent = null;
     Bitmap thumbnail;
     boolean showThumbnail = true;
     boolean showPauseAction = true;
@@ -83,6 +86,8 @@ public final class DownloadNotification {
         vibrationPattern = source.vibrationPattern == null ? null : source.vibrationPattern.clone();
         showThumbnail = source.showThumbnail;
         thumbnail = source.thumbnail;
+        autoCancel = source.autoCancel;
+        clickIntent = source.clickIntent;
         showPauseAction = source.showPauseAction;
         showCancelAction = source.showCancelAction;
         showRetryAction = source.showRetryAction;
@@ -93,7 +98,7 @@ public final class DownloadNotification {
     }
 
     public static final class Builder {
-        private String channelId = "SimpleDownloader_downloads";
+        private String channelId = "simpledownloader_downloads";
         private String channelName = "Downloads";
         private String channelDescription = null;
         private int channelImportance = NotificationManager.IMPORTANCE_DEFAULT;
@@ -103,7 +108,8 @@ public final class DownloadNotification {
         private boolean vibrationEnabled = false;
         private long[] vibrationPattern = null;
 
-        public Builder() {}
+        public Builder() {
+        }
 
         public Builder setChannelId(String channelId) {
             if (channelId != null && channelId.trim().length() > 0) this.channelId = channelId.trim();
@@ -202,6 +208,16 @@ public final class DownloadNotification {
         this.lockscreenVisibility = visibility;
         return this;
     }
+    
+    public DownloadNotification setAutoCancel(boolean enable) {
+        this.autoCancel = enable;
+        return this;
+    }
+    
+    public DownloadNotification setClickIntent(PendingIntent pendingIntent) {
+        this.clickIntent = pendingIntent;
+        return this;
+    }
 
     public DownloadNotification setGroupKey(String key) {
         if (key != null && !key.trim().isEmpty()) this.groupKey = key;
@@ -253,11 +269,6 @@ public final class DownloadNotification {
         return this;
     }
 
-    public DownloadNotification setFactory(Factory factory) {
-        this.factory = factory;
-        return this;
-    }
-
     /**
     * Sets a factory for building custom download notifications.
     * Override the methods you want to customize and return a {@code Notification} object.
@@ -265,6 +276,11 @@ public final class DownloadNotification {
     *
     * @param factory custom factory, or {@code null} to restore defaults.
     */
+    public DownloadNotification setFactory(Factory factory) {
+        this.factory = factory;
+        return this;
+    }
+
     public DownloadNotification clearFactory() {
         this.factory = null;
         return this;
@@ -280,16 +296,18 @@ public final class DownloadNotification {
             return null;
         }
 
-        public Notification buildProgress(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Bitmap thumbnail, @NonNull String message,
-        @Nullable String subText, boolean indeterminate) {
+        public Notification buildProgress(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Bitmap thumbnail,
+            @NonNull String message, @Nullable String subText, boolean indeterminate) {
             return null;
         }
 
-        public Notification buildComplete(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Uri fileUri, @Nullable Bitmap thumbnail) {
+        public Notification buildComplete(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Uri fileUri,
+            @Nullable Bitmap thumbnail) {
             return null;
         }
 
-        public Notification buildFailed(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Throwable error, @Nullable Bitmap thumbnail) {
+        public Notification buildFailed(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Throwable error,
+            @Nullable Bitmap thumbnail) {
             return null;
         }
     }
