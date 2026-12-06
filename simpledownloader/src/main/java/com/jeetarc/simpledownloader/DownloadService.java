@@ -9,6 +9,7 @@ package com.jeetarc.simpledownloader;
 import android.app.Notification;
 import android.app.NotificationManager;
 import android.app.Service;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
@@ -39,7 +40,7 @@ public class DownloadService extends Service {
     static final String ACTION_ATTACH_LIFECYCLE = "com.jeetarc.simpledownloader.action.ATTACH_LIFECYCLE";
     static final String ACTION_ATTACH_RESUME = "com.jeetarc.simpledownloader.action.ATTACH_RESUME";
     static final String ACTION_DELETE = "com.jeetarc.simpledownloader.action.DELETE";
-
+    
     public static final String EXTRA_TASK_ID = "SimpleDownloader_task_id";
     public static final String ACTION_PAUSE = "com.jeetarc.simpledownloader.action.PAUSE";
     public static final String ACTION_RESUME = "com.jeetarc.simpledownloader.action.RESUME";
@@ -58,6 +59,13 @@ public class DownloadService extends Service {
     private final Set<Long> foregroundTasks = Collections.synchronizedSet(new HashSet<Long>());
     private final Map<Long, Bitmap> thumbnails = new LinkedHashMap<Long, Bitmap>();
     private final Map<Long, NotificationBuilder> taskNotificationBuilders = new LinkedHashMap<Long, NotificationBuilder>();
+    
+    public static PendingIntent performAction(String action, DownloadTask task) {
+        Intent intent = new Intent(task.mContext, DownloadService.class);
+        intent.setAction(action);
+        intent.putExtra(DownloadService.EXTRA_TASK_ID, task.mId);
+        return PendingIntent.getService(task.mContext, (int)(task.mId + action.hashCode()), intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
 
     static void onTaskLifecycleStarted(DownloadTask task) {
         if (task == null || task.mContext == null || !task.mDownloader.areNotificationsEnabled()) return;
@@ -65,8 +73,7 @@ public class DownloadService extends Service {
         DownloadService service = runningService;
 
         if (service != null) service.handleLifecycleStarted(task);
-        else
-            startServiceForTask(task, ACTION_ATTACH_LIFECYCLE);
+        else startServiceForTask(task, ACTION_ATTACH_LIFECYCLE);
     }
 
     static void onTaskProgress(final DownloadTask task) {
@@ -287,8 +294,7 @@ public class DownloadService extends Service {
     }
 
     private DownloadTask findTask(long taskId) {
-        if (taskId < 0) return null;
-        return DownloaderRegistry.INSTANCE.findTaskAcrossInstances(taskId);
+       return SimpleDownloader.findTask(taskId);
     }
 
     private void handleDownloaderShutdown(SimpleDownloader downloader) {
