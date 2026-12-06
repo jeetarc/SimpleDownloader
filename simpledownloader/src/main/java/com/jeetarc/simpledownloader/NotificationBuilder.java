@@ -142,18 +142,18 @@ final class NotificationBuilder {
 
         b.setContentTitle(task.getFileName()).setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text)).setOnlyAlertOnce(true)
             .setOngoing(!paused || task.mDownloader.mHoldSlotOnPause).setShowWhen(true).setWhen(task.mCreatedAt)
-            .setProgress(100, Math.max(0, Math.min(100, progress)), indeterminate).setDeleteIntent(serviceAction(DownloadService.ACTION_DELETE, task.mId));
+            .setProgress(100, Math.max(0, Math.min(100, progress)), indeterminate).setDeleteIntent(DownloadService.performAction(DownloadService.ACTION_DELETE, task));
 
         if (subText != null) b.setSubText(subText);
         if (thumb != null) b.setLargeIcon(thumb);
 
         if (config.showPauseAction) {
-            if (paused) b.addAction(android.R.drawable.ic_media_play, "Resume", serviceAction(DownloadService.ACTION_RESUME, task.mId));
-            else b.addAction(android.R.drawable.ic_media_pause, "Pause", serviceAction(DownloadService.ACTION_PAUSE, task.mId));
+            if (paused) b.addAction(android.R.drawable.ic_media_play, "Resume", DownloadService.performAction(DownloadService.ACTION_RESUME, task));
+            else b.addAction(android.R.drawable.ic_media_pause, "Pause", DownloadService.performAction(DownloadService.ACTION_PAUSE, task));
         }
 
-        if (config.showCancelAction) b.addAction(android.R.drawable.ic_delete, "Cancel", serviceAction(DownloadService.ACTION_CANCEL, task.mId));
-        b.addAction(android.R.drawable.ic_menu_close_clear_cancel, "Dismiss", serviceAction(DownloadService.ACTION_DISMISS, task.mId));
+        if (config.showCancelAction) b.addAction(android.R.drawable.ic_delete, "Cancel", DownloadService.performAction(DownloadService.ACTION_CANCEL, task));
+        b.addAction(android.R.drawable.ic_menu_close_clear_cancel, "Dismiss", DownloadService.performAction(DownloadService.ACTION_DISMISS, task));
         return b.build();
     }
 
@@ -197,7 +197,7 @@ final class NotificationBuilder {
         b.setContentTitle(task.getFileName()).setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text))
             .setOngoing(false).setShowWhen(true);
 
-        if (config.showRetryAction) b.addAction(android.R.drawable.ic_popup_sync, "Retry", serviceAction(DownloadService.ACTION_RETRY, task.mId));
+        if (config.showRetryAction) b.addAction(android.R.drawable.ic_popup_sync, "Retry", DownloadService.performAction(DownloadService.ACTION_RETRY, task));
         if (thumb != null) b.setLargeIcon(thumb);
         return b.build();
     }
@@ -218,14 +218,6 @@ final class NotificationBuilder {
         long value = base + Math.abs(taskId % 100000L);
         if (value > Integer.MAX_VALUE) return base;
         return (int)value;
-    }
-
-    private PendingIntent serviceAction(String action, long taskId) {
-        Intent intent = new Intent(context, DownloadService.class);
-        intent.setAction(action);
-        intent.putExtra(DownloadService.EXTRA_TASK_ID, taskId);
-        return PendingIntent.getService(context, (int)(taskId + action.hashCode()), intent,
-            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     private Notification.Builder newBuilder() {
