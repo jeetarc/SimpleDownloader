@@ -94,8 +94,7 @@ public class DownloadService extends Service {
         DownloadService service = runningService;
 
         if (service != null) service.handleResumed(task);
-        else
-            startServiceForTask(task, ACTION_ATTACH_RESUME);
+        else startServiceForTask(task, ACTION_ATTACH_RESUME);
     }
 
     static void onTaskWaitingForNetwork(DownloadTask task) {
