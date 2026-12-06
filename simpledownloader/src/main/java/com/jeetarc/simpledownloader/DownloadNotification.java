@@ -386,6 +386,15 @@ public final class DownloadNotification {
         return colorized;
     }
 
+    public boolean isAutoCancel() {
+        return autoCancel;
+    }
+    
+    @Nullable
+    public PendingIntent getClickIntent() {
+        return clickIntent;
+    }
+
     @Nullable
     public Bitmap getThumbnail() {
         return thumbnail;
