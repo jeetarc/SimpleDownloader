@@ -431,16 +431,6 @@ class TaskDatabase extends SQLiteOpenHelper {
 		return queryTaskStates(OWNER_ID + "=?", new String[]{ownerId}, CREATED_AT + " ASC", null);
 	}
 	
-	<T> List<TaskState> loadTaskStatesForOwner(String ownerId, TaskField<T> field, T value) {
-		if (mClosed) return new ArrayList<TaskState>();
-		FieldQuery query = createFieldQuery(field, value);
-		String selection = "(" + OWNER_ID + "=? AND " + query.selection + ")";
-		String[] args = new String[1 + (query.args == null ? 0 : query.args.length)];
-		args[0] = ownerId;
-		if (query.args != null) System.arraycopy(query.args, 0, args, 1, query.args.length);
-		return queryTaskStates(selection, args, CREATED_AT + " ASC", null);
-	}
-	
 	private List<TaskState> queryTaskStates(String selection, String[] args, String orderBy, String limit) {
 		List<TaskState> tasks = new ArrayList<TaskState>();
 		if (mClosed) return tasks;
