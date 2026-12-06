@@ -9,6 +9,7 @@ package app.jeetarc.simpledownloader;
 import android.Manifest
 import android.content.SharedPreferences
 import android.content.res.ColorStateList
+import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
@@ -27,6 +28,7 @@ import com.jeetarc.simpledownloader.DownloadTask
 import com.jeetarc.simpledownloader.SimpleDownloader
 
 import app.jeetarc.simpledownloader.databinding.MainBinding
+
 
 class MainActivity: AppCompatActivity() {
 	private lateinit var binding: MainBinding
@@ -54,6 +56,13 @@ class MainActivity: AppCompatActivity() {
 		setupViewPager()
 		setupDownloaderListener()
 		requestNotificationPermission()
+		handleNotificationClick(intent)
+	}
+	
+	override fun onNewIntent(intent: Intent) {
+		super.onNewIntent(intent)
+		setIntent(intent)
+		handleNotificationClick(intent)
 	}
 	
 	private fun setupViewPager() {
@@ -61,17 +70,12 @@ class MainActivity: AppCompatActivity() {
 		binding.viewPagerNav.adapter = navBarAdapter
 		
 		binding.viewPagerNav.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
-			override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
-				
-			}
+			override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {}
+			override fun onPageScrollStateChanged(state: Int) {}
 			
 			override fun onPageSelected(position: Int) {
 				binding.bottomNav.menu.findItem(position).isChecked = true
 				selectedItemPref.edit().putInt("selectedItem", position).apply()
-			}
-			
-			override fun onPageScrollStateChanged(state: Int) {
-				
 			}
 		})
 		
@@ -92,12 +96,6 @@ class MainActivity: AppCompatActivity() {
 		})
 	}
 	
-	private fun requestNotificationPermission() {
-		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-			ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1001)
-		}
-	}
-	
 	private class NavBarAdapter(fragmentManager: FragmentManager) : FragmentStatePagerAdapter(fragmentManager) {
 		override fun getCount(): Int = 2
 		
@@ -107,6 +105,21 @@ class MainActivity: AppCompatActivity() {
 				1 -> TaskListFragment()
 				else -> throw IllegalStateException("Invalid page position: $position")
 			}
+		}
+	}
+	
+	private fun requestNotificationPermission() {
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+			ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1001)
+		}
+	}
+	
+	private fun handleNotificationClick(intent: Intent?) {
+		val pageIndex = intent?.getIntExtra("page_index", -1) ?: -1
+		
+		if (pageIndex != -1) {
+			binding.viewPagerNav.currentItem = pageIndex
+			binding.bottomNav.menu.getItem(pageIndex).isChecked = true
 		}
 	}
 	
