@@ -247,9 +247,9 @@ final class SlotManager {
             }
 
             ensureExecutorLocked();
-            EventDispatcher.onResumed(task);
             startPendingManualRetryLocked(task);
             task.setFuture(executor.submitTask(task, sequence.incrementAndGet()));
+            EventDispatcher.onResumed(task);
         }
     }
 
