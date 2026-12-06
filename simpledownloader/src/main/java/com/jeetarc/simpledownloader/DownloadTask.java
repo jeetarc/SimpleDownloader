@@ -113,8 +113,8 @@ public class DownloadTask {
 		default void onPaused(DownloadTask task) {}
 		default void onResumed(DownloadTask task) {}
 		default void onCancelled(DownloadTask task) {}
-		default void onComplete(Uri outputUri, DownloadTask task) {}
-		default void onError(Uri outputUri, Exception error, DownloadTask task) {}
+		default void onComplete(@Nullable Uri outputUri, DownloadTask task) {}
+		default void onError(@Nullable Uri outputUri, Exception error, DownloadTask task) {}
 		default void onRemoved(boolean outputDeleted, DownloadTask task) {}
 		default void onRetry(int attempt, DownloadTask task) {}
 		default void onWaitingForNetwork(int networkType, DownloadTask task) {}
