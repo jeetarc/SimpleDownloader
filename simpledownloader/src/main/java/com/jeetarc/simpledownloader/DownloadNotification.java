@@ -108,8 +108,7 @@ public final class DownloadNotification {
         private boolean vibrationEnabled = false;
         private long[] vibrationPattern = null;
 
-        public Builder() {
-        }
+        public Builder() {}
 
         public Builder setChannelId(String channelId) {
             if (channelId != null && channelId.trim().length() > 0) this.channelId = channelId.trim();
@@ -164,6 +163,10 @@ public final class DownloadNotification {
         public DownloadNotification build() {
             return new DownloadNotification(this);
         }
+    }
+
+    public static Builder builder() {
+        return new Builder();
     }
 
     public static DownloadNotification getInstance() {
