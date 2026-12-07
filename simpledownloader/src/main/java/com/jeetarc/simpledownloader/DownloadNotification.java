@@ -299,7 +299,7 @@ public final class DownloadNotification {
             return null;
         }
 
-        public Notification buildProgress(Notification.Builder builder, DownloadTask task, @Nullable Bitmap thumbnail, String message, @Nullable String subText, boolean indeterminate) {
+        public Notification buildProgress(Notification.Builder builder, DownloadTask task, @Nullable Bitmap thumbnail, String content, @Nullable String subText, boolean indeterminate) {
             return null;
         }
 
