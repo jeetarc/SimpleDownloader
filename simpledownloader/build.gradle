@@ -3,7 +3,7 @@ plugins {
     id "maven-publish"
 }
 
-version = "1.0.2" // library version
+version = "1.1.0" // library version
 
 android {
     namespace "com.jeetarc.simpledownloader"
