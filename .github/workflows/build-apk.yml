@@ -1,38 +1,26 @@
-name: Build APK
+name: Sync SourceForge
 
-# manual only
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  build:
+  sync:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Set up Java
-        uses: actions/setup-java@v5
+      - uses: actions/checkout@v4
         with:
-          distribution: temurin
-          java-version: '17'
+          fetch-depth: 0
 
-      - name: Decode keystore
-        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > ${{ runner.temp }}/release.jks
-
-      - name: Build APK
-        run: |
-          chmod +x ./gradlew
-          ./gradlew :app:assembleRelease --no-daemon
+      - name: Push to SourceForge
         env:
-          KEYSTORE_FILE: ${{ runner.temp }}/release.jks
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v6
-        with:
-          name: SimpleDownloader-apk
-          path: app/build/outputs/apk/release/*.apk
+          SF_KEY: ${{ secrets.SF_SSH_PRIVATE_KEY }}
+          SF_HOSTS: ${{ secrets.SF_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SF_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SF_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519
+          git push ssh://jeetarc@git.code.sf.net/p/simpledownloader-jeearc/code HEAD:refs/heads/main --tags
