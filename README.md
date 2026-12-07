@@ -46,7 +46,7 @@ DownloadTask task = SimpleDownloader.getInstance(context)
 - Built-in file overwrite support
 - Automatic file name and MIME type resolution
 - Progress, speed, ETA, status, and lifecycle callbacks
-- Progress, completion, and error notifications with actions, thumbnails, and more.
+- Progress, completion, and error notifications with actions, thumbnails, customization and more.
 - Optional foreground execution
 - Custom OkHttpClient support
 - Custom task Comparator
@@ -943,6 +943,12 @@ DownloadNotification notification = DownloadNotification.builder()
 
 To castomize the notifications, use `DownloadNotification.Factory`. Override only the notification methods you want to customize. Returning null uses the library's default:
 ```java
+notification.setFactory(new DownloadNotification.Factory() {
+	@Override
+	public Notification buildProgress(Notification.Builder builder, DownloadTask task, Bitmap thumbnail, String content, String subText, boolean indeterminate) {
+		
+		builder.setContentTitle(task.getFileName())
+		       .setContentText(content)
 notification.setFactory(new DownloadNotification.Factory() {
 	@Override
 	public Notification buildProgress(Notification.Builder builder, DownloadTask task, Bitmap thumbnail, String content, String subText, boolean indeterminate) {
