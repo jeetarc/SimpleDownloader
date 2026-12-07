@@ -23,4 +23,12 @@ jobs:
           printf '%s\n' "$SF_KEY" > ~/.ssh/id_ed25519
           printf '%s\n' "$SF_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/id_ed25519
-          git push ssh://jeetarc@git.code.sf.net/p/simpledownloader-jeearc/code HEAD:refs/heads/main --tags
+
+          URL=ssh://jeetarc@git.code.sf.net/p/simpledownloader-jeearc/code
+
+          git push "$URL" HEAD:refs/heads/main
+
+          git for-each-ref --format='%(refname)' refs/tags \
+            | grep -vxFf <(git ls-remote --tags --refs "$URL" | cut -f2) \
+            | sed 's/.*/&:&/' \
+            | xargs -r git push "$URL"
