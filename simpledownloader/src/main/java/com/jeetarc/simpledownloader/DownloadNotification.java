@@ -295,22 +295,19 @@ public final class DownloadNotification {
         * Builds a group summary notification that holds all download task notifications.
         * Override this method only if you want to customize the summary notification.
         */
-        public Notification buildSummary(@NonNull Notification.Builder builder, int count, boolean foregroundMode) {
+        public Notification buildSummary(Notification.Builder builder, int count, boolean foregroundMode) {
             return null;
         }
 
-        public Notification buildProgress(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Bitmap thumbnail,
-            @NonNull String message, @Nullable String subText, boolean indeterminate) {
+        public Notification buildProgress(Notification.Builder builder, DownloadTask task, @Nullable Bitmap thumbnail, String message, @Nullable String subText, boolean indeterminate) {
             return null;
         }
 
-        public Notification buildComplete(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Uri fileUri,
-            @Nullable Bitmap thumbnail) {
+        public Notification buildComplete(Notification.Builder builder, DownloadTask task, @Nullable Uri fileUri, @Nullable Bitmap thumbnail) {
             return null;
         }
 
-        public Notification buildFailed(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Throwable error,
-            @Nullable Bitmap thumbnail) {
+        public Notification buildFailed(Notification.Builder builder, DownloadTask task, Throwable error, @Nullable Bitmap thumbnail) {
             return null;
         }
     }
