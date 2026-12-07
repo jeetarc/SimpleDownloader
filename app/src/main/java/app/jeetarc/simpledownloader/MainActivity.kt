@@ -86,11 +86,11 @@ class MainActivity: AppCompatActivity() {
 	
 	private fun setupDownloaderListener() {
 		app.getDownloader().addListener(object : SimpleDownloader.Listener {
-			override fun onComplete(outputUri: Uri, task: DownloadTask) {
+			override fun onComplete(outputUri: Uri?, task: DownloadTask) {
 				App.showToast("Download complete!")
 			}
 			
-			override fun onError(outputUri: Uri, err: Exception, task: DownloadTask) {
+			override fun onError(outputUri: Uri?, err: Exception, task: DownloadTask) {
 				App.showToast("Download failed: " + err.message)
 			}
 		})
