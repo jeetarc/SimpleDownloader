@@ -2,9 +2,7 @@
 
 [![JitPack](https://jitpack.io/v/jeetarc/SimpleDownloader.svg)](https://jitpack.io/#jeetarc/SimpleDownloader)
 [![GitHub release](https://img.shields.io/github/v/release/jeetarc/SimpleDownloader?include_prereleases)](https://github.com/jeetarc/SimpleDownloader/releases)
-[![Android API](https://img.shields.io/badge/Android-API%2021%2B-3DDC84?logo=android&logoColor=white)](https://github.com/jeetarc/SimpleDownloader/releases/download/1.0.2/SimpleDownloader-1.0.2.apk)
-[![Reddit](https://img.shields.io/badge/Reddit-%20community-FF4500?logo=reddit&logoColor=white)](https://www.reddit.com/r/SimpleDownloader/)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![Android API](https://img.shields.io/badge/Android-API%2021%2B-3DDC84?logo=android&logoColor=white)](https://github.com/jeetarc/SimpleDownloader/releases/download/1.0.2/SimpleDownloader-1.0.2.apk) [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Reddit](https://img.shields.io/badge/Reddit-%20community-FF4500?logo=reddit&logoColor=white)](https://www.reddit.com/r/SimpleDownloader/)
 
 SimpleDownloader is an Android file downloader library. It handles the parts that usually make downloading difficult: queues, concurrent downloads, pause and resume, unstable networks, scoped storage, task persistence, foreground, notifications, progress updates, etc.
 
@@ -627,62 +625,39 @@ downloader.releaseAllCallbacks();
 
 ## Restore tasks & Database
 
-Restore methods are configured on the `SimpleDownloader.Builder`.
-Only one restore mode can be configured on a builder:
-
-- `setAutoRestore(true)`
-- `restoreTasks()`
-- `restoreTasks(field, value)`
-
-
-### Automatic Restore
-
-Automatic restoration of previously saved download tasks. Auto restore is enabled by default.
+Restore methods are configured on the `SimpleDownloader.Builder`:
 
 ```java
 SimpleDownloader downloader = SimpleDownloader.builder(context)
-    .setAutoRestore(true)
+    .restoreTasks(true) // Enabled by default
     .build();
 ```
+When desabled the previous tasks won't be restore. 
 
-When enabled, SimpleDownloader restores the saved tasks for this owner and automatically resumes eligible tasks.
-
-### Explicit restore
-
-Restore all saved tasks
-
+You can control whether previously active/downloading tasks should automatically resume after restore using:
 ```java
-SimpleDownloader downloader = new SimpleDownloader.Builder(context)
-    .enableHistory(true)
-    .restoreTasks()
+SimpleDownloader downloader = SimpleDownloader.builder(context)
+    .setResumeActiveOnRestore(true) // Enabled by default
     .build();
 ```
-
-Restored active downloads are restored as paused. Resume the tasks you want to continue:
+When desabled the task restored as paused, You can resume them normally whenever you want:
 
 ```java
 downloader.resumeAll();
-```
-
-### Restore matching tasks
-
-Restore only tasks matching a field and value:
-
-```java
-SimpleDownloader downloader = new SimpleDownloader.Builder(context)
-    .restoreTasks(TaskField.STATUS, Status.PAUSED)
-    .build();
+// Or
+DownloadTask task = downloader.getTask(id);
+task.resume();
 ```
 
 Finished tasks are kept in the database only when history is enabled:
 
 ```java
 SimpleDownloader downloader = SimpleDownloader.builder(context)
-   .enableHistory(true)
+   .enableHistory(true) // Desabled by default
    .built();
 ```
 
-### Clear database
+**Clear database**
 
 Clear the persisted data for the tasks form the database or reset the internal data table. 
 This does not delete the downloaded file or remove the task from in-memory registry.
@@ -948,31 +923,103 @@ Notifications are disabled by default. Foreground mode automatically enables not
 - Foreground mode cannot be enabled without notifications.
 - Notifications can be enabled without foreground mode.
 
+Use `DownloadNotification.getInstance()` to get a copy of the default notification configuration, then customize only the options you need:
 ```java
-DownloadNotification notification = new DownloadNotification()
-    .setChannelId("downloads")
-    .setChannelName("Downloads")
-    .setSmallIcon(R.drawable.ic_download)
-    .setCompleteIcon(R.drawable.ic_download_done)
-    .setErrorIcon(R.drawable.ic_download_error)
-    .setColorAccent(0xFF0087E5);
+DownloadNotification notification = DownloadNotification.getInstance();
 
+notification.setAutoCancel(false)
+    .setShowPauseAction(true)
+    .setShowCancelAction(false);
+```
+
+You can create a notification configuration from using `DownloadNotification.Builder`:
+```java
+DownloadNotification notification = DownloadNotification.builder()
+    .setChannelId("my_downloads")
+    .setChannelName("My Downloads")
+    .setChannelDescription("Download notifications")
+    .build();
+```
+
+To castomize the notifications, use `DownloadNotification.Factory`. Override only the notification methods you want to customize. Returning null uses the library's default:
+```java
+notification.setFactory(new DownloadNotification.Factory() {
+	@Override
+	public Notification buildProgress(Notification.Builder builder, DownloadTask task, Bitmap thumbnail, String content, String subText, boolean indeterminate) {
+		
+		builder.setContentTitle(task.getFileName())
+		       .setContentText(content)
+		       .setProgress(100, task.getProgress(), indeterminate);
+		
+		if (task.isPaused()) {
+			builder.addAction(android.R.drawable.ic_media_play, "Resume", DownloadService.performAction(DownloadService.ACTION_RESUME, task));
+		} else {
+			builder.addAction(android.R.drawable.ic_media_pause, "Pause", DownloadService.performAction(DownloadService.ACTION_PAUSE, task));
+		}
+		
+		if (thumbnail != null) builder.setLargeIcon(thumbnail);
+		return builder.build();  // return your custom Notification
+	}
+	
+	@Override
+	public Notification buildComplete(Notification.Builder builder, DownloadTask task, Uri fileUri, Bitmap thumbnail) {
+		// Customize complete notification.
+		return builder.build();
+	}
+	
+	@Override
+	public Notification buildFailed(Notification.Builder builder, DownloadTask task, Throwable error, Bitmap thumbnail) {
+		// Customize failed notification 
+		return builder.build();
+	}
+	
+	@Override
+	public Notification buildSummary(Notification.Builder builder, int count, boolean foregroundMode) {
+		// Customize the group summary notification
+		return builder.build();
+	}
+}
+```
+
+Use the action strings when building custom notification actions that talk to the service:
+```java
+DownloadService.ACTION_PAUSE DownloadService.ACTION_RESUME
+DownloadService.ACTION_CANCEL
+DownloadService.ACTION_RETRY
+DownloadService.ACTION_DISMISS
+DownloadService.ACTION_REMOVE
+DownloadService.EXTRA_TASK_ID
+```
+
+Use `DownloadService.performAction(...)` to perform any action on the service:
+```java
+PendingIntent pauseIntent = DownloadService.performAction(DownloadService.ACTION_PAUSE, task);
+```
+
+Apply the notification to the downloader:
+```java
 SimpleDownloader downloader = SimpleDownloader.builder(context)
     .enableNotifications(true)
     .setNotification(notification)
     .build();
 ```
 
-`DownloadNotification` configuration is optional. When notifications are enabled without a custom configuration, the default configuration is used.
-
-Available notification configuration includes:
-
+**DownloadNotification.Builder configurations:**
 ```java
 .setChannelId(String channelId)
 .setChannelName(String channelName)
 .setChannelDescription(String channelDescription)
 .setChannelImportance(int channelImportance)
-.setForegroundNotificationId(int foregroundNotificationId)
+.setForegroundId(int foregroundNotificationId)
+.setSoundEnabled(boolean soundEnabled)
+.setSound(Uri soundUri)
+.setVibrationEnabled(boolean vibrationEnabled)
+.setVibrationPattern(long[] vibrationPattern)
+.build()
+```
+
+**DownloadNotification configurations:**
+```java
 .setSmallIcon(int smallIcon)
 .setCompleteIcon(int completeIcon)
 .setErrorIcon(int errorIcon)
@@ -980,10 +1027,9 @@ Available notification configuration includes:
 .setColorAccentResource(int colorAccentRes)
 .clearColorAccent()
 .setColorized(boolean colorized)
-.setSoundEnabled(boolean soundEnabled)
-.setSound(Uri soundUri)
-.setVibrationEnabled(boolean vibrationEnabled)
-.setVibrationPattern(long[] vibrationPattern)
+.setAutoCancel(boolean autoCancel)
+.setClickIntent(PendingIntent pendingIntent)
+.setGroupKey(String groupKey)
 .setLockscreenVisibility(int visibility)
 .setThumbnail(Bitmap bitmap)
 .clearThumbnail()
@@ -994,7 +1040,11 @@ Available notification configuration includes:
 .setShowCompleteNotification(boolean showCompleteNotification)
 .setShowErrorNotification(boolean showErrorNotification)
 .setNotificationUpdateInterval(long millis)
+.setFactory(Factory factory)
+.clearFactory()
 ```
+
+`DownloadNotification` configuration is optional. When notifications are enabled without a custom configuration, the default configuration is used.
 
 SimpleDownloader has a built-in thumbnail system for notifications. It can generate thumbnails from supported video, image, audio, APK, and PDF files.
 
