@@ -1,0 +1,52 @@
+name: Sync SourceForge
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure SSH
+        env:
+          SF_PRIVATE_KEY: ${{ secrets.SF_SSH_PRIVATE_KEY }}
+          SF_KNOWN_HOSTS: ${{ secrets.SF_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$SF_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+          printf '%s\n' "$SF_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Fetch GitHub updates
+        run: |
+          git fetch origin main --tags
+
+      - name: Configure SourceForge
+        run: |
+          git remote add sourceforge \
+            ssh://jeetarc@git.code.sf.net/p/simpledownloader-jeearc/code
+
+      - name: Sync main branch
+        run: |
+          git push sourceforge origin/main:main
+
+      - name: Sync tags
+        run: |
+          git push sourceforge --tags
+
+      - name: Success
+        run: echo "SourceForge synchronization completed!"
+        
