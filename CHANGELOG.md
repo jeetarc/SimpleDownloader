@@ -1,3 +1,101 @@
+## v1.1.0
+
+Big notification Update, makes multi-instance downloading more reliable, simplifies download restoration, improves event management, and much more.
+
+### What's New
+
+- Added a centralized `DownloaderRegistry` to manage all `SimpleDownloader` instances.
+- Redesigned the notification system with `DownloadNotification.Builder` for better notification channel configuration:
+```java
+DownloadNotification notification = new DownloadNotification.Builder()
+    .setChannelId("downloads")
+    .setChannelName("Downloads")
+    .build();
+```
+
+- You can now set a custom click intent for notifications using `.setClickIntent(pendingIntent)`.
+- Added `.setAutoCancel(...)` and `.setGroupKey(...)`.
+
+- You can now fully customize progress, completed, failed, and summary notifications using `DownloadNotification.Factory`:
+```java
+notification.setFactory(new DownloadNotification.Factory() {
+    @Override
+    public Notification buildProgress(Notification.Builder builder, DownloadTask task, Bitmap thumbnail, String content, String subText, boolean indeterminate) {
+
+        builder.setContentTitle(task.getFileName())
+            .setContentText(content)
+            .setProgress(100, task.getProgress(), indeterminate);
+
+        if (task.isPaused()) {
+            builder.addAction(android.R.drawable.ic_media_play, "Resume", DownloadService.performAction(DownloadService.ACTION_RESUME, task));
+        } else {
+            builder.addAction(android.R.drawable.ic_media_pause, "Pause", DownloadService.performAction(DownloadService.ACTION_PAUSE, task));
+        }
+
+        if (thumbnail != null) builder.setLargeIcon(thumbnail);
+        return builder.build(); // Return your custom Notification
+    }
+});
+
+// Override complete, failed, and summary notifications in the same way if you want to customize them.
+```
+
+- Added public notification action constants for custom notifications.
+- Added complete getters for notification configuration.
+- Added `DownloadService.performAction(action, task)` to perform actions on the service.
+- Improved notification handling and lifecycle management.
+- Improved event dispatching and listener handling, with updated lifecycle event ordering.
+- Implemented progress update coalescing to reduce unnecessary UI update processing.
+- Simplified task restoration with `.restoreTasks(true)` and `.setResumeActiveOnRestore(true)` in `SimpleDownloader.Builder`.
+- Genaral clean-up and improvements.
+
+### Migration
+
+Upgrading from v1.0.2
+
+**1. Update the dependency:**
+
+```gradle
+implementation "com.github.jeetarc:SimpleDownloader:1.1.0"
+```
+
+**2. Update `DownloadNotification` initialization (if you're using it):**
+
+Old style (no longer supported):
+
+```java
+DownloadNotification notification = new DownloadNotification()
+    .setChannelName(...)
+    .setSmallIcon(...)
+    .setShowThumbnail(...);
+```
+
+New recommended style:
+
+```java
+DownloadNotification notification = new DownloadNotification.Builder()
+    .setChannelId("my_downloads")
+    .setChannelName("Downloads")
+    .build();
+
+notification.setShowPauseAction(true) // Enabled by default
+    .setShowCancelAction(true) // Enabled by default
+    .setClickIntent(pendingIntent)
+    .setAutoCancel(true); // Enabled by default
+```
+
+**3. Restore tasks:**
+
+The old restore methods have been removed: `setAutoRestore(true)`, `restoreTasks()`, and `restoreTasks(field, value)`.
+Task restoration is now much simpler. Just use:
+
+```java
+SimpleDownloader downloader = SimpleDownloader.builder(context)
+    .restoreTasks(true) // Enabled by default
+    .setResumeActiveOnRestore(true) // Enabled by default
+    .build();
+```
+
 ## v1.0.2
 improved pause and concurrency handling, better restore behavior, notifications, foreground service management, and HTTP response handling.
 
