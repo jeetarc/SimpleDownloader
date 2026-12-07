@@ -30,7 +30,7 @@ DownloadTask task = SimpleDownloader.getInstance(context)
 </table>
 
 **Sample APK to test:**
-[SimpleDownloader-sample-1.0.2.apk](https://github.com/jeetarc/SimpleDownloader/releases/download/1.0.2/SimpleDownloader-1.0.2.apk)
+[SimpleDownloader-sample-1.1.0.apk](https://github.com/jeetarc/SimpleDownloader/releases/download/1.1.0/SimpleDownloader-1.1.0.apk)
 
 ## Features
 
@@ -72,7 +72,7 @@ Add SimpleDownloader to your app module:
 
 ```gradle
 dependencies {
-    implementation "com.github.jeetarc:SimpleDownloader:1.0.2"
+    implementation "com.github.jeetarc:SimpleDownloader:1.1.0"
 }
 ```
 
@@ -372,7 +372,7 @@ Disable it for production releases.
 
 More:
 - [Callbacks and Listeners](#Callbacks-and-Listeners)
-- [Restore tasks](#Restore-tasks-&-Database)
+- [Restore tasks](#Restore-tasks-and-Database)
 - [Foreground and Notifications](#Foreground-and-Notifications)
 - [Cleanup](#Cleanup)
 
@@ -623,7 +623,7 @@ downloader.removeObserver(observer);
 downloader.releaseAllCallbacks();
 ```
 
-## Restore tasks & Database
+## Restore tasks and Database
 
 Restore methods are configured on the `SimpleDownloader.Builder`:
 
@@ -640,7 +640,7 @@ SimpleDownloader downloader = SimpleDownloader.builder(context)
     .setResumeActiveOnRestore(true) // Enabled by default
     .build();
 ```
-When desabled the task restored as paused, You can resume them normally whenever you want:
+When desabled, the task restored as paused, You can resume them normally whenever you want:
 
 ```java
 downloader.resumeAll();
@@ -943,12 +943,6 @@ DownloadNotification notification = DownloadNotification.builder()
 
 To castomize the notifications, use `DownloadNotification.Factory`. Override only the notification methods you want to customize. Returning null uses the library's default:
 ```java
-notification.setFactory(new DownloadNotification.Factory() {
-	@Override
-	public Notification buildProgress(Notification.Builder builder, DownloadTask task, Bitmap thumbnail, String content, String subText, boolean indeterminate) {
-		
-		builder.setContentTitle(task.getFileName())
-		       .setContentText(content)
 notification.setFactory(new DownloadNotification.Factory() {
 	@Override
 	public Notification buildProgress(Notification.Builder builder, DownloadTask task, Bitmap thumbnail, String content, String subText, boolean indeterminate) {
