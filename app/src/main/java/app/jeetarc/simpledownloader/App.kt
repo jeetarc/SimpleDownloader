@@ -45,7 +45,6 @@ class App : Application() {
                 .setReadTimeout(15000)
                 .setRetryCount(3)
                 .setHoldSlotOnPause(true)
-                .setResumeActiveOnRestore(false)
                 .enableSorting(true)
                 .build()
 
