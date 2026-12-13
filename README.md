@@ -229,9 +229,8 @@ Available `SimpleDownloader.Builder` settings:
 .setRetryPolicy(RetryPolicy retryPolicy)
 .enableResumeOnNetworkGain(boolean enable)
 .setHoldSlotOnPause(boolean enable)
-.setAutoRestore(boolean enable)
-.restoreTasks()
-.restoreTasks(TaskField<?> field, Object value)
+.restoreTasks(boolean enable)
+.setResumeActiveOnRestore(boolean enable)
 .enableSorting(boolean enable)
 .setTaskComparator(Comparator<DownloadTask> comparator)
 ```
@@ -306,7 +305,6 @@ Available SimpleDownloader instance settings:
 .enableHistory(boolean enable)
 .enableForeground(boolean enable)
 .enableNotifications(boolean enable)
-.setNotification(DownloadNotification notification)
 .setProgressInterval(long ms)
 .setConnectTimeout(int ms)
 .setReadTimeout(int ms)
@@ -1252,7 +1250,7 @@ https://github.com/jeetarc/SimpleDownloader/issues
 
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/assets/SimpleDownloader-logo-rounded-512x512px.png" style="width: 30%;" />
+  <img src="https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/assets/SimpleDownloader-logo-rounded-512x512px.png" style="width: 20%;" />
 </p>
 
 *Copyright (c) 2026 Jeet / Jeetarc.*
