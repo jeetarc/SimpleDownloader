@@ -1250,4 +1250,8 @@ String mimeFromUrl = TypeResolver.getMimeFromUrl(fileUrl);
 Found a problem or have a suggestion? Open an issue:
 https://github.com/jeetarc/SimpleDownloader/issues
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/assets/SimpleDownloader-logo-rounded-512x512px.png" style="width: 30%;" />
+</p>
+
 Copyright (c) 2026 Jeet / Jeetarc.
