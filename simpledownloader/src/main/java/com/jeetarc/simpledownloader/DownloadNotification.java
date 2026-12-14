@@ -6,6 +6,7 @@ package com.jeetarc.simpledownloader;
 * This source code is part of SimpleDownloader and licenced under SimpleDownloader Licence - v1.0.
 */
 
+import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.Notification;
 import android.app.PendingIntent;
@@ -21,15 +22,16 @@ import androidx.annotation.Nullable;
  * behavior used by download notifications.
  */
 public final class DownloadNotification {
+    final NotificationChannel channel;
     final String channelId;
     final String channelName;
     final String channelDescription;
     final int channelImportance;
-    final int foregroundNotificationId;
     final boolean soundEnabled;
     final Uri soundUri;
     final boolean vibrationEnabled;
     final long[] vibrationPattern;
+    final int foregroundNotificationId;
 
     String groupKey = "simpledownloader_download_group";
     int smallIcon = android.R.drawable.stat_sys_download;
@@ -53,20 +55,22 @@ public final class DownloadNotification {
     private static final DownloadNotification DEFAULT_INSTANCE = new DownloadNotification.Builder().build();
 
     private DownloadNotification(Builder builder) {
+        this.channel = builder.channel;
         this.channelId = builder.channelId;
         this.channelName = builder.channelName;
         this.channelDescription = builder.channelDescription;
         this.channelImportance = builder.channelImportance;
-        this.foregroundNotificationId = builder.foregroundNotificationId;
         this.soundEnabled = builder.soundEnabled;
         this.soundUri = builder.soundUri;
         this.vibrationEnabled = builder.vibrationEnabled;
         this.vibrationPattern = builder.vibrationPattern == null ? null : builder.vibrationPattern.clone();
+        this.foregroundNotificationId = builder.foregroundNotificationId;
     }
 
     DownloadNotification(DownloadNotification source) {
         if (source == null) throw new IllegalArgumentException("Notification source cannot be null.");
-
+        
+        channel = source.channel;
         channelId = source.channelId;
         channelName = source.channelName;
         channelDescription = source.channelDescription;
@@ -98,73 +102,92 @@ public final class DownloadNotification {
     }
 
     public static final class Builder {
+        private NotificationChannel channel = null;
         private String channelId = "simpledownloader_downloads";
         private String channelName = "Downloads";
         private String channelDescription = null;
         private int channelImportance = NotificationManager.IMPORTANCE_DEFAULT;
-        private int foregroundNotificationId = 7001;
         private boolean soundEnabled = false;
         private Uri soundUri = null;
         private boolean vibrationEnabled = false;
         private long[] vibrationPattern = null;
+        private int foregroundNotificationId = 7001;
+        private boolean channelConfigSet = false;
 
         public Builder() {}
+        
+        public Builder setChannel(NotificationChannel channel) {
+            this.channel = channel;
+            return this;
+        }
 
         public Builder setChannelId(String channelId) {
             if (channelId != null && channelId.trim().length() > 0) this.channelId = channelId.trim();
+            this.channelConfigSet = true;
             return this;
         }
 
         public Builder setChannelName(String channelName) {
             if (channelName != null && channelName.trim().length() > 0) this.channelName = channelName.trim();
+            this.channelConfigSet = true;
             return this;
         }
 
         public Builder setChannelDescription(String channelDescription) {
             this.channelDescription = channelDescription;
+            this.channelConfigSet = true;
             return this;
         }
 
         public Builder setChannelImportance(int channelImportance) {
             this.channelImportance = channelImportance;
-            return this;
-        }
-
-        public Builder setForegroundId(int foregroundNotificationId) {
-            if (foregroundNotificationId <= 0) throw new IllegalArgumentException("Foreground ID must be greater than 0.");
-            this.foregroundNotificationId = foregroundNotificationId;
+            this.channelConfigSet = true;
             return this;
         }
 
         public Builder setSoundEnabled(boolean soundEnabled) {
             this.soundEnabled = soundEnabled;
             if (!soundEnabled) this.soundUri = null;
+            this.channelConfigSet = true;
             return this;
         }
 
         public Builder setSound(Uri soundUri) {
             this.soundUri = soundUri;
             this.soundEnabled = soundUri != null;
+            this.channelConfigSet = true;
             return this;
         }
 
         public Builder setVibrationEnabled(boolean vibrationEnabled) {
             this.vibrationEnabled = vibrationEnabled;
             if (!vibrationEnabled) this.vibrationPattern = null;
+            this.channelConfigSet = true;
             return this;
         }
 
         public Builder setVibrationPattern(long[] vibrationPattern) {
             this.vibrationPattern = vibrationPattern;
             this.vibrationEnabled = vibrationPattern != null && vibrationPattern.length > 0;
+            this.channelConfigSet = true;
+            return this;
+        }
+        
+        public Builder setForegroundId(int foregroundNotificationId) {
+            if (foregroundNotificationId <= 0) throw new IllegalArgumentException("Foreground ID must be greater than 0.");
+            this.foregroundNotificationId = foregroundNotificationId;
             return this;
         }
 
         public DownloadNotification build() {
+            if (channel != null && channelConfigSet) {
+                throw new IllegalStateException("Cannot use .setChannel(...) together with individual channel configuration. Pass a NotificationChannel object or set individual channel properties.");
+            }
+            
             return new DownloadNotification(this);
         }
     }
-
+    
     public static Builder builder() {
         return new Builder();
     }
@@ -295,19 +318,22 @@ public final class DownloadNotification {
         * Builds a group summary notification that holds all download task notifications.
         * Override this method only if you want to customize the summary notification.
         */
-        public Notification buildSummary(Notification.Builder builder, int count, boolean foregroundMode) {
+        public Notification buildSummary(@NonNull Notification.Builder builder, int count, boolean foregroundMode) {
             return null;
         }
 
-        public Notification buildProgress(Notification.Builder builder, DownloadTask task, @Nullable Bitmap thumbnail, String content, @Nullable String subText, boolean indeterminate) {
+        public Notification buildProgress(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Bitmap thumbnail,
+            @NonNull String message, @Nullable String subText, boolean indeterminate) {
             return null;
         }
 
-        public Notification buildComplete(Notification.Builder builder, DownloadTask task, @Nullable Uri fileUri, @Nullable Bitmap thumbnail) {
+        public Notification buildComplete(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Uri fileUri,
+            @Nullable Bitmap thumbnail) {
             return null;
         }
 
-        public Notification buildFailed(Notification.Builder builder, DownloadTask task, Throwable error, @Nullable Bitmap thumbnail) {
+        public Notification buildFailed(@NonNull Notification.Builder builder, @NonNull DownloadTask task, @Nullable Throwable error,
+            @Nullable Bitmap thumbnail) {
             return null;
         }
     }
@@ -385,7 +411,7 @@ public final class DownloadNotification {
     public boolean isColorized() {
         return colorized;
     }
-
+    
     public boolean isAutoCancel() {
         return autoCancel;
     }
