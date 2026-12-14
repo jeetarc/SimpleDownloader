@@ -40,15 +40,17 @@ final class NotificationBuilder {
     void createChannel() {
         if (notificationManager == null) return;
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
-
-        NotificationChannel channel = new NotificationChannel(config.channelId, config.channelName, config.channelImportance);
-        if (config.channelDescription != null) channel.setDescription(config.channelDescription);
-
-        if (!config.soundEnabled) channel.setSound(null, null);
-        else if (config.soundUri != null) channel.setSound(config.soundUri, null);
-
-        channel.enableVibration(config.vibrationEnabled);
-        if (config.vibrationEnabled && config.vibrationPattern != null) channel.setVibrationPattern(config.vibrationPattern);
+        NotificationChannel channel = config.channel;
+        
+        if (channel == null) {
+            channel = new NotificationChannel(config.channelId, config.channelName, config.channelImportance);
+            if (config.channelDescription != null) channel.setDescription(config.channelDescription);
+            if (!config.soundEnabled) channel.setSound(null, null);
+            else if (config.soundUri != null) channel.setSound(config.soundUri, null);
+            channel.enableVibration(config.vibrationEnabled);
+            if (config.vibrationEnabled && config.vibrationPattern != null) channel.setVibrationPattern(config.vibrationPattern);
+        }
+        
         notificationManager.createNotificationChannel(channel);
     }
 
