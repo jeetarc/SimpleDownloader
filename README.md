@@ -1,8 +1,12 @@
 # SimpleDownloader
 
 [![JitPack](https://jitpack.io/v/jeetarc/SimpleDownloader.svg)](https://jitpack.io/#jeetarc/SimpleDownloader)
-[![GitHub release](https://img.shields.io/github/v/release/jeetarc/SimpleDownloader?include_prereleases)](https://github.com/jeetarc/SimpleDownloader/releases)
-[![Android API](https://img.shields.io/badge/Android-API%2021%2B-3DDC84?logo=android&logoColor=white)](https://github.com/jeetarc/SimpleDownloader/releases/download/1.1.0/SimpleDownloader-1.1.0.apk) [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Reddit](https://img.shields.io/badge/Reddit-%20community-FF4500?logo=reddit&logoColor=white)](https://www.reddit.com/r/SimpleDownloader/)
+[![GitHub Release](https://img.shields.io/github/v/release/jeetarc/SimpleDownloader?include_prereleases&logo=github&logoColor=white)](https://github.com/jeetarc/SimpleDownloader/releases)
+![Downloads](https://jitpack.io/v/jeetarc/SimpleDownloader/month.svg)
+[![License](https://img.shields.io/badge/License-Apache%202.0-D22128?logo=apache&logoColor=white)](https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/LICENSE)
+[![Android API](https://img.shields.io/badge/Android-API%2021%2B-3DDC84?logo=android&logoColor=white)](https://github.com/jeetarc/SimpleDownloader/releases/download/1.1.0/SimpleDownloader-1.1.0.apk)
+[![Reddit](https://img.shields.io/badge/Reddit-%20community-FF4500?logo=reddit&logoColor=white)](https://www.reddit.com/r/SimpleDownloader/)
+[![SourceForge](https://img.shields.io/badge/SourceForge-SimpleDownloader-orange?logo=sourceforge&logoColor=white)](https://sourceforge.net/projects/simpledownloader-jeearc)
 
 SimpleDownloader is an all-in-one Android file downloader library. It handles the parts that usually make downloading difficult: queues, concurrent downloads, pause and resume, unstable networks, scoped storage, task persistence, foreground, notifications, progress updates, etc.
 
