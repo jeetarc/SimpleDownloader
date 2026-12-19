@@ -6,7 +6,6 @@ site_url: https://jeetarc.github.io/SimpleDownloader/
 repo_url: https://github.com/jeetarc/SimpleDownloader
 repo_name: jeetarc/SimpleDownloader
 
-docs_dir: .
 site_dir: ../site
 
 theme:
