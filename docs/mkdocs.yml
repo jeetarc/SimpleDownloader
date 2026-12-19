@@ -42,7 +42,10 @@ extra:
 nav:
   - Documentation:
       - Overview: index.md
+      - Getting Started:
+          - Installation: getting-started/installation.md
+          - Setup: getting-started/setup.md
+          - Quick Start: getting-started/quick-start.md
 
   - Releases:
       - 1.1.0: releases/1.1.0.md
-        
