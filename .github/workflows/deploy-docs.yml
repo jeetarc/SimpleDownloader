@@ -30,7 +30,7 @@ jobs:
       - name: Deploy documentation
         run: |
           mike deploy \
-            --config-file docs/mkdocs.yml \
+            --config-file mkdocs.yml \
             --push \
             --update-aliases \
             1.1.0 latest
