@@ -1,0 +1,51 @@
+
+site_name: SimpleDownloader
+site_description: Documentation for the SimpleDownloader Android library
+site_url: https://jeetarc.github.io/SimpleDownloader/
+
+repo_url: https://github.com/jeetarc/SimpleDownloader
+repo_name: jeetarc/SimpleDownloader
+
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+    - content.tabs.link
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra:
+  version:
+    provider: mike
+
+nav:
+  - Documentation:
+      - Overview: index.md
+      - Getting Started:
+          - Installation: getting-started/installation.md
+          - Setup: getting-started/setup.md
+          - Quick Start: getting-started/quick-start.md
+
+  - Releases:
+      - 1.1.0: releases/1.1.0.md
