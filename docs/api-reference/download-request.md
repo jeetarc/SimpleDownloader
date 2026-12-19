@@ -206,7 +206,7 @@ Use `DownloadRequest.builder()` when you need to configure additional request op
 
 | Method | Description |
 |---|---|
-| `setId(long id)` | Sets the request ID. |
+| `setId(long id)` | Sets the task ID. |
 | `setFileUrl(String fileUrl)` | Sets the download URL. |
 | `setOutput(Uri folderUri, String fileName)` | Sets a URI-based output folder and filename. |
 | `setOutput(Uri folderUri, FileName fileName)` | Sets a URI-based output folder and filename mode. |
