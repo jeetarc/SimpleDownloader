@@ -12,6 +12,25 @@ site_dir: site
 theme:
   name: material
   language: en
+
+  logo: https://raw.githubusercontent.com/jeetarc/SimpleDownloader/main/assets/SimpleDownloader-logo-rounded-512x512px.png
+  favicon: https://raw.githubusercontent.com/jeetarc/SimpleDownloader/main/assets/SimpleDownloader-logo-rounded-512x512px.png
+
+  palette:
+    - scheme: default
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+
+    - scheme: slate
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  
   features:
     - navigation.tabs
     - navigation.sections
