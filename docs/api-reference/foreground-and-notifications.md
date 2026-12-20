@@ -30,7 +30,7 @@ Foreground mode automatically enables notifications.
 - Notifications can be enabled without foreground mode.
 - Foreground mode requires the appropriate manifest permissions.
 
-See [Setup](../getting-started/setup.md) for permission configuration.
+See [Setup](../getting-started/installation-and-setup.md#Setup) for permission configuration.
 
 ## Enable notifications without foreground mode
 
