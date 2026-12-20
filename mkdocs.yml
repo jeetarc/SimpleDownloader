@@ -1,4 +1,3 @@
-
 site_name: SimpleDownloader
 site_description: Documentation for the SimpleDownloader Android library
 site_url: https://jeetarc.github.io/SimpleDownloader/
@@ -30,7 +29,7 @@ theme:
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
-  
+
   features:
     - navigation.tabs
     - navigation.sections
@@ -62,9 +61,29 @@ nav:
   - Documentation:
       - Overview: index.md
       - Getting Started:
-          - Installation: getting-started/installation.md
-          - Setup: getting-started/setup.md
+          - Installation and Setup: getting-started/installation-and-setup.md
           - Quick Start: getting-started/quick-start.md
+
+  - API Reference:
+      - SimpleDownloader: api-reference/simple-downloader.md
+      - Download Request: api-reference/download-request.md
+      - Download Task: api-reference/download-task.md
+      - Listeners and Callbacks: api-reference/listeners-and-callbacks.md
+      - Queue and Concurrency: api-reference/queue-and-concurrency.md
+      - Restore Tasks and Database: api-reference/restore-tasks-and-database.md
+      - Retry Policy: api-reference/retry-policy.md
+      - Task Status and Priority: api-reference/task-status-and-priority.md
+      - Task Fields: api-reference/task-field.md
+      - Foreground and Notifications: api-reference/foreground-and-notifications.md
+      - Error Handling: api-reference/error-handling.md
+      - Custom HTTP Client: api-reference/custom-http-client.md
+      - Custom Task List Order: api-reference/custom-task-list-order.md
+      - File Name and MIME Type: api-reference/file-name-and-mime-type.md
+      - Authorization: api-reference/authorization.md
+      - Network: api-reference/network.md
+      - Checksums: api-reference/checksums.md
+      - Cleanup: api-reference/cleanup.md
+      - Utilities: api-reference/utilities.md
 
   - Releases:
       - 1.1.0: releases/1.1.0.md
