@@ -133,7 +133,7 @@ Example:
     ```kotlin
     val request = DownloadRequest.from(folderPath, FileName.AUTO, fileUrl)
     ```
-Explore [DownloadRequest](../api-reference/download-request.md) for complete instruction.
+Explore [DownloadRequest](api-reference/download-request.md) for complete instruction.
 
 ### DownloadTask
 
@@ -160,7 +160,7 @@ Example:
     val progress = task.progress
     val status = task.status
     ```
-Explore [DownloadTask](tapi-reference/download-task.md) for complete instruction.
+Explore [DownloadTask](api-reference/download-task.md) for complete instruction.
 
 ### Listeners and Observers
 
