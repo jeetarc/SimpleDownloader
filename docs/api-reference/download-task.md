@@ -174,23 +174,15 @@ Remove the listener when it is no longer needed:
 
     ```java
     task.removeListener(listener);
-    ```
-
-=== "Kotlin"
-
-    ```kotlin
-    task.removeListener(listener)
-    ```
-
-=== "Java"
-
-    ```java
+    // Or
     task.removeAllListeners();
     ```
 
 === "Kotlin"
 
     ```kotlin
+    task.removeListener(listener)
+    // Or
     task.removeAllListeners()
     ```
 
