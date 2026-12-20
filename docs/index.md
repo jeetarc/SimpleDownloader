@@ -1,14 +1,84 @@
 # SimpleDownloader Documentation
 
-# API Reference
+[![JitPack](https://jitpack.io/v/jeetarc/SimpleDownloader.svg)](https://jitpack.io/#jeetarc/SimpleDownloader)
+![Downloads](https://jitpack.io/v/jeetarc/SimpleDownloader/month.svg)
+[![License](https://img.shields.io/badge/License-Apache%202.0-D22128?logo=apache&logoColor=white)](https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/LICENSE)
+[![Android API](https://img.shields.io/badge/Android-API%2021%2B-3DDC84?logo=android&logoColor=white)](https://github.com/jeetarc/SimpleDownloader/releases/download/1.1.0/SimpleDownloader-1.1.0.apk)
+[![Reddit](https://img.shields.io/badge/Reddit-%20community-FF4500?logo=reddit&logoColor=white)](https://www.reddit.com/r/SimpleDownloader/)
 
-This section documents the public APIs provided by SimpleDownloader, including its main classes, methods, configuration options, callbacks, and task management features.
+SimpleDownloader is an all-in-one Android file downloader library. It handles the parts that usually make downloading difficult: queues, concurrent downloads, pause and resume, unstable networks, scoped storage, task persistence, foreground, notifications, progress updates, etc.
+
+**A simple API:**
+
+```java
+DownloadTask task = SimpleDownloader.getInstance(context)
+    .startDownload(DownloadRequest.from(folderPath, FileName.AUTO, fileUrl));
+```
+
+**Screenshots:**
+
+<table cellpadding="0" cellspacing="0">
+  <tr>
+    <td>
+      <img src="https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/assets/screenshots/simpledownloader_downloads_ui.jpg" width="300" alt="SimpleDownloader Downloads UI">
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/assets/screenshots/simpledownloader_notification_group.jpg" width="300" alt="SimpleDownloader Group Notification">
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/assets/screenshots/simpledownloader_notification_complete.jpg" width="300" alt="SimpleDownloader Complete Notification">
+    </td>
+  </tr>
+</table>
+
+**Sample APK to test:**
+[SimpleDownloader-sample-1.1.0.apk](https://github.com/jeetarc/SimpleDownloader/releases/download/1.1.0/SimpleDownloader-1.1.0.apk)
+
+## Features
+
+- Multi-download management
+- Multiple downloads with queue and priority support
+- automatic download concurrency
+- Pause, resume, cancel, retry, remove, requeue, and force download
+- Resume using HTTP range requests
+- Network loss handling and Wi-Fi-only downloads
+- Task persistence and restoration with filters.
+- Complete built-in storage support for filesystem paths, SAF/document-tree output, and MediaStore output.
+- Built-in Subfolder support
+- Built-in file overwrite support
+- Automatic file name and MIME type resolution
+- Progress, speed, ETA, status, and lifecycle callbacks
+- Progress, completion, and error notifications with actions, thumbnails, customization and more.
+- Optional foreground execution
+- Custom OkHttpClient support
+- Custom task Comparator
+- RetryPolicy, timeouts, headers, cookies, checksums and many more
+- Minimum Android version: API 21
+
+## Dependency
+
+=== "Groovy"
+
+    ```groovy
+    dependencies {
+        implementation 'com.github.jeetarc:SimpleDownloader:1.1.0'
+    }
+    ```
+
+=== "Kotlin"
+
+    ```kotlin
+    dependencies {
+        implementation("com.github.jeetarc:SimpleDownloader:1.1.0")
+    }
+    ```
+For complete setup instructions, see the [Installation and Setup](../getting-started/installation-and-setup.md) guide.
+
+## API Reference
 
 ### SimpleDownloader
 
-The main entry point for managing downloads.
-
-You can use the default instance:
+The main entry point for managing downloads. You can use the default instance:
 
 === "Java"
 
@@ -44,6 +114,8 @@ Or create an independent instance using the builder:
         .build()
     ```
 
+Explore [SimpleDownloader](../api-reference/simple-downloader.md) for complete instruction.
+
 ### DownloadRequest
 
 `DownloadRequest` describes a download, including its URL, output destination, filename, and optional configuration.
@@ -53,22 +125,15 @@ Example:
 === "Java"
 
     ```java
-    DownloadRequest request = DownloadRequest.from(
-        folderPath,
-        FileName.AUTO,
-        fileUrl
-    );
+    DownloadRequest request = DownloadRequest.from(folderPath, FileName.AUTO, fileUrl);
     ```
 
 === "Kotlin"
 
     ```kotlin
-    val request = DownloadRequest.from(
-        folderPath,
-        FileName.AUTO,
-        fileUrl
-    )
+    val request = DownloadRequest.from(folderPath, FileName.AUTO, fileUrl)
     ```
+Explore [DownloadRequest](../api-reference/download-request.md) for complete instruction.
 
 ### DownloadTask
 
@@ -95,6 +160,7 @@ Example:
     val progress = task.progress
     val status = task.status
     ```
+Explore [DownloadTask](../tapi-reference/download-task.md) for complete instruction.
 
 ### Listeners and Observers
 
@@ -106,15 +172,8 @@ SimpleDownloader provides:
 
 These APIs help you update your application's UI and respond to download events.
 
+Explore [Listeners and Callbacks](../api-reference/listeners-and-callbacks.md) for complete instruction.
+
 ## API Documentation
 
-Explore the individual API references:
-
-- [SimpleDownloader](simple-downloader.md)
-- [DownloadRequest](download-request.md)
-- [DownloadTask](download-task.md)
-- [Listeners and Callbacks](listeners-and-callbacks.md)
-
-## Guides
-
-For practical examples and feature-specific explanations, see the Guides section.
+Explore the individual API references.
