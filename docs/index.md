@@ -223,4 +223,4 @@ https://github.com/jeetarc/SimpleDownloader/issues
 </p>
 
 *Copyright (C) 2026 Jeet / Jeetarc
-SimpleDownloader is distributed under the [Apache-2.0 License](license.md).*
+SimpleDownloader is distributed under the [Apache-2.0 License](apache-license.md).*
