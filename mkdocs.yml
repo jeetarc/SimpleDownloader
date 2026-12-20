@@ -54,6 +54,8 @@ markdown_extensions:
 extra:
   version:
     provider: mike
+  extra_css:
+  - stylesheets/extra.css
 
 nav:
   - Documentation:
