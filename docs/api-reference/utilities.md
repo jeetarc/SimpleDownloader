@@ -301,7 +301,7 @@ The method returns `true` when the MIME type is recognized and `false` otherwise
 
 ## Related Documention:
 - [Installation and Setup](../getting-started/installation-and-setup.md)
-- [SimpleDownloader](simple-downloader)
+- [SimpleDownloader](simple-downloader.md)
 - [DownloadRequest](download-request.md)
 - [DownloadTask](download-task.md)
 - [Listeners and Callbacks](listeners-and-callbacks.md)
