@@ -1,8 +1,6 @@
 # Foreground and Notifications
 
-SimpleDownloader supports foreground service execution and built-in download notifications.
-
-You can enable notifications independently or use foreground mode for downloads that need foreground service execution.
+SimpleDownloader supports foreground service execution and built-in download notifications. You can enable notifications independently or use foreground mode for downloads that need foreground service execution.
 
 ## Foreground mode
 
@@ -67,8 +65,7 @@ You can then change only the options you need.
 === "Java"
 
     ```java
-    DownloadNotification notification =
-        DownloadNotification.getInstance();
+    DownloadNotification notification = DownloadNotification.getInstance();
 
     notification.setAutoCancel(false)
         .setShowPauseAction(true)
@@ -80,7 +77,7 @@ You can then change only the options you need.
     ```kotlin
     val notification = DownloadNotification.getInstance()
 
-notification.setAutoCancel(false)
+    notification.setAutoCancel(false)
         .setShowPauseAction(true)
         .setShowCancelAction(false)
     ```
@@ -193,83 +190,83 @@ The factory provides four notification methods:
 === "Java"
 
     ```java
-notification.setFactory(new DownloadNotification.Factory() {
-    @Override
-    public Notification buildProgress(Notification.Builder builder, DownloadTask task, Bitmap thumbnail, String content, String subText, boolean indeterminate) {
-        builder.setContentTitle(task.getFileName())
-            .setContentText(content)
-            .setProgress(100, task.getProgress(), indeterminate);
+    notification.setFactory(new DownloadNotification.Factory() {
+        @Override
+        public Notification buildProgress(Notification.Builder builder, DownloadTask task, Bitmap thumbnail, String content, String subText, boolean indeterminate) {
+            builder.setContentTitle(task.getFileName())
+                .setContentText(content)
+                .setProgress(100, task.getProgress(), indeterminate);
 
-        if (task.isPaused()) {
-            builder.addAction(android.R.drawable.ic_media_play, "Resume", DownloadService.performAction(DownloadService.ACTION_RESUME, task));
-        } else {
-            builder.addAction(android.R.drawable.ic_media_pause, "Pause", DownloadService.performAction(DownloadService.ACTION_PAUSE, task));
+            if (task.isPaused()) {
+                builder.addAction(android.R.drawable.ic_media_play, "Resume", DownloadService.performAction(DownloadService.ACTION_RESUME, task));
+            } else {
+                builder.addAction(android.R.drawable.ic_media_pause, "Pause", DownloadService.performAction(DownloadService.ACTION_PAUSE, task));
+            }
+
+            if (thumbnail != null) {
+                builder.setLargeIcon(thumbnail);
+            }
+
+            return builder.build();
         }
 
-        if (thumbnail != null) {
-        builder.setLargeIcon(thumbnail);
+        @Override
+        public Notification buildComplete(Notification.Builder builder, DownloadTask task, Uri fileUri, Bitmap thumbnail) {
+            // Customize the completion notification.
+            return builder.build();
         }
 
-        return builder.build();
-    }
+        @Override
+        public Notification buildFailed(Notification.Builder builder, DownloadTask task, Throwable error, Bitmap thumbnail) {
+            // Customize the failed notification.
+            return builder.build();
+        }
 
-    @Override
-    public Notification buildComplete(Notification.Builder builder, DownloadTask task, Uri fileUri, Bitmap thumbnail) {
-        // Customize the completion notification.
-        return builder.build();
-    }
-
-    @Override
-    public Notification buildFailed(Notification.Builder builder, DownloadTask task, Throwable error, Bitmap thumbnail) {
-        // Customize the failed notification.
-        return builder.build();
-    }
-
-    @Override
-    public Notification buildSummary(Notification.Builder builder, int count, boolean foregroundMode) {
-        // Customize the group summary notification.
-        return builder.build();
-    }
-});
+        @Override
+        public Notification buildSummary(Notification.Builder builder, int count, boolean foregroundMode) {
+            // Customize the group summary notification.
+            return builder.build();
+        }
+    });
     ```
 
 === "Kotlin"
 
     ```kotlin
-notification.setFactory(object : DownloadNotification.Factory {
-    override fun buildProgress(builder: Notification.Builder, task: DownloadTask, thumbnail: Bitmap?, content: String, subText: String?, indeterminate: Boolean): Notification? {
-        builder.setContentTitle(task.getFileName())
-            .setContentText(content)
-            .setProgress(100, task.getProgress(), indeterminate)
+    notification.setFactory(object : DownloadNotification.Factory {
+        override fun buildProgress(builder: Notification.Builder, task: DownloadTask, thumbnail: Bitmap?, content: String, subText: String?, indeterminate: Boolean): Notification? {
+            builder.setContentTitle(task.getFileName())
+                .setContentText(content)
+                .setProgress(100, task.getProgress(), indeterminate)
 
-        if (task.isPaused()) {
-            builder.addAction(android.R.drawable.ic_media_play, "Resume", DownloadService.performAction(DownloadService.ACTION_RESUME, task))
-        } else {
-            builder.addAction(android.R.drawable.ic_media_pause, "Pause", DownloadService.performAction(DownloadService.ACTION_PAUSE, task))
+            if (task.isPaused()) {
+                builder.addAction(android.R.drawable.ic_media_play, "Resume", DownloadService.performAction(DownloadService.ACTION_RESUME, task))
+            } else {
+                builder.addAction(android.R.drawable.ic_media_pause, "Pause", DownloadService.performAction(DownloadService.ACTION_PAUSE, task))
+            }
+
+            thumbnail?.let {
+                builder.setLargeIcon(it)
+            }
+
+            return builder.build()
         }
 
-        thumbnail?.let {
-            builder.setLargeIcon(it)
+        override fun buildComplete(builder: Notification.Builder, task: DownloadTask, fileUri: Uri?, thumbnail: Bitmap?): Notification? {
+            // Customize the completion notification.
+            return builder.build()
         }
 
-        return builder.build()
-    }
+        override fun buildFailed(builder: Notification.Builder, task: DownloadTask, error: Throwable?, thumbnail: Bitmap?): Notification? {
+            // Customize the failed notification.
+            return builder.build()
+        }
 
-    override fun buildComplete(builder: Notification.Builder, task: DownloadTask, fileUri: Uri?, thumbnail: Bitmap?): Notification? {
-        // Customize the completion notification.
-        return builder.build()
-    }
-
-    override fun buildFailed(builder: Notification.Builder, task: DownloadTask, error: Throwable?, thumbnail: Bitmap?): Notification? {
-        // Customize the failed notification.
-        return builder.build()
-    }
-
-    override fun buildSummary(builder: Notification.Builder, count: Int, foregroundMode: Boolean): Notification? {
-        // Customize the group summary notification.
-        return builder.build()
-    }
-})
+        override fun buildSummary(builder: Notification.Builder, count: Int, foregroundMode: Boolean): Notification? {
+            // Customize the group summary notification.
+            return builder.build()
+        }
+    })
     ```
 
 ## Notification actions
@@ -319,13 +316,13 @@ You can also provide a thumbnail manually:
 === "Java"
 
     ```java
-  notification.setThumbnail(bitmap);
+    notification.setThumbnail(bitmap);
     ```
 
 === "Kotlin"
 
     ```kotlin
-  notification.setThumbnail(bitmap)
+    notification.setThumbnail(bitmap)
     ```
 
 Control whether thumbnails are displayed:
@@ -333,13 +330,13 @@ Control whether thumbnails are displayed:
 === "Java"
 
     ```java
-notification.setShowThumbnail(true);
+    notification.setShowThumbnail(true);
     ```
 
 === "Kotlin"
 
     ```kotlin
-notification.setShowThumbnail(true)
+    notification.setShowThumbnail(true)
     ```
 
 ## Important notes
