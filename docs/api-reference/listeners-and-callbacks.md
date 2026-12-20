@@ -54,11 +54,11 @@ There are three callback mechanisms:
             totalText.text = Formatter.formatBytes(task.totalBytes)
         }
 
-        override fun onComplete(outputUri: Uri, task: DownloadTask) {
+        override fun onComplete(outputUri: Uri?, task: DownloadTask) {
             // The download finished successfully.
         }
 
-        override fun onError(outputUri: Uri, error: Exception, task: DownloadTask) {
+        override fun onError(outputUri: Uri?, error: Exception, task: DownloadTask) {
             // The download failed.
         }
     }
@@ -128,7 +128,6 @@ Remove all listeners registered on the downloader:
 
     ```kotlin
     val taskListener = object : DownloadTask.Listener {
-
         override fun onProgress(progress: Int, speed: Long, etaMs: Long, task: DownloadTask) {
             // Updates for this task only.
 
@@ -136,7 +135,7 @@ Remove all listeners registered on the downloader:
             totalText.text = Formatter.formatBytes(task.totalBytes)
         }
 
-        override fun onComplete(outputUri: Uri, task: DownloadTask) {
+        override fun onComplete(outputUri: Uri?, task: DownloadTask) {
             // This task finished.
         }
     }
@@ -197,9 +196,7 @@ You can override the callbacks you need.
 | `onActiveChanged(boolean isActive, DownloadTask task)` | Called when the task's active state changes. |
 | `onLifecycleChanged(int lifecycle, DownloadTask task)` | Called when the task lifecycle changes. |
 
-### Important: onStart() and onLifecycleChanged()
-
-`onStart()` can run again when a task starts after a resume or retry operation. Use `onLifecycleChanged()` when you need to know the beginning or end of the full task lifecycle.
+> `onStart()` can run again when a task starts after a resume or retry operation. Use `onLifecycleChanged()` when you need to know the beginning or end of the full task lifecycle.
 
 ## 4. TaskListObserver
 
@@ -234,7 +231,6 @@ It provides two callbacks:
 
     ```kotlin
     val observer = object : TaskListObserver {
-
         override fun onTasksChanged(size: Int, tasks: List<DownloadTask>) {
             // The list order changed.
         }
@@ -296,4 +292,3 @@ Use this when you no longer need any callback registrations for the downloader.
 ## More
 - [SimpleDownloader](simple-downloader.md)
 - [DownloadTask](download-task.md)
-- [DownloadCallbacksdownload-request.md)
