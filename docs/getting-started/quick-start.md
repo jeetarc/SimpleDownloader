@@ -205,8 +205,8 @@ Keep the URI permission:
     ```
 
 ## Related Documention:
-- [Installation and Setup](getting-started/installation-and-setup.md)
-- [SimpleDownloader](api-reference/simple-downloader)
-- [DownloadRequest](api-reference/download-request.md)
-- [DownloadTask](api-reference/download-task.md)
-- [Listeners and Callbacks](api-reference/listeners-and-callbacks.md)
+- [Installation and Setup](installation-and-setup.md)
+- [SimpleDownloader](..api-reference/simple-downloader)
+- [DownloadRequest](..api-reference/download-request.md)
+- [DownloadTask](..api-reference/download-task.md)
+- [Listeners and Callbacks](..api-reference/listeners-and-callbacks.md)
