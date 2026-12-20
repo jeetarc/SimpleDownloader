@@ -85,6 +85,8 @@ nav:
           - Checksums: api-reference/checksums.md
           - Cleanup: api-reference/cleanup.md
           - Utilities: api-reference/utilities.md
+      
+      - License: license.md
 
   - Releases:
       - 1.1.0: releases/1.1.0.md
