@@ -1575,8 +1575,7 @@
 
 
 <h1 id="foreground-and-notifications">Foreground and Notifications</h1>
-<p>SimpleDownloader supports foreground service execution and built-in download notifications.</p>
-<p>You can enable notifications independently or use foreground mode for downloads that need foreground service execution.</p>
+<p>SimpleDownloader supports foreground service execution and built-in download notifications. You can enable notifications independently or use foreground mode for downloads that need foreground service execution.</p>
 <h2 id="foreground-mode">Foreground mode</h2>
 <p>Enable foreground mode through the builder:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Java</label><label for="__tabbed_1_2">Kotlin</label></div>
@@ -1602,7 +1601,7 @@
 <li>Notifications can be enabled without foreground mode.</li>
 <li>Foreground mode requires the appropriate manifest permissions.</li>
 </ul>
-<p>See <a href="../getting-started/setup.md">Setup</a> for permission configuration.</p>
+<p>See <a href="../../getting-started/installation-and-setup/#Setup">Setup</a> for permission configuration.</p>
 <h2 id="enable-notifications-without-foreground-mode">Enable notifications without foreground mode</h2>
 <p>Notifications are disabled by default.</p>
 <p>You can enable them independently:</p>
@@ -1629,8 +1628,7 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Java</label><label for="__tabbed_3_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">DownloadNotification</span><span class="w"> </span><span class="n">notification</span><span class="w"> </span><span class="o">=</span>
-<span class="w">    </span><span class="n">DownloadNotification</span><span class="p">.</span><span class="na">getInstance</span><span class="p">();</span>
+<div class="highlight"><pre><span></span><code><span class="n">DownloadNotification</span><span class="w"> </span><span class="n">notification</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadNotification</span><span class="p">.</span><span class="na">getInstance</span><span class="p">();</span>
 
 <span class="n">notification</span><span class="p">.</span><span class="na">setAutoCancel</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span>
 <span class="w">    </span><span class="p">.</span><span class="na">setShowPauseAction</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
@@ -1638,15 +1636,15 @@
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p>```kotlin
-val notification = DownloadNotification.getInstance()</p>
+<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">notification</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadNotification</span><span class="p">.</span><span class="na">getInstance</span><span class="p">()</span>
+
+<span class="n">notification</span><span class="p">.</span><span class="na">setAutoCancel</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setShowPauseAction</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setShowCancelAction</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span>
+</code></pre></div>
 </div>
 </div>
 </div>
-<p>notification.setAutoCancel(false)
-        .setShowPauseAction(true)
-        .setShowCancelAction(false)
-    ```</p>
 <h2 id="create-a-notification-configuration">Create a notification configuration</h2>
 <p>You can create a notification configuration using <code>DownloadNotification.Builder</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Java</label><label for="__tabbed_4_2">Kotlin</label></div>
@@ -1870,94 +1868,88 @@ val notification = DownloadNotification.getInstance()</p>
 </tr>
 </tbody>
 </table>
-<div class="tabbed-set tabbed-alternate" data-tabs="6:1"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Java</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Java</label><label for="__tabbed_6_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>```java</p>
-</div>
-</div>
-</div>
-<p>notification.setFactory(new DownloadNotification.Factory() {
-    @Override
-    public Notification buildProgress(Notification.Builder builder, DownloadTask task, Bitmap thumbnail, String content, String subText, boolean indeterminate) {
-        builder.setContentTitle(task.getFileName())
-            .setContentText(content)
-            .setProgress(100, task.getProgress(), indeterminate);</p>
-<div class="highlight"><pre><span></span><code>    if (task.isPaused()) {
-        builder.addAction(android.R.drawable.ic_media_play, "Resume", DownloadService.performAction(DownloadService.ACTION_RESUME, task));
-    } else {
-        builder.addAction(android.R.drawable.ic_media_pause, "Pause", DownloadService.performAction(DownloadService.ACTION_PAUSE, task));
-    }
+<div class="highlight"><pre><span></span><code><span class="n">notification</span><span class="p">.</span><span class="na">setFactory</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">DownloadNotification</span><span class="p">.</span><span class="na">Factory</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Notification</span><span class="w"> </span><span class="nf">buildProgress</span><span class="p">(</span><span class="n">Notification</span><span class="p">.</span><span class="na">Builder</span><span class="w"> </span><span class="n">builder</span><span class="p">,</span><span class="w"> </span><span class="n">DownloadTask</span><span class="w"> </span><span class="n">task</span><span class="p">,</span><span class="w"> </span><span class="n">Bitmap</span><span class="w"> </span><span class="n">thumbnail</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">content</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">subText</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">indeterminate</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">builder</span><span class="p">.</span><span class="na">setContentTitle</span><span class="p">(</span><span class="n">task</span><span class="p">.</span><span class="na">getFileName</span><span class="p">())</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setContentText</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setProgress</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">.</span><span class="na">getProgress</span><span class="p">(),</span><span class="w"> </span><span class="n">indeterminate</span><span class="p">);</span>
 
-    if (thumbnail != null) {
-    builder.setLargeIcon(thumbnail);
-    }
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">task</span><span class="p">.</span><span class="na">isPaused</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">builder</span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="n">android</span><span class="p">.</span><span class="na">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_media_play</span><span class="p">,</span><span class="w"> </span><span class="s">"Resume"</span><span class="p">,</span><span class="w"> </span><span class="n">DownloadService</span><span class="p">.</span><span class="na">performAction</span><span class="p">(</span><span class="n">DownloadService</span><span class="p">.</span><span class="na">ACTION_RESUME</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">));</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">builder</span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="n">android</span><span class="p">.</span><span class="na">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_media_pause</span><span class="p">,</span><span class="w"> </span><span class="s">"Pause"</span><span class="p">,</span><span class="w"> </span><span class="n">DownloadService</span><span class="p">.</span><span class="na">performAction</span><span class="p">(</span><span class="n">DownloadService</span><span class="p">.</span><span class="na">ACTION_PAUSE</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">));</span>
+<span class="w">        </span><span class="p">}</span>
 
-    return builder.build();
-}
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">thumbnail</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">builder</span><span class="p">.</span><span class="na">setLargeIcon</span><span class="p">(</span><span class="n">thumbnail</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
 
-@Override
-public Notification buildComplete(Notification.Builder builder, DownloadTask task, Uri fileUri, Bitmap thumbnail) {
-    // Customize the completion notification.
-    return builder.build();
-}
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
 
-@Override
-public Notification buildFailed(Notification.Builder builder, DownloadTask task, Throwable error, Bitmap thumbnail) {
-    // Customize the failed notification.
-    return builder.build();
-}
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Notification</span><span class="w"> </span><span class="nf">buildComplete</span><span class="p">(</span><span class="n">Notification</span><span class="p">.</span><span class="na">Builder</span><span class="w"> </span><span class="n">builder</span><span class="p">,</span><span class="w"> </span><span class="n">DownloadTask</span><span class="w"> </span><span class="n">task</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="w"> </span><span class="n">fileUri</span><span class="p">,</span><span class="w"> </span><span class="n">Bitmap</span><span class="w"> </span><span class="n">thumbnail</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Customize the completion notification.</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
 
-@Override
-public Notification buildSummary(Notification.Builder builder, int count, boolean foregroundMode) {
-    // Customize the group summary notification.
-    return builder.build();
-}
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Notification</span><span class="w"> </span><span class="nf">buildFailed</span><span class="p">(</span><span class="n">Notification</span><span class="p">.</span><span class="na">Builder</span><span class="w"> </span><span class="n">builder</span><span class="p">,</span><span class="w"> </span><span class="n">DownloadTask</span><span class="w"> </span><span class="n">task</span><span class="p">,</span><span class="w"> </span><span class="n">Throwable</span><span class="w"> </span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="n">Bitmap</span><span class="w"> </span><span class="n">thumbnail</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Customize the failed notification.</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Notification</span><span class="w"> </span><span class="nf">buildSummary</span><span class="p">(</span><span class="n">Notification</span><span class="p">.</span><span class="na">Builder</span><span class="w"> </span><span class="n">builder</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">foregroundMode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Customize the group summary notification.</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">});</span>
 </code></pre></div>
-<p>});
-    ```</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="7:1"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Kotlin</label></div>
-<div class="tabbed-content">
+</div>
 <div class="tabbed-block">
-<p>```kotlin</p>
-</div>
-</div>
-</div>
-<p>notification.setFactory(object : DownloadNotification.Factory {
-    override fun buildProgress(builder: Notification.Builder, task: DownloadTask, thumbnail: Bitmap?, content: String, subText: String?, indeterminate: Boolean): Notification? {
-        builder.setContentTitle(task.getFileName())
-            .setContentText(content)
-            .setProgress(100, task.getProgress(), indeterminate)</p>
-<div class="highlight"><pre><span></span><code>    if (task.isPaused()) {
-        builder.addAction(android.R.drawable.ic_media_play, "Resume", DownloadService.performAction(DownloadService.ACTION_RESUME, task))
-    } else {
-        builder.addAction(android.R.drawable.ic_media_pause, "Pause", DownloadService.performAction(DownloadService.ACTION_PAUSE, task))
-    }
+<div class="highlight"><pre><span></span><code><span class="n">notification</span><span class="p">.</span><span class="na">setFactory</span><span class="p">(</span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">DownloadNotification</span><span class="p">.</span><span class="na">Factory</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">buildProgress</span><span class="p">(</span><span class="n">builder</span><span class="p">:</span><span class="w"> </span><span class="n">Notification</span><span class="p">.</span><span class="na">Builder</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">:</span><span class="w"> </span><span class="n">DownloadTask</span><span class="p">,</span><span class="w"> </span><span class="n">thumbnail</span><span class="p">:</span><span class="w"> </span><span class="n">Bitmap?</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">subText</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="p">,</span><span class="w"> </span><span class="n">indeterminate</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">):</span><span class="w"> </span><span class="n">Notification?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">builder</span><span class="p">.</span><span class="na">setContentTitle</span><span class="p">(</span><span class="n">task</span><span class="p">.</span><span class="na">getFileName</span><span class="p">())</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setContentText</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setProgress</span><span class="p">(</span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">.</span><span class="na">getProgress</span><span class="p">(),</span><span class="w"> </span><span class="n">indeterminate</span><span class="p">)</span>
 
-    thumbnail?.let {
-        builder.setLargeIcon(it)
-    }
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">task</span><span class="p">.</span><span class="na">isPaused</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">builder</span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="n">android</span><span class="p">.</span><span class="na">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_media_play</span><span class="p">,</span><span class="w"> </span><span class="s">"Resume"</span><span class="p">,</span><span class="w"> </span><span class="n">DownloadService</span><span class="p">.</span><span class="na">performAction</span><span class="p">(</span><span class="n">DownloadService</span><span class="p">.</span><span class="na">ACTION_RESUME</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">builder</span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="n">android</span><span class="p">.</span><span class="na">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_media_pause</span><span class="p">,</span><span class="w"> </span><span class="s">"Pause"</span><span class="p">,</span><span class="w"> </span><span class="n">DownloadService</span><span class="p">.</span><span class="na">performAction</span><span class="p">(</span><span class="n">DownloadService</span><span class="p">.</span><span class="na">ACTION_PAUSE</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
 
-    return builder.build()
-}
+<span class="w">        </span><span class="n">thumbnail</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">builder</span><span class="p">.</span><span class="na">setLargeIcon</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
 
-override fun buildComplete(builder: Notification.Builder, task: DownloadTask, fileUri: Uri?, thumbnail: Bitmap?): Notification? {
-    // Customize the completion notification.
-    return builder.build()
-}
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
 
-override fun buildFailed(builder: Notification.Builder, task: DownloadTask, error: Throwable?, thumbnail: Bitmap?): Notification? {
-    // Customize the failed notification.
-    return builder.build()
-}
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">buildComplete</span><span class="p">(</span><span class="n">builder</span><span class="p">:</span><span class="w"> </span><span class="n">Notification</span><span class="p">.</span><span class="na">Builder</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">:</span><span class="w"> </span><span class="n">DownloadTask</span><span class="p">,</span><span class="w"> </span><span class="n">fileUri</span><span class="p">:</span><span class="w"> </span><span class="n">Uri?</span><span class="p">,</span><span class="w"> </span><span class="n">thumbnail</span><span class="p">:</span><span class="w"> </span><span class="n">Bitmap?</span><span class="p">):</span><span class="w"> </span><span class="n">Notification?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Customize the completion notification.</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
 
-override fun buildSummary(builder: Notification.Builder, count: Int, foregroundMode: Boolean): Notification? {
-    // Customize the group summary notification.
-    return builder.build()
-}
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">buildFailed</span><span class="p">(</span><span class="n">builder</span><span class="p">:</span><span class="w"> </span><span class="n">Notification</span><span class="p">.</span><span class="na">Builder</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">:</span><span class="w"> </span><span class="n">DownloadTask</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="p">:</span><span class="w"> </span><span class="n">Throwable?</span><span class="p">,</span><span class="w"> </span><span class="n">thumbnail</span><span class="p">:</span><span class="w"> </span><span class="n">Bitmap?</span><span class="p">):</span><span class="w"> </span><span class="n">Notification?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Customize the failed notification.</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">buildSummary</span><span class="p">(</span><span class="n">builder</span><span class="p">:</span><span class="w"> </span><span class="n">Notification</span><span class="p">.</span><span class="na">Builder</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">foregroundMode</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">):</span><span class="w"> </span><span class="n">Notification?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Customize the group summary notification.</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">})</span>
 </code></pre></div>
-<p>})
-    ```</p>
+</div>
+</div>
+</div>
 <h2 id="notification-actions">Notification actions</h2>
 <p>SimpleDownloader provides action strings for controlling downloads through the notification service.</p>
 <table>
@@ -1999,7 +1991,7 @@ override fun buildSummary(builder: Notification.Builder, count: Int, foregroundM
 </tbody>
 </table>
 <p>Use <code>DownloadService.performAction()</code> to create a <code>PendingIntent</code> for a task action.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Java</label><label for="__tabbed_8_2">Kotlin</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Java</label><label for="__tabbed_7_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="n">PendingIntent</span><span class="w"> </span><span class="n">pauseIntent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadService</span><span class="p">.</span><span class="na">performAction</span><span class="p">(</span><span class="n">DownloadService</span><span class="p">.</span><span class="na">ACTION_PAUSE</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">);</span>
@@ -2023,43 +2015,31 @@ override fun buildSummary(builder: Notification.Builder, count: Int, foregroundM
 <li>PDF files</li>
 </ul>
 <p>You can also provide a thumbnail manually:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="9:1"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Java</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Java</label><label for="__tabbed_8_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>```java</p>
+<div class="highlight"><pre><span></span><code><span class="n">notification</span><span class="p">.</span><span class="na">setThumbnail</span><span class="p">(</span><span class="n">bitmap</span><span class="p">);</span>
+</code></pre></div>
 </div>
-</div>
-</div>
-<p>notification.setThumbnail(bitmap);
-    ```</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="10:1"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Kotlin</label></div>
-<div class="tabbed-content">
 <div class="tabbed-block">
-<p>```kotlin</p>
+<div class="highlight"><pre><span></span><code><span class="n">notification</span><span class="p">.</span><span class="na">setThumbnail</span><span class="p">(</span><span class="n">bitmap</span><span class="p">)</span>
+</code></pre></div>
 </div>
 </div>
 </div>
-<p>notification.setThumbnail(bitmap)
-    ```</p>
 <p>Control whether thumbnails are displayed:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="11:1"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">Java</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Java</label><label for="__tabbed_9_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>```java</p>
+<div class="highlight"><pre><span></span><code><span class="n">notification</span><span class="p">.</span><span class="na">setShowThumbnail</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+</code></pre></div>
 </div>
-</div>
-</div>
-<p>notification.setShowThumbnail(true);
-    ```</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="12:1"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">Kotlin</label></div>
-<div class="tabbed-content">
 <div class="tabbed-block">
-<p>```kotlin</p>
+<div class="highlight"><pre><span></span><code><span class="n">notification</span><span class="p">.</span><span class="na">setShowThumbnail</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+</code></pre></div>
 </div>
 </div>
 </div>
-<p>notification.setShowThumbnail(true)
-    ```</p>
 <h2 id="important-notes">Important notes</h2>
 <ul>
 <li>Notifications are disabled by default.</li>
