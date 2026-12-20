@@ -3,6 +3,7 @@
 `TaskField` identifies which property of a download task SimpleDownloader should check when searching or filtering tasks.
 
 You provide two values:
+
 - **Field:** The task property to check.
 - **Value:** The value that property should match.
 
