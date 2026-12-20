@@ -377,6 +377,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="." class="md-nav__link md-nav__link--active">
         
   
@@ -393,6 +411,119 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependency
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#simpledownloader" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SimpleDownloader
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#downloadrequest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DownloadRequest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#downloadtask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DownloadTask
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#listeners-and-observers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listeners and Observers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1233,6 +1364,108 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependency
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#simpledownloader" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SimpleDownloader
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#downloadrequest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DownloadRequest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#downloadtask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DownloadTask
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#listeners-and-observers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listeners and Observers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1252,12 +1485,76 @@
 
 
 <h1 id="simpledownloader-documentation">SimpleDownloader Documentation</h1>
-<h1 id="api-reference">API Reference</h1>
-<p>This section documents the public APIs provided by SimpleDownloader, including its main classes, methods, configuration options, callbacks, and task management features.</p>
+<p><a href="https://jitpack.io/#jeetarc/SimpleDownloader"><img alt="JitPack" src="https://jitpack.io/v/jeetarc/SimpleDownloader.svg" /></a>
+<img alt="Downloads" src="https://jitpack.io/v/jeetarc/SimpleDownloader/month.svg" />
+<a href="https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache%202.0-D22128?logo=apache&amp;logoColor=white" /></a>
+<a href="https://github.com/jeetarc/SimpleDownloader/releases/download/1.1.0/SimpleDownloader-1.1.0.apk"><img alt="Android API" src="https://img.shields.io/badge/Android-API%2021%2B-3DDC84?logo=android&amp;logoColor=white" /></a>
+<a href="https://www.reddit.com/r/SimpleDownloader/"><img alt="Reddit" src="https://img.shields.io/badge/Reddit-%20community-FF4500?logo=reddit&amp;logoColor=white" /></a></p>
+<p>SimpleDownloader is an all-in-one Android file downloader library. It handles the parts that usually make downloading difficult: queues, concurrent downloads, pause and resume, unstable networks, scoped storage, task persistence, foreground, notifications, progress updates, etc.</p>
+<p><strong>A simple API:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="n">DownloadTask</span><span class="w"> </span><span class="n">task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SimpleDownloader</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">startDownload</span><span class="p">(</span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">AUTO</span><span class="p">,</span><span class="w"> </span><span class="n">fileUrl</span><span class="p">));</span>
+</code></pre></div>
+<p><strong>Screenshots:</strong></p>
+<table cellpadding="0" cellspacing="0">
+  <tr>
+    <td>
+      <img src="https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/assets/screenshots/simpledownloader_downloads_ui.jpg" width="300" alt="SimpleDownloader Downloads UI">
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/assets/screenshots/simpledownloader_notification_group.jpg" width="300" alt="SimpleDownloader Group Notification">
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/assets/screenshots/simpledownloader_notification_complete.jpg" width="300" alt="SimpleDownloader Complete Notification">
+    </td>
+  </tr>
+</table>
+
+<p><strong>Sample APK to test:</strong>
+<a href="https://github.com/jeetarc/SimpleDownloader/releases/download/1.1.0/SimpleDownloader-1.1.0.apk">SimpleDownloader-sample-1.1.0.apk</a></p>
+<h2 id="features">Features</h2>
+<ul>
+<li>Multi-download management</li>
+<li>Multiple downloads with queue and priority support</li>
+<li>automatic download concurrency</li>
+<li>Pause, resume, cancel, retry, remove, requeue, and force download</li>
+<li>Resume using HTTP range requests</li>
+<li>Network loss handling and Wi-Fi-only downloads</li>
+<li>Task persistence and restoration with filters.</li>
+<li>Complete built-in storage support for filesystem paths, SAF/document-tree output, and MediaStore output.</li>
+<li>Built-in Subfolder support</li>
+<li>Built-in file overwrite support</li>
+<li>Automatic file name and MIME type resolution</li>
+<li>Progress, speed, ETA, status, and lifecycle callbacks</li>
+<li>Progress, completion, and error notifications with actions, thumbnails, customization and more.</li>
+<li>Optional foreground execution</li>
+<li>Custom OkHttpClient support</li>
+<li>Custom task Comparator</li>
+<li>RetryPolicy, timeouts, headers, cookies, checksums and many more</li>
+<li>Minimum Android version: API 21</li>
+</ul>
+<h2 id="dependency">Dependency</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Groovy</label><label for="__tabbed_1_2">Kotlin</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">dependencies</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="n">implementation</span><span class="w"> </span><span class="s1">'com.github.jeetarc:SimpleDownloader:1.1.0'</span>
+<span class="o">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"com.github.jeetarc:SimpleDownloader:1.1.0"</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>For complete setup instructions, see the <a href="../getting-started/installation-and-setup.md">Installation and Setup</a> guide.</p>
+<h2 id="api-reference">API Reference</h2>
 <h3 id="simpledownloader">SimpleDownloader</h3>
-<p>The main entry point for managing downloads.</p>
-<p>You can use the default instance:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Java</label><label for="__tabbed_1_2">Kotlin</label></div>
+<p>The main entry point for managing downloads. You can use the default instance:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Java</label><label for="__tabbed_2_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="n">SimpleDownloader</span><span class="w"> </span><span class="n">downloader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SimpleDownloader</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="n">context</span><span class="p">);</span>
@@ -1270,7 +1567,7 @@
 </div>
 </div>
 <p>Or create an independent instance using the builder:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Java</label><label for="__tabbed_2_2">Kotlin</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Java</label><label for="__tabbed_3_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="n">SimpleDownloader</span><span class="w"> </span><span class="n">downloader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SimpleDownloader</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
@@ -1290,34 +1587,28 @@
 </div>
 </div>
 </div>
+<p>Explore <a href="../api-reference/simple-downloader.md">SimpleDownloader</a> for complete instruction.</p>
 <h3 id="downloadrequest">DownloadRequest</h3>
 <p><code>DownloadRequest</code> describes a download, including its URL, output destination, filename, and optional configuration.</p>
 <p>Example:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Java</label><label for="__tabbed_3_2">Kotlin</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Java</label><label for="__tabbed_4_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">DownloadRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span>
-<span class="w">    </span><span class="n">folderPath</span><span class="p">,</span>
-<span class="w">    </span><span class="n">FileName</span><span class="p">.</span><span class="na">AUTO</span><span class="p">,</span>
-<span class="w">    </span><span class="n">fileUrl</span>
-<span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="n">DownloadRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">AUTO</span><span class="p">,</span><span class="w"> </span><span class="n">fileUrl</span><span class="p">);</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span>
-<span class="w">    </span><span class="n">folderPath</span><span class="p">,</span>
-<span class="w">    </span><span class="n">FileName</span><span class="p">.</span><span class="na">AUTO</span><span class="p">,</span>
-<span class="w">    </span><span class="n">fileUrl</span>
-<span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">AUTO</span><span class="p">,</span><span class="w"> </span><span class="n">fileUrl</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
 </div>
+<p>Explore <a href="../api-reference/download-request.md">DownloadRequest</a> for complete instruction.</p>
 <h3 id="downloadtask">DownloadTask</h3>
 <p><code>DownloadTask</code> represents an individual download.</p>
 <p>It provides access to task information, progress, status, output details, and task controls.</p>
 <p>Example:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Java</label><label for="__tabbed_4_2">Kotlin</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Java</label><label for="__tabbed_5_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="n">DownloadTask</span><span class="w"> </span><span class="n">task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">downloader</span><span class="p">.</span><span class="na">startDownload</span><span class="p">(</span><span class="n">request</span><span class="p">);</span>
@@ -1335,6 +1626,7 @@
 </div>
 </div>
 </div>
+<p>Explore <a href="../tapi-reference/download-task.md">DownloadTask</a> for complete instruction.</p>
 <h3 id="listeners-and-observers">Listeners and Observers</h3>
 <p>SimpleDownloader provides:</p>
 <ul>
@@ -1343,16 +1635,9 @@
 <li><code>TaskListObserver</code> – observes changes to the task list.</li>
 </ul>
 <p>These APIs help you update your application's UI and respond to download events.</p>
+<p>Explore <a href="../api-reference/listeners-and-callbacks.md">Listeners and Callbacks</a> for complete instruction.</p>
 <h2 id="api-documentation">API Documentation</h2>
-<p>Explore the individual API references:</p>
-<ul>
-<li><a href="simple-downloader.md">SimpleDownloader</a></li>
-<li><a href="download-request.md">DownloadRequest</a></li>
-<li><a href="download-task.md">DownloadTask</a></li>
-<li><a href="listeners-and-callbacks.md">Listeners and Callbacks</a></li>
-</ul>
-<h2 id="guides">Guides</h2>
-<p>For practical examples and feature-specific explanations, see the Guides section.</p>
+<p>Explore the individual API references.</p>
 
 
 
