@@ -1,6 +1,10 @@
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
+<div style="background-color: #f1f3f5; padding: 24px; text-align: center; border-radius: 6px;">
+
+# Apache License
+**Version 2.0, January 2004**
+https://www.apache.org/licenses/
+
+</div>
 
    TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
@@ -186,13 +190,13 @@
       same "printed page" as the copyright notice for easier
       identification within third-party archives.
 
-   Copyright © 2026 Jeet / Jeetarc
+   Copyright (C) Jeet / Jeetarc
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
    You may obtain a copy of the License at
 
-       http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
    Unless required by applicable law or agreed to in writing, software
    distributed under the License is distributed on an "AS IS" BASIS,
