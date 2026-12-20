@@ -381,7 +381,7 @@ You can filter tasks using a supported `TaskField`.
 
 You can filter the task list using any supported `TaskField`.
 
-See [DownloadTask](download-task.md) for task information and [Enums and Constants](enums-and-constants.md) for available task fields and statuses.
+See [DownloadTask](download-task.md) for task information and [TaskField](task-field.md) for available task fields.
 
 ## 7. Reading Downloader Configuration and State
 
@@ -486,7 +486,8 @@ Disable logging for production releases:
     SimpleDownloader.enableLogging(false)
     ```
 
-## More:
+## Releted ducometions:
+- [Installation and Setup](../getting-started/installation-and-setup.md)
 - [DownloadRequest](download-request.md)
 - [DownloadTask](download-task.md)
 - [Listeners and Callbacks](listeners-and-callbacks.md)
