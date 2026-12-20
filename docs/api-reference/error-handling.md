@@ -7,15 +7,7 @@ When the library can classify a failure, it reports it as a `DownloadException`.
 
 Both `SimpleDownloader.Listener` and `DownloadTask.Listener` provide the `onError()` callback.
 
-The callback receives:
-
-| Parameter | Description |
-|---|---|
-| `outputUri` | URI associated with the download output. |
-| `error` | Exception describing the failure. |
-| `task` | The failed download task. |
-
-### Java
+=== "Java"
 
 ```java
 @Override
@@ -33,7 +25,7 @@ public void onError(Uri outputUri, Exception error, DownloadTask task) {
 }
 ```
 
-### Kotlin
+=== "Kotlin"
 
 ```kotlin
 override fun onError(outputUri: Uri?, error: Exception, task: DownloadTask) {
@@ -82,7 +74,7 @@ SimpleDownloader provides the following error types through `DownloadException.T
 
 Use `getType()` to determine why a download failed.
 
-### Java
+=== "Java"
 
 ```java
 @Override
@@ -121,7 +113,7 @@ public void onError(Uri outputUri, Exception error, DownloadTask task) {
 }
 ```
 
-### Kotlin
+=== "Kotlin"
 
 ```kotlin
 override fun onError(outputUri: Uri?, error: Exception, task: DownloadTask) {
@@ -159,7 +151,7 @@ override fun onError(outputUri: Uri?, error: Exception, task: DownloadTask) {
 
 For `HTTP_ERROR`, `getCode()` contains the HTTP status code returned by the server.
 
-### Java
+=== "Java"
 
 ```java
 if (failure.getType() == DownloadException.Type.HTTP_ERROR) {
@@ -173,7 +165,7 @@ if (failure.getType() == DownloadException.Type.HTTP_ERROR) {
 }
 ```
 
-### Kotlin
+=== "Kotlin"
 
 ```kotlin
 if (failure.getType() == DownloadException.Type.HTTP_ERROR) {
@@ -189,13 +181,13 @@ if (failure.getType() == DownloadException.Type.HTTP_ERROR) {
 }
 ```
 
-**Important:** For errors that do not represent HTTP failures, `getCode()` is not an HTTP status code. Check `getType()` before interpreting the code.
+**Important:** For errors that do not represent HTTP failures, `getCode()` is **not** an HTTP status code. Always check `getType()` before interpreting the code.
 
 ## Check whether an error is retryable
 
 Use `isRetryable()` to determine whether the failure is marked as retryable.
 
-### Java
+=== "Java"
 
 ```java
 if (failure.isRetryable()) {
@@ -203,7 +195,7 @@ if (failure.isRetryable()) {
 }
 ```
 
-### Kotlin
+=== "Kotlin"
 
 ```kotlin
 if (failure.isRetryable()) {
@@ -211,14 +203,14 @@ if (failure.isRetryable()) {
 }
 ```
 
-You can also configure automatic retry behavior using `RetryPolicy`.
+You can also configure automatic retry behavior using `RetryPolicy`.  
 See [Retry Policy](retry-policy.md) for retry configuration and retry delays.
 
 ## Inspect the underlying cause
 
 Use `getCause()` to inspect the original exception when available.
 
-### Java
+=== "Java"
 
 ```java
 Throwable cause = failure.getCause();
@@ -228,7 +220,7 @@ if (cause != null) {
 }
 ```
 
-### Kotlin
+=== "Kotlin"
 
 ```kotlin
 val cause = failure.cause
@@ -242,21 +234,26 @@ cause?.let {
 
 If something does not work as expected, enable SimpleDownloader logging to investigate internal failures.
 
-### Java
+=== "Java"
 
 ```java
 SimpleDownloader.enableLogging(true);
 ```
 
-### Kotlin
+=== "Kotlin"
 
 ```kotlin
 SimpleDownloader.enableLogging(true)
 ```
 
-You can disable logging for production releases `SimpleDownloader.enableLogging(false);`
+You can disable logging for production releases:
+
+```java
+SimpleDownloader.enableLogging(false);
+```
 
 ## Related documentation
+
 - [DownloadTask](download-task.md)
 - [Listeners and Callbacks](listeners-and-callbacks.md)
 - [Retry Policy](retry-policy.md)
