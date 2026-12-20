@@ -170,8 +170,6 @@ SimpleDownloader provides:
 - `DownloadTask.Listener` – observes an individual task.
 - `TaskListObserver` – observes changes to the task list.
 
-These APIs help you update your application's UI and respond to download events.
-
 Explore [Listeners and Callbacks](api-reference/listeners-and-callbacks.md) for complete instruction.
 
 ## API Documentation
@@ -195,24 +193,6 @@ Explore [Listeners and Callbacks](api-reference/listeners-and-callbacks.md) for 
 - [Cleanup](api-reference/cleanup.md)
 - [Utilities](api-reference/utilities.md)
 
-## License
-
-```license
-   Copyright (C) 2026 Jeet / Jeetarc
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
-```
-
 ## Support
 
 Found a problem or have a suggestion? Open an issue:
@@ -222,5 +202,6 @@ https://github.com/jeetarc/SimpleDownloader/issues
   <img src="https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/assets/SimpleDownloader-logo-rounded-512x512px.png" style="width: 25%;" />
 </p>
 
-*Copyright (C) 2026 Jeet / Jeetarc
-SimpleDownloader is distributed under the [Apache-2.0 License](apache-license.md).*
+*Copyright (C) 2026 Jeet / Jeetarc*
+
+*SimpleDownloader is distributed under the [Apache-2.0 License](apache-license.md).*
