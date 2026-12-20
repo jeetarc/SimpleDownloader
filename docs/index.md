@@ -72,7 +72,7 @@ DownloadTask task = SimpleDownloader.getInstance(context)
         implementation("com.github.jeetarc:SimpleDownloader:1.1.0")
     }
     ```
-For complete setup instructions, see the [Installation and Setup](../getting-started/installation-and-setup.md) guide.
+For complete setup instructions, see the [Installation and Setup](getting-started/installation-and-setup.md) guide.
 
 ## API Reference
 
@@ -114,7 +114,7 @@ Or create an independent instance using the builder:
         .build()
     ```
 
-Explore [SimpleDownloader](../api-reference/simple-downloader.md) for complete instruction.
+Explore [SimpleDownloader](api-reference/simple-downloader.md) for complete instruction.
 
 ### DownloadRequest
 
@@ -160,7 +160,7 @@ Example:
     val progress = task.progress
     val status = task.status
     ```
-Explore [DownloadTask](../tapi-reference/download-task.md) for complete instruction.
+Explore [DownloadTask](tapi-reference/download-task.md) for complete instruction.
 
 ### Listeners and Observers
 
@@ -172,8 +172,55 @@ SimpleDownloader provides:
 
 These APIs help you update your application's UI and respond to download events.
 
-Explore [Listeners and Callbacks](../api-reference/listeners-and-callbacks.md) for complete instruction.
+Explore [Listeners and Callbacks](api-reference/listeners-and-callbacks.md) for complete instruction.
 
 ## API Documentation
+- [SimpleDownloader](api-reference/simple-downloader.md)
+- [Download Request](api-reference/download-request.md)
+- [Download Task](api-reference/download-task.md)
+- [Listeners and Callbacks](api-reference/listeners-and-callbacks.md)
+- [Queue and Concurrency](api-reference/queue-and-concurrency.md)
+- [Restore Tasks and Database](api-reference/restore-tasks-and-database.md)
+- [Retry Policy](api-reference/retry-policy.md)
+- [Task Status and Priority](api-reference/task-status-and-priority.md)
+- [Task Fields](api-reference/task-field.md)
+- [Foreground and Notifications](api-reference/foreground-and-notifications.md)
+- [Error Handling](api-reference/error-handling.md)
+- [Custom HTTP Client](api-reference/custom-http-client.md)
+- [Custom Task List Order](api-reference/custom-task-list-order.md)
+- [File Name and MIME Type](api-reference/file-name-and-mime-type.md)
+- [Authorization](api-reference/authorization.md)
+- [Network](api-reference/network.md)
+- [Checksums](api-reference/checksums.md)
+- [Cleanup](api-reference/cleanup.md)
+- [Utilities](api-reference/utilities.md)
 
-Explore the individual API references.
+## License
+
+```license
+   Copyright (C) 2026 Jeet / Jeetarc
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+```
+
+## Support
+
+Found a problem or have a suggestion? Open an issue:
+https://github.com/jeetarc/SimpleDownloader/issues
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/assets/SimpleDownloader-logo-rounded-512x512px.png" style="width: 25%;" />
+</p>
+
+*Copyright (C) 2026 Jeet / Jeetarc
+SimpleDownloader is distributed under the [Apache-2.0 License](license.md).*
