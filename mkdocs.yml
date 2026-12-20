@@ -17,13 +17,13 @@ theme:
   palette:
     - scheme: default
       primary: white
-      accent: cyan
+      accent: custom
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
     - scheme: slate
       primary: black
-      accent: cyan
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
