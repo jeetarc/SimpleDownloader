@@ -321,7 +321,7 @@ Control whether thumbnails are displayed:
 === "Java"
 
     ```java
-notification.setShowThumbnail(true);
+    notification.setShowThumbnail(true);
     ```
 
 === "Kotlin"
