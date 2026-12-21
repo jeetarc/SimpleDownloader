@@ -351,7 +351,6 @@ Control whether thumbnails are displayed:
 
 ## Related documentation
 
-- [Setup](../getting-started/setup.md)
-- [SimpleDownloader](simple-downloader.md)
+- [Installation and Setup](../getting-started/installation-and-setup.md)
 - [DownloadTask](download-task.md)
 - [Listeners and Callbacks](listeners-and-callbacks.md)
