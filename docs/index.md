@@ -8,18 +8,16 @@
 
 SimpleDownloader is an all-in-one Android file downloader library. It handles the parts that usually make downloading difficult: queues, concurrent downloads, pause and resume, unstable networks, scoped storage, task persistence, foreground, notifications, progress updates, etc.
 
-**A simple API:**
-
 === "Java"
 
-    ```java
+    ```java title="A simple API"
     DownloadTask task = SimpleDownloader.getInstance(context)
         .startDownload(DownloadRequest.from(folderPath, FileName.AUTO, fileUrl));
     ```
 
 === "Kotlin"
 
-    ```kotlin
+    ```kotlin title="A simple API"
     val task = SimpleDownloader.getInstance(context)
         .startDownload(DownloadRequest.from(folderPath, FileName.AUTO, fileUrl))
     ```
@@ -214,7 +212,5 @@ https://github.com/jeetarc/SimpleDownloader/issues
 <p align="center">
   <img src="https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/assets/SimpleDownloader-logo-rounded-512x512px.png" style="width: 25%;" />
 </p>
-
-*Copyright (C) 2026 Jeet / Jeetarc*
 
 *SimpleDownloader is distributed under the [Apache-2.0 License](apache-license.md).*
