@@ -1010,17 +1010,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#important-notes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Important notes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1496,17 +1485,16 @@
 <h1 id="foreground-and-notifications">Foreground and Notifications</h1>
 <p>SimpleDownloader supports foreground service execution and built-in download notifications. You can enable notifications independently or use foreground mode for downloads that need foreground service execution.</p>
 <h2 id="foreground-mode">Foreground mode</h2>
-<p>Enable foreground mode through the builder:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Java</label><label for="__tabbed_1_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-java highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">SimpleDownloader</span><span class="w"> </span><span class="n">downloader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SimpleDownloader</span><span class="p">.</span><span class="na">builder</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<div class="language-java highlight"><span class="filename">Enable foreground mode through the builder</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">SimpleDownloader</span><span class="w"> </span><span class="n">downloader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SimpleDownloader</span><span class="p">.</span><span class="na">builder</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="p">.</span><span class="na">enableForeground</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">downloader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SimpleDownloader</span><span class="p">.</span><span class="na">builder</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<div class="language-kotlin highlight"><span class="filename">Enable foreground mode through the builder</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">downloader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SimpleDownloader</span><span class="p">.</span><span class="na">builder</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="p">.</span><span class="na">enableForeground</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
 </span></code></pre></div>
@@ -1514,16 +1502,17 @@
 </div>
 </div>
 <p>Foreground mode automatically enables notifications.</p>
-<p><strong>Important:</strong></p>
+<div class="admonition tip">
+<p class="admonition-title">Important</p>
 <ul>
 <li>Foreground mode cannot be enabled without notifications.</li>
 <li>Notifications can be enabled without foreground mode.</li>
 <li>Foreground mode requires the appropriate manifest permissions.</li>
 </ul>
+</div>
 <p>See <a href="../../getting-started/installation-and-setup/#Setup">Setup</a> for permission configuration.</p>
 <h2 id="enable-notifications-without-foreground-mode">Enable notifications without foreground mode</h2>
-<p>Notifications are disabled by default.</p>
-<p>You can enable them independently:</p>
+<p>Notifications are disabled by default. You can enable them independently:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Java</label><label for="__tabbed_2_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -1542,8 +1531,7 @@
 </div>
 <p>When notifications are enabled without a custom configuration, SimpleDownloader uses its default notification configuration.</p>
 <h2 id="customize-the-default-notification">Customize the default notification</h2>
-<p>Use <code>DownloadNotification.getInstance()</code> to obtain a copy of the default notification configuration.</p>
-<p>You can then change only the options you need.</p>
+<p>Use <code>DownloadNotification.getInstance()</code> to obtain a copy of the default notification configuration. You can then change only the options you need.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Java</label><label for="__tabbed_3_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -1758,8 +1746,7 @@
 </tbody>
 </table>
 <h2 id="custom-notification-factory">Custom notification factory</h2>
-<p>For more control over notification content, use <code>DownloadNotification.Factory</code>.</p>
-<p>Override only the notification methods you want to customize. Returning <code>null</code> uses the library's default notification.</p>
+<p>For more control over notification content, use <code>DownloadNotification.Factory</code>. Override only the notification methods you want to customize. Returning <code>null</code> uses the library's default notification.</p>
 <p>The factory provides four notification methods:</p>
 <table>
 <thead>
@@ -1924,8 +1911,7 @@
 </div>
 <p>You can use the returned <code>PendingIntent</code> when building custom notification actions.</p>
 <h2 id="notification-thumbnails">Notification thumbnails</h2>
-<p>SimpleDownloader includes a built-in thumbnail system for supported file types.</p>
-<p>It can generate thumbnails for:</p>
+<p>SimpleDownloader includes a built-in thumbnail system for supported file types. It can generate thumbnails for:</p>
 <ul>
 <li>Video files</li>
 <li>Image files</li>
@@ -1933,33 +1919,33 @@
 <li>APK files</li>
 <li>PDF files</li>
 </ul>
-<p>You can also provide a thumbnail manually:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Java</label><label for="__tabbed_8_2">Kotlin</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:3"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><input id="__tabbed_8_3" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Java</label><label for="__tabbed_8_2">Kotlin</label><label for="__tabbed_8_3">Java</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-java highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">notification</span><span class="p">.</span><span class="na">setThumbnail</span><span class="p">(</span><span class="n">bitmap</span><span class="p">);</span>
+<div class="language-java highlight"><span class="filename">You can also provide a thumbnail manually</span><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">notification</span><span class="p">.</span><span class="na">setThumbnail</span><span class="p">(</span><span class="n">bitmap</span><span class="p">);</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">notification</span><span class="p">.</span><span class="na">setThumbnail</span><span class="p">(</span><span class="n">bitmap</span><span class="p">)</span>
+<div class="language-kotlin highlight"><span class="filename">You can also provide a thumbnail manually</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">notification</span><span class="p">.</span><span class="na">setThumbnail</span><span class="p">(</span><span class="n">bitmap</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
+<div class="tabbed-block">
+<p>```java title="Control whether thumbnails are displayed"</p>
 </div>
 </div>
-<p>Control whether thumbnails are displayed:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Java</label><label for="__tabbed_9_2">Kotlin</label></div>
+</div>
+<p>notification.setShowThumbnail(true);
+    ```</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:1"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-java highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">notification</span><span class="p">.</span><span class="na">setShowThumbnail</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">notification</span><span class="p">.</span><span class="na">setShowThumbnail</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<div class="language-kotlin highlight"><span class="filename">Control whether thumbnails are displayed</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">notification</span><span class="p">.</span><span class="na">setShowThumbnail</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 </div>
 </div>
-<h2 id="important-notes">Important notes</h2>
+<div class="admonition tip">
+<p class="admonition-title">Important notes</p>
 <ul>
 <li>Notifications are disabled by default.</li>
 <li>Foreground mode automatically enables notifications.</li>
@@ -1969,6 +1955,7 @@
 <li>Without a custom configuration, the library uses its default notification configuration.</li>
 <li>Returning <code>null</code> from a custom factory method uses the library's default notification for that method.</li>
 </ul>
+</div>
 <h2 id="related-documentation">Related documentation</h2>
 <ul>
 <li><a href="../../getting-started/installation-and-setup/">Installation and Setup</a></li>
