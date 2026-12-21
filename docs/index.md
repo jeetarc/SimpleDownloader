@@ -40,29 +40,28 @@ SimpleDownloader is an all-in-one Android file downloader library. It handles th
   </tr>
 </table>
 
-**Sample APK to test:**
-[SimpleDownloader-sample-1.1.0.apk](https://github.com/jeetarc/SimpleDownloader/releases/download/1.1.0/SimpleDownloader-1.1.0.apk)
+!!! tip "Sample APK to test"
+    [SimpleDownloader-sample-1.1.0.apk](https://github.com/jeetarc/SimpleDownloader/releases/download/1.1.0/SimpleDownloader-1.1.0.apk)
 
-!!! abstract "Features"
-
-    - Multi-download management
-    - Multiple downloads with queue and priority support
-    - automatic download concurrency
-    - Pause, resume, cancel, retry, remove, requeue, and force download
-    - Resume using HTTP range requests
-    - Network loss handling and Wi-Fi-only downloads
-    - Task persistence and restoration with filters.
-    - Complete built-in storage support for filesystem paths, SAF/document-tree output, and MediaStore output.
-    - Built-in Subfolder support
-    - Built-in file overwrite support
-    - Automatic file name and MIME type resolution
-    - Progress, speed, ETA, status, and lifecycle callbacks
-    - Progress, completion, and error notifications with actions, thumbnails, customization and more.
-    - Optional foreground execution
-    - Custom OkHttpClient support
-    - Custom task Comparator
-    - RetryPolicy, timeouts, headers, cookies, checksums and many more
-    - Minimum Android version: API 21
+## Features
+- Multi-download management
+- Multiple downloads with queue and priority support
+- automatic download concurrency
+- Pause, resume, cancel, retry, remove, requeue, and force download
+- Resume using HTTP range requests
+- Network loss handling and Wi-Fi-only downloads
+- Task persistence and restoration with filters.
+- Complete built-in storage support for filesystem paths, SAF/document-tree output, and MediaStore output.
+- Built-in Subfolder support
+- Built-in file overwrite support
+- Automatic file name and MIME type resolution
+- Progress, speed, ETA, status, and lifecycle callbacks
+- Progress, completion, and error notifications with actions, thumbnails, customization and more.
+- Optional foreground execution
+- Custom OkHttpClient support
+- Custom task Comparator
+- RetryPolicy, timeouts, headers, cookies, checksums and many more
+- Minimum Android version: API 21
 
 ## Dependency
 
