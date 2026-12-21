@@ -4,20 +4,15 @@
   --md-accent-bg-color: #3AB1EE;
 }
 
-/* Light mode: black, bold section headings */
-body[data-md-color-scheme="default"]
-.md-sidebar--primary
-.md-nav--primary
-.md-nav__item--section > label.md-nav__link {
+.md-sidebar--primary .md-nav--primary
+.md-nav__item--section > .md-nav__link {
     color: #000000 !important;
     font-weight: 700 !important;
 }
 
-/* Dark mode: white, bold section headings */
-body[data-md-color-scheme="slate"]
-.md-sidebar--primary
-.md-nav--primary
-.md-nav__item--section > label.md-nav__link {
+/* Dark mode */
+[data-md-color-scheme="slate"]
+.md-sidebar--primary .md-nav--primary
+.md-nav__item--section > .md-nav__link {
     color: #ffffff !important;
-    font-weight: 700 !important;
 }
