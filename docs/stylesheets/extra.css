@@ -3,3 +3,10 @@
   --md-accent-fg-color--transparent: #0A84FF1A;
   --md-accent-bg-color: #3AB1EE;
 }
+
+/* Sidebar section headings bold and use the main text color */
+.md-nav--primary .md-nav__item--section > .md-nav__link {
+    color: var(--md-default-fg-color);
+    font-weight: 700;
+}
+
