@@ -3,10 +3,11 @@
 SimpleDownloader supports foreground service execution and built-in download notifications. You can enable notifications independently or use foreground mode for downloads that need foreground service execution.
 
 ## Foreground mode
+Enable foreground mode through the builder:
 
 === "Java"
 
-    ```java title="Enable foreground mode through the builder"
+    ```java
     SimpleDownloader downloader = SimpleDownloader.builder(context)
         .enableForeground(true)
         .build();
@@ -14,7 +15,7 @@ SimpleDownloader supports foreground service execution and built-in download not
 
 === "Kotlin"
 
-    ```kotlin title="Enable foreground mode through the builder"
+    ```kotlin
     val downloader = SimpleDownloader.builder(context)
         .enableForeground(true)
         .build()
@@ -301,28 +302,31 @@ SimpleDownloader includes a built-in thumbnail system for supported file types. 
 - APK files
 - PDF files
 
+You can also provide a thumbnail manually:
+ 
 === "Java"
 
-    ```java title="You can also provide a thumbnail manually"
+    ```java
     notification.setThumbnail(bitmap);
     ```
 
 === "Kotlin"
 
-    ```kotlin title="You can also provide a thumbnail manually"
+    ```kotlin
     notification.setThumbnail(bitmap)
     ```
 
+Control whether thumbnails are displayed:
 
 === "Java"
 
-    ```java title="Control whether thumbnails are displayed"
+    ```java
 notification.setShowThumbnail(true);
     ```
 
 === "Kotlin"
 
-    ```kotlin title="Control whether thumbnails are displayed"
+    ```kotlin
     notification.setShowThumbnail(true)
     ```
 
