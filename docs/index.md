@@ -172,6 +172,10 @@ SimpleDownloader provides:
 
 Explore [Listeners and Callbacks](api-reference/listeners-and-callbacks.md) for complete instruction.
 
+## Getting Started
+- [Installation and Setup](getting-started/installation-and-setup.md)
+- [Quick Start](getting-started/quick-start.md)
+
 ## API Documentation
 - [SimpleDownloader](api-reference/simple-downloader.md)
 - [Download Request](api-reference/download-request.md)
