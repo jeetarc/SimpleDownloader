@@ -8,16 +8,18 @@
 
 SimpleDownloader is an all-in-one Android file downloader library. It handles the parts that usually make downloading difficult: queues, concurrent downloads, pause and resume, unstable networks, scoped storage, task persistence, foreground, notifications, progress updates, etc.
 
+**A simple API:**
+
 === "Java"
 
-    ```java title="A simple API"
+    ```java
     DownloadTask task = SimpleDownloader.getInstance(context)
         .startDownload(DownloadRequest.from(folderPath, FileName.AUTO, fileUrl));
     ```
 
 === "Kotlin"
 
-    ```kotlin title="A simple API"
+    ```kotlin
     val task = SimpleDownloader.getInstance(context)
         .startDownload(DownloadRequest.from(folderPath, FileName.AUTO, fileUrl))
     ```
@@ -144,9 +146,7 @@ Explore [DownloadRequest](api-reference/download-request.md) for complete instru
 
 ### DownloadTask
 
-`DownloadTask` represents an individual download.
-
-It provides access to task information, progress, status, output details, and task controls.
+`DownloadTask` represents an individual download. It provides access to task information, progress, status, output details, and task controls.
 
 Example:
 
@@ -179,35 +179,35 @@ SimpleDownloader provides:
 
 Explore [Listeners and Callbacks](api-reference/listeners-and-callbacks.md) for complete instruction.
 
-## Getting Started
-- [Installation and Setup](getting-started/installation-and-setup.md)
-- [Quick Start](getting-started/quick-start.md)
+!!! abstract "Getting Started"
+    - [Installation and Setup](getting-started/installation-and-setup.md)
+    - [Quick Start](getting-started/quick-start.md)
 
-## API Documentation
-- [SimpleDownloader](api-reference/simple-downloader.md)
-- [Download Request](api-reference/download-request.md)
-- [Download Task](api-reference/download-task.md)
-- [Listeners and Callbacks](api-reference/listeners-and-callbacks.md)
-- [Queue and Concurrency](api-reference/queue-and-concurrency.md)
-- [Restore Tasks and Database](api-reference/restore-tasks-and-database.md)
-- [Retry Policy](api-reference/retry-policy.md)
-- [Task Status and Priority](api-reference/task-status-and-priority.md)
-- [Task Fields](api-reference/task-field.md)
-- [Foreground and Notifications](api-reference/foreground-and-notifications.md)
-- [Error Handling](api-reference/error-handling.md)
-- [Custom HTTP Client](api-reference/custom-http-client.md)
-- [Custom Task List Order](api-reference/custom-task-list-order.md)
-- [File Name and MIME Type](api-reference/file-name-and-mime-type.md)
-- [Authorization](api-reference/authorization.md)
-- [Network](api-reference/network.md)
-- [Checksums](api-reference/checksums.md)
-- [Cleanup](api-reference/cleanup.md)
-- [Utilities](api-reference/utilities.md)
+!!! abstract "API Documentation"
+    - [SimpleDownloader](api-reference/simple-downloader.md)
+    - [Download Request](api-reference/download-request.md)
+    - [Download Task](api-reference/download-task.md)
+    - [Listeners and Callbacks](api-reference/listeners-and-callbacks.md)
+    - [Queue and Concurrency](api-reference/queue-and-concurrency.md)
+    - [Restore Tasks and Database](api-reference/restore-tasks-and-database.md)
+    - [Retry Policy](api-reference/retry-policy.md)
+    - [Task Status and Priority](api-reference/task-status-and-priority.md)
+    - [Task Fields](api-reference/task-field.md)
+    - [Foreground and Notifications](api-reference/foreground-and-notifications.md)
+    - [Error Handling](api-reference/error-handling.md)
+    - [Custom HTTP Client](api-reference/custom-http-client.md)
+    - [Custom Task List Order](api-reference/custom-task-list-order.md)
+    - [File Name and MIME Type](api-reference/file-name-and-mime-type.md)
+    - [Authorization](api-reference/authorization.md)
+    - [Network](api-reference/network.md)
+    - [Checksums](api-reference/checksums.md)
+    - [Cleanup](api-reference/cleanup.md)
+    - [Utilities](api-reference/utilities.md)
 
 ## Support
 
 Found a problem or have a suggestion? Open an issue:
-https://github.com/jeetarc/SimpleDownloader/issues
+[https://github.com/jeetarc/SimpleDownloader/issues](https://github.com/jeetarc/SimpleDownloader/issues)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/assets/SimpleDownloader-logo-rounded-512x512px.png" style="width: 25%;" />
