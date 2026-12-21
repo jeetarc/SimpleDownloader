@@ -4,14 +4,18 @@
   --md-accent-bg-color: #3AB1EE;
 }
 
-/* Sidebar section headings - Light mode */
+.md-sidebar .md-nav a {
+    color: red !important;
+}
+
+/* Sidebar section headings - Light mode
 [data-md-color-scheme="default"] .md-nav__link.md-nav__item--section {
     color: #000000 !important;
     font-weight: 700 !important;
-}
+} */
 
-/* Sidebar section headings - Dark mode */
+/* Sidebar section headings - Dark mode 
 [data-md-color-scheme="slate"] .md-nav__link.md-nav__item--section {
     color: #ffffff !important;
     font-weight: 700 !important;
-}
+} */
