@@ -94,7 +94,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="SimpleDownloader" class="md-header__button md-logo" aria-label="SimpleDownloader" data-md-component="logo">
       
@@ -208,14 +210,8 @@
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -265,7 +261,13 @@
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -282,7 +284,9 @@
   
 
 
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="SimpleDownloader" class="md-nav__button md-logo" aria-label="SimpleDownloader" data-md-component="logo">
       
@@ -1316,72 +1320,15 @@
               </div>
             
             
-              
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#v110" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        v1.1.0
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="v1.1.0">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#whats-new" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What's New
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#migration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Migration
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-                  </div>
-                </div>
-              </div>
-            
           
           
             <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
               
               <article class="md-content__inner md-typeset">
                 
@@ -1403,11 +1350,11 @@
 </li>
 <li>
 <p>Redesigned the notification system with <code>DownloadNotification.Builder</code> for better notification channel configuration:
-<div class="highlight"><pre><span></span><code><span class="n">DownloadNotification</span><span class="w"> </span><span class="n">notification</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DownloadNotification</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setChannelId</span><span class="p">(</span><span class="s">"downloads"</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setChannelName</span><span class="p">(</span><span class="s">"Downloads"</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
-</code></pre></div></p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">DownloadNotification</span><span class="w"> </span><span class="n">notification</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DownloadNotification</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="p">.</span><span class="na">setChannelId</span><span class="p">(</span><span class="s">"downloads"</span><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setChannelName</span><span class="p">(</span><span class="s">"Downloads"</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+</span></code></pre></div></p>
 </li>
 <li>
 <p>You can now set a custom click intent for notifications using <code>.setClickIntent(pendingIntent)</code>.</p>
@@ -1417,27 +1364,27 @@
 </li>
 <li>
 <p>You can now fully customize progress, completed, failed, and summary notifications using <code>DownloadNotification.Factory</code>:
-<div class="highlight"><pre><span></span><code><span class="n">notification</span><span class="p">.</span><span class="na">setFactory</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">DownloadNotification</span><span class="p">.</span><span class="na">Factory</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nd">@Override</span>
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Notification</span><span class="w"> </span><span class="nf">buildProgress</span><span class="p">(</span><span class="n">Notification</span><span class="p">.</span><span class="na">Builder</span><span class="w"> </span><span class="n">builder</span><span class="p">,</span><span class="w"> </span><span class="n">DownloadTask</span><span class="w"> </span><span class="n">task</span><span class="p">,</span><span class="w"> </span><span class="n">Bitmap</span><span class="w"> </span><span class="n">thumbnail</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">content</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">subText</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">indeterminate</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-
-<span class="w">        </span><span class="n">builder</span><span class="p">.</span><span class="na">setContentTitle</span><span class="p">(</span><span class="n">task</span><span class="p">.</span><span class="na">getFileName</span><span class="p">())</span>
-<span class="w">            </span><span class="p">.</span><span class="na">setContentText</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
-<span class="w">            </span><span class="p">.</span><span class="na">setProgress</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">.</span><span class="na">getProgress</span><span class="p">(),</span><span class="w"> </span><span class="n">indeterminate</span><span class="p">);</span>
-
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">task</span><span class="p">.</span><span class="na">isPaused</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">builder</span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="n">android</span><span class="p">.</span><span class="na">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_media_play</span><span class="p">,</span><span class="w"> </span><span class="s">"Resume"</span><span class="p">,</span><span class="w"> </span><span class="n">DownloadService</span><span class="p">.</span><span class="na">performAction</span><span class="p">(</span><span class="n">DownloadService</span><span class="p">.</span><span class="na">ACTION_RESUME</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">));</span>
-<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">builder</span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="n">android</span><span class="p">.</span><span class="na">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_media_pause</span><span class="p">,</span><span class="w"> </span><span class="s">"Pause"</span><span class="p">,</span><span class="w"> </span><span class="n">DownloadService</span><span class="p">.</span><span class="na">performAction</span><span class="p">(</span><span class="n">DownloadService</span><span class="p">.</span><span class="na">ACTION_PAUSE</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">));</span>
-<span class="w">        </span><span class="p">}</span>
-
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">thumbnail</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">setLargeIcon</span><span class="p">(</span><span class="n">thumbnail</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">build</span><span class="p">();</span><span class="w"> </span><span class="c1">// Return your custom Notification</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">});</span>
-
-<span class="c1">// Override complete, failed, and summary notifications in the same way if you want to customize them.</span>
-</code></pre></div></p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">notification</span><span class="p">.</span><span class="na">setFactory</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">DownloadNotification</span><span class="p">.</span><span class="na">Factory</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="nd">@Override</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Notification</span><span class="w"> </span><span class="nf">buildProgress</span><span class="p">(</span><span class="n">Notification</span><span class="p">.</span><span class="na">Builder</span><span class="w"> </span><span class="n">builder</span><span class="p">,</span><span class="w"> </span><span class="n">DownloadTask</span><span class="w"> </span><span class="n">task</span><span class="p">,</span><span class="w"> </span><span class="n">Bitmap</span><span class="w"> </span><span class="n">thumbnail</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">content</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">subText</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">indeterminate</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span><span class="n">builder</span><span class="p">.</span><span class="na">setContentTitle</span><span class="p">(</span><span class="n">task</span><span class="p">.</span><span class="na">getFileName</span><span class="p">())</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">            </span><span class="p">.</span><span class="na">setContentText</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">            </span><span class="p">.</span><span class="na">setProgress</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">.</span><span class="na">getProgress</span><span class="p">(),</span><span class="w"> </span><span class="n">indeterminate</span><span class="p">);</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">task</span><span class="p">.</span><span class="na">isPaused</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">            </span><span class="n">builder</span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="n">android</span><span class="p">.</span><span class="na">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_media_play</span><span class="p">,</span><span class="w"> </span><span class="s">"Resume"</span><span class="p">,</span><span class="w"> </span><span class="n">DownloadService</span><span class="p">.</span><span class="na">performAction</span><span class="p">(</span><span class="n">DownloadService</span><span class="p">.</span><span class="na">ACTION_RESUME</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">));</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">            </span><span class="n">builder</span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="n">android</span><span class="p">.</span><span class="na">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_media_pause</span><span class="p">,</span><span class="w"> </span><span class="s">"Pause"</span><span class="p">,</span><span class="w"> </span><span class="n">DownloadService</span><span class="p">.</span><span class="na">performAction</span><span class="p">(</span><span class="n">DownloadService</span><span class="p">.</span><span class="na">ACTION_PAUSE</span><span class="p">,</span><span class="w"> </span><span class="n">task</span><span class="p">));</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">thumbnail</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">setLargeIcon</span><span class="p">(</span><span class="n">thumbnail</span><span class="p">);</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">build</span><span class="p">();</span><span class="w"> </span><span class="c1">// Return your custom Notification</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="p">});</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="c1">// Override complete, failed, and summary notifications in the same way if you want to customize them.</span>
+</span></code></pre></div></p>
 </li>
 <li>
 <p>Added public notification action constants for custom notifications.</p>
@@ -1453,35 +1400,35 @@
 <h3 id="migration">Migration</h3>
 <p>Upgrading from v1.0.2</p>
 <p><strong>1. Update the dependency:</strong></p>
-<div class="highlight"><pre><span></span><code>implementation "com.github.jeetarc:SimpleDownloader:1.1.0"
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>implementation "com.github.jeetarc:SimpleDownloader:1.1.0"
+</span></code></pre></div>
 <p><strong>2. Update <code>DownloadNotification</code> initialization (if you're using it):</strong></p>
 <p>Old style (no longer supported):</p>
-<div class="highlight"><pre><span></span><code><span class="n">DownloadNotification</span><span class="w"> </span><span class="n">notification</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DownloadNotification</span><span class="p">()</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setChannelName</span><span class="p">(...)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setSmallIcon</span><span class="p">(...)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setShowThumbnail</span><span class="p">(...);</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">DownloadNotification</span><span class="w"> </span><span class="n">notification</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DownloadNotification</span><span class="p">()</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="p">.</span><span class="na">setChannelName</span><span class="p">(...)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setSmallIcon</span><span class="p">(...)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="p">.</span><span class="na">setShowThumbnail</span><span class="p">(...);</span>
+</span></code></pre></div>
 <p>New recommended style:</p>
-<p><div class="highlight"><pre><span></span><code><span class="n">DownloadNotification</span><span class="w"> </span><span class="n">notification</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DownloadNotification</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setChannelId</span><span class="p">(</span><span class="s">"my_downloads"</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setChannelName</span><span class="p">(</span><span class="s">"Downloads"</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
-
-<span class="n">notification</span><span class="p">.</span><span class="na">setShowPauseAction</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="c1">// Enabled by default</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setShowCancelAction</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="c1">// Enabled by default</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setClickIntent</span><span class="p">(</span><span class="n">pendingIntent</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setAutoCancel</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span><span class="w"> </span><span class="c1">// Enabled by default</span>
-</code></pre></div>
+<p><div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">DownloadNotification</span><span class="w"> </span><span class="n">notification</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DownloadNotification</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="p">.</span><span class="na">setChannelId</span><span class="p">(</span><span class="s">"my_downloads"</span><span class="p">)</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setChannelName</span><span class="p">(</span><span class="s">"Downloads"</span><span class="p">)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">notification</span><span class="p">.</span><span class="na">setShowPauseAction</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="c1">// Enabled by default</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="p">.</span><span class="na">setShowCancelAction</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="c1">// Enabled by default</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="p">.</span><span class="na">setClickIntent</span><span class="p">(</span><span class="n">pendingIntent</span><span class="p">)</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="p">.</span><span class="na">setAutoCancel</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span><span class="w"> </span><span class="c1">// Enabled by default</span>
+</span></code></pre></div>
 Know more: <a href="https://github.com/jeetarc/SimpleDownloader/blob/main/README.md#Foreground-and-Notifications">Foreground and Notifications</a></p>
 <p><strong>3. Restore tasks:</strong></p>
 <p>The old restore methods have been removed: <code>setAutoRestore(true)</code>, <code>restoreTasks()</code>, and <code>restoreTasks(field, value)</code>.
 Task restoration is now much simpler. Just use:</p>
-<p><div class="highlight"><pre><span></span><code><span class="n">SimpleDownloader</span><span class="w"> </span><span class="n">downloader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SimpleDownloader</span><span class="p">.</span><span class="na">builder</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">restoreTasks</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="c1">// Enabled by default</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setResumeActiveOnRestore</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="c1">// Enabled by default</span>
-<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
-</code></pre></div>
+<p><div class="language-java highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">SimpleDownloader</span><span class="w"> </span><span class="n">downloader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SimpleDownloader</span><span class="p">.</span><span class="na">builder</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="p">.</span><span class="na">restoreTasks</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="c1">// Enabled by default</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setResumeActiveOnRestore</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="c1">// Enabled by default</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+</span></code></pre></div>
 Know more: <a href="https://github.com/jeetarc/SimpleDownloader/blob/main/README.md#Restore-tasks-and-Database">Restore tasks &amp; Database</a></p>
 <p>View development:
 https://github.com/jeetarc/SimpleDownloader/compare/1.0.2...1.1.0</p>
@@ -1547,7 +1494,7 @@ https://github.com/jeetarc/SimpleDownloader</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.path", "content.code.copy", "content.tabs.link", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

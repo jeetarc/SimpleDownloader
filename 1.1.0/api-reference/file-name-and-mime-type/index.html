@@ -96,7 +96,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="SimpleDownloader" class="md-header__button md-logo" aria-label="SimpleDownloader" data-md-component="logo">
       
@@ -210,14 +212,8 @@
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -267,7 +263,13 @@
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -284,7 +286,9 @@
   
 
 
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="SimpleDownloader" class="md-nav__button md-logo" aria-label="SimpleDownloader" data-md-component="logo">
       
@@ -1400,146 +1404,58 @@
               </div>
             
             
-              
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#filename-modes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FileName modes
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="FileName modes">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#automatic-filename" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Automatic filename
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#time-based-filename" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Time-based filename
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#set-a-custom-filename" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Set a custom filename
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#mime-type-modes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        MIME type modes
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="MIME type modes">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#automatic-mime-type-resolution" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Automatic MIME type resolution
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#resolve-mime-type-from-filename" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Resolve MIME type from filename
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#set-a-custom-mime-type" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Set a custom MIME type
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#related-documentation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related documentation
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-                  </div>
-                </div>
-              </div>
-            
           
           
             <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../.." class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Documentation
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../simple-downloader/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    API Reference
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
               
               <article class="md-content__inner md-typeset">
                 
@@ -1577,12 +1493,12 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Java</label><label for="__tabbed_1_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">DownloadRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">AUTO</span><span class="p">,</span><span class="w"> </span><span class="n">fileUrl</span><span class="p">);</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">DownloadRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">AUTO</span><span class="p">,</span><span class="w"> </span><span class="n">fileUrl</span><span class="p">);</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">AUTO</span><span class="p">,</span><span class="w"> </span><span class="n">fileUrl</span><span class="p">)</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">AUTO</span><span class="p">,</span><span class="w"> </span><span class="n">fileUrl</span><span class="p">)</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -1591,12 +1507,12 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Java</label><label for="__tabbed_2_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">DownloadRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">TIME_BASED</span><span class="p">,</span><span class="w"> </span><span class="n">fileUrl</span><span class="p">);</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">DownloadRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">TIME_BASED</span><span class="p">,</span><span class="w"> </span><span class="n">fileUrl</span><span class="p">);</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">TIME_BASED</span><span class="p">,</span><span class="w"> </span><span class="n">fileUrl</span><span class="p">)</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">TIME_BASED</span><span class="p">,</span><span class="w"> </span><span class="n">fileUrl</span><span class="p">)</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -1605,12 +1521,12 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Java</label><label for="__tabbed_3_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">DownloadRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="s">"example.mp4"</span><span class="p">,</span><span class="w"> </span><span class="n">fileUrl</span><span class="p">);</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">DownloadRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="s">"example.mp4"</span><span class="p">,</span><span class="w"> </span><span class="n">fileUrl</span><span class="p">);</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="s">"example.mp4"</span><span class="p">,</span><span class="w"> </span><span class="n">fileUrl</span><span class="p">)</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="s">"example.mp4"</span><span class="p">,</span><span class="w"> </span><span class="n">fileUrl</span><span class="p">)</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -1639,20 +1555,20 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Java</label><label for="__tabbed_4_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">DownloadRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setOutput</span><span class="p">(</span><span class="n">folderUri</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">AUTO</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setMimeType</span><span class="p">(</span><span class="n">MimeType</span><span class="p">.</span><span class="na">AUTO</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setFileUrl</span><span class="p">(</span><span class="n">fileUrl</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">DownloadRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="p">.</span><span class="na">setOutput</span><span class="p">(</span><span class="n">folderUri</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">AUTO</span><span class="p">)</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setMimeType</span><span class="p">(</span><span class="n">MimeType</span><span class="p">.</span><span class="na">AUTO</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="p">.</span><span class="na">setFileUrl</span><span class="p">(</span><span class="n">fileUrl</span><span class="p">)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setOutput</span><span class="p">(</span><span class="n">folderUri</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">AUTO</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setMimeType</span><span class="p">(</span><span class="n">MimeType</span><span class="p">.</span><span class="na">AUTO</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setFileUrl</span><span class="p">(</span><span class="n">fileUrl</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="p">.</span><span class="na">setOutput</span><span class="p">(</span><span class="n">folderUri</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">AUTO</span><span class="p">)</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setMimeType</span><span class="p">(</span><span class="n">MimeType</span><span class="p">.</span><span class="na">AUTO</span><span class="p">)</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="p">.</span><span class="na">setFileUrl</span><span class="p">(</span><span class="n">fileUrl</span><span class="p">)</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -1661,20 +1577,20 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Java</label><label for="__tabbed_5_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">DownloadRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setOutput</span><span class="p">(</span><span class="n">folderUri</span><span class="p">,</span><span class="w"> </span><span class="s">"example.pdf"</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setMimeType</span><span class="p">(</span><span class="n">MimeType</span><span class="p">.</span><span class="na">FROM_NAME</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setFileUrl</span><span class="p">(</span><span class="n">fileUrl</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">DownloadRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="p">.</span><span class="na">setOutput</span><span class="p">(</span><span class="n">folderUri</span><span class="p">,</span><span class="w"> </span><span class="s">"example.pdf"</span><span class="p">)</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setMimeType</span><span class="p">(</span><span class="n">MimeType</span><span class="p">.</span><span class="na">FROM_NAME</span><span class="p">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="p">.</span><span class="na">setFileUrl</span><span class="p">(</span><span class="n">fileUrl</span><span class="p">)</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setOutput</span><span class="p">(</span><span class="n">folderUri</span><span class="p">,</span><span class="w"> </span><span class="s">"example.pdf"</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setMimeType</span><span class="p">(</span><span class="n">MimeType</span><span class="p">.</span><span class="na">FROM_NAME</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setFileUrl</span><span class="p">(</span><span class="n">fileUrl</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="p">.</span><span class="na">setOutput</span><span class="p">(</span><span class="n">folderUri</span><span class="p">,</span><span class="w"> </span><span class="s">"example.pdf"</span><span class="p">)</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setMimeType</span><span class="p">(</span><span class="n">MimeType</span><span class="p">.</span><span class="na">FROM_NAME</span><span class="p">)</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="p">.</span><span class="na">setFileUrl</span><span class="p">(</span><span class="n">fileUrl</span><span class="p">)</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -1683,20 +1599,20 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Java</label><label for="__tabbed_6_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">DownloadRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setOutput</span><span class="p">(</span><span class="n">folderUri</span><span class="p">,</span><span class="w"> </span><span class="s">"manual.pdf"</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setMimeType</span><span class="p">(</span><span class="s">"application/pdf"</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setFileUrl</span><span class="p">(</span><span class="n">fileUrl</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">DownloadRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="p">.</span><span class="na">setOutput</span><span class="p">(</span><span class="n">folderUri</span><span class="p">,</span><span class="w"> </span><span class="s">"manual.pdf"</span><span class="p">)</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setMimeType</span><span class="p">(</span><span class="s">"application/pdf"</span><span class="p">)</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="p">.</span><span class="na">setFileUrl</span><span class="p">(</span><span class="n">fileUrl</span><span class="p">)</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setOutput</span><span class="p">(</span><span class="n">folderUri</span><span class="p">,</span><span class="w"> </span><span class="s">"manual.pdf"</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setMimeType</span><span class="p">(</span><span class="s">"application/pdf"</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">setFileUrl</span><span class="p">(</span><span class="n">fileUrl</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="p">.</span><span class="na">setOutput</span><span class="p">(</span><span class="n">folderUri</span><span class="p">,</span><span class="w"> </span><span class="s">"manual.pdf"</span><span class="p">)</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setMimeType</span><span class="p">(</span><span class="s">"application/pdf"</span><span class="p">)</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="p">.</span><span class="na">setFileUrl</span><span class="p">(</span><span class="n">fileUrl</span><span class="p">)</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -1761,7 +1677,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.path", "content.code.copy", "content.tabs.link", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

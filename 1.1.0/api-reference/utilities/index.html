@@ -96,7 +96,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="SimpleDownloader" class="md-header__button md-logo" aria-label="SimpleDownloader" data-md-component="logo">
       
@@ -210,14 +212,8 @@
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -267,7 +263,13 @@
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -284,7 +286,9 @@
   
 
 
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="SimpleDownloader" class="md-nav__button md-logo" aria-label="SimpleDownloader" data-md-component="logo">
       
@@ -1505,251 +1509,58 @@
               </div>
             
             
-              
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#formatter" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Formatter
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Formatter">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#format-byte-sizes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Format byte sizes
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#format-download-speed" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Format download speed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#format-estimated-time-remaining" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Format estimated time remaining
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#format-timestamps" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Format timestamps
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#format-ratios" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Format ratios
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#format-decimal-values" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Format decimal values
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#typeresolver" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        TypeResolver
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="TypeResolver">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#default-mime-type" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Default MIME type
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#get-file-extension" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Get file extension
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#get-extension-from-url" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Get extension from URL
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#get-mime-type-from-extension" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Get MIME type from extension
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#check-whether-an-extension-is-supported" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Check whether an extension is supported
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#check-whether-a-mime-type-is-supported" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Check whether a MIME type is supported
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#method-reference" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method reference
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Method reference">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#formatter_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Formatter
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#typeresolver_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        TypeResolver
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#related-documention" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related Documention:
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-                  </div>
-                </div>
-              </div>
-            
           
           
             <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../.." class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Documentation
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../simple-downloader/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    API Reference
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
               
               <article class="md-content__inner md-typeset">
                 
@@ -1772,14 +1583,14 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Java</label><label for="__tabbed_1_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">String</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatBytes</span><span class="p">(</span><span class="mi">1536000</span><span class="p">);</span>
-<span class="c1">// Example: 1.5 MB</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">String</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatBytes</span><span class="p">(</span><span class="mi">1536000</span><span class="p">);</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1">// Example: 1.5 MB</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatBytes</span><span class="p">(</span><span class="m">1536000</span><span class="p">)</span>
-<span class="c1">// Example: 1.5 MB</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatBytes</span><span class="p">(</span><span class="m">1536000</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1">// Example: 1.5 MB</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -1795,14 +1606,14 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Java</label><label for="__tabbed_2_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">String</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatSpeed</span><span class="p">(</span><span class="mi">102400</span><span class="p">);</span>
-<span class="c1">// Example: 100 KB/s</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">String</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatSpeed</span><span class="p">(</span><span class="mi">102400</span><span class="p">);</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1">// Example: 100 KB/s</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatSpeed</span><span class="p">(</span><span class="m">102400</span><span class="p">)</span>
-<span class="c1">// Example: 100 KB/s</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatSpeed</span><span class="p">(</span><span class="m">102400</span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1">// Example: 100 KB/s</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -1812,14 +1623,14 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Java</label><label for="__tabbed_3_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">String</span><span class="w"> </span><span class="n">eta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatEta</span><span class="p">(</span><span class="mi">125000</span><span class="p">);</span>
-<span class="c1">// Example: 2m 5s</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">String</span><span class="w"> </span><span class="n">eta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatEta</span><span class="p">(</span><span class="mi">125000</span><span class="p">);</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1">// Example: 2m 5s</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">eta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatEta</span><span class="p">(</span><span class="m">125000</span><span class="p">)</span>
-<span class="c1">// Example: 2m 5s</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">eta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatEta</span><span class="p">(</span><span class="m">125000</span><span class="p">)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1">// Example: 2m 5s</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -1855,12 +1666,12 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Java</label><label for="__tabbed_4_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">String</span><span class="w"> </span><span class="n">formattedTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatTime</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">(),</span><span class="w"> </span><span class="s">"dd MMM yyyy, hh:mm a"</span><span class="p">);</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">String</span><span class="w"> </span><span class="n">formattedTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatTime</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">(),</span><span class="w"> </span><span class="s">"dd MMM yyyy, hh:mm a"</span><span class="p">);</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">formattedTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatTime</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">(),</span><span class="w"> </span><span class="s">"dd MMM yyyy, hh:mm a"</span><span class="p">)</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">formattedTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatTime</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">(),</span><span class="w"> </span><span class="s">"dd MMM yyyy, hh:mm a"</span><span class="p">)</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -1918,14 +1729,14 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Java</label><label for="__tabbed_5_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">String</span><span class="w"> </span><span class="n">ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatRatio</span><span class="p">(</span><span class="s">"25"</span><span class="p">,</span><span class="w"> </span><span class="s">"100"</span><span class="p">);</span><span class="w"> </span><span class="c1">// Result: 25 / 100</span>
-<span class="n">String</span><span class="w"> </span><span class="n">customRatio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatRatio</span><span class="p">(</span><span class="s">"25"</span><span class="p">,</span><span class="w"> </span><span class="s">"100"</span><span class="p">,</span><span class="w"> </span><span class="s">" of "</span><span class="p">);</span><span class="w"> </span><span class="c1">// Result: 25 of 100</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">String</span><span class="w"> </span><span class="n">ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatRatio</span><span class="p">(</span><span class="s">"25"</span><span class="p">,</span><span class="w"> </span><span class="s">"100"</span><span class="p">);</span><span class="w"> </span><span class="c1">// Result: 25 / 100</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">String</span><span class="w"> </span><span class="n">customRatio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatRatio</span><span class="p">(</span><span class="s">"25"</span><span class="p">,</span><span class="w"> </span><span class="s">"100"</span><span class="p">,</span><span class="w"> </span><span class="s">" of "</span><span class="p">);</span><span class="w"> </span><span class="c1">// Result: 25 of 100</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatRatio</span><span class="p">(</span><span class="s">"25"</span><span class="p">,</span><span class="w"> </span><span class="s">"100"</span><span class="p">)</span><span class="w"> </span><span class="c1">// Result: 25 / 100</span>
-<span class="kd">val</span><span class="w"> </span><span class="nv">customRatio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatRatio</span><span class="p">(</span><span class="s">"25"</span><span class="p">,</span><span class="w"> </span><span class="s">"100"</span><span class="p">,</span><span class="w"> </span><span class="s">" of "</span><span class="p">)</span><span class="w"> </span><span class="c1">// Result: 25 of 100</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatRatio</span><span class="p">(</span><span class="s">"25"</span><span class="p">,</span><span class="w"> </span><span class="s">"100"</span><span class="p">)</span><span class="w"> </span><span class="c1">// Result: 25 / 100</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">customRatio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatRatio</span><span class="p">(</span><span class="s">"25"</span><span class="p">,</span><span class="w"> </span><span class="s">"100"</span><span class="p">,</span><span class="w"> </span><span class="s">" of "</span><span class="p">)</span><span class="w"> </span><span class="c1">// Result: 25 of 100</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -1935,12 +1746,12 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Java</label><label for="__tabbed_6_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">String</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatDecimal</span><span class="p">(</span><span class="mi">1536L</span><span class="p">,</span><span class="w"> </span><span class="mi">1024L</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w"> </span><span class="c1">// Result: 1.50</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">String</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatDecimal</span><span class="p">(</span><span class="mi">1536L</span><span class="p">,</span><span class="w"> </span><span class="mi">1024L</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w"> </span><span class="c1">// Result: 1.50</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatDecimal</span><span class="p">(</span><span class="m">1536L</span><span class="p">,</span><span class="w"> </span><span class="m">1024L</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="c1">// Result: 1.50</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatDecimal</span><span class="p">(</span><span class="m">1536L</span><span class="p">,</span><span class="w"> </span><span class="m">1024L</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="c1">// Result: 1.50</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -1956,12 +1767,12 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Java</label><label for="__tabbed_7_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">String</span><span class="w"> </span><span class="n">mimeType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">DEFAULT_MIME</span><span class="p">;</span><span class="w"> </span><span class="c1">// application/octet-stream</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">String</span><span class="w"> </span><span class="n">mimeType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">DEFAULT_MIME</span><span class="p">;</span><span class="w"> </span><span class="c1">// application/octet-stream</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">mimeType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">DEFAULT_MIME</span><span class="w"> </span><span class="c1">// application/octet-stream</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">mimeType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">DEFAULT_MIME</span><span class="w"> </span><span class="c1">// application/octet-stream</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -1970,12 +1781,12 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Java</label><label for="__tabbed_8_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">String</span><span class="w"> </span><span class="n">extension</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">getExtension</span><span class="p">(</span><span class="s">"my_document.pdf"</span><span class="p">);</span><span class="w"> </span><span class="c1">// Result: pdf</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">String</span><span class="w"> </span><span class="n">extension</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">getExtension</span><span class="p">(</span><span class="s">"my_document.pdf"</span><span class="p">);</span><span class="w"> </span><span class="c1">// Result: pdf</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">extension</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">getExtension</span><span class="p">(</span><span class="s">"my_document.pdf"</span><span class="p">)</span><span class="w"> </span><span class="c1">// Result: pdf</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">extension</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">getExtension</span><span class="p">(</span><span class="s">"my_document.pdf"</span><span class="p">)</span><span class="w"> </span><span class="c1">// Result: pdf</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -1984,14 +1795,14 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Java</label><label for="__tabbed_9_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">String</span><span class="w"> </span><span class="n">extension</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">getExtensionFromUrl</span><span class="p">(</span><span class="s">"https://example.com/files/document.pdf"</span><span class="p">);</span>
-<span class="c1">// Result: pdf</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">String</span><span class="w"> </span><span class="n">extension</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">getExtensionFromUrl</span><span class="p">(</span><span class="s">"https://example.com/files/document.pdf"</span><span class="p">);</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="c1">// Result: pdf</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">extension</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">getExtensionFromUrl</span><span class="p">(</span><span class="s">"https://example.com/files/document.pdf"</span><span class="p">)</span>
-<span class="c1">// Result: pdf</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">extension</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">getExtensionFromUrl</span><span class="p">(</span><span class="s">"https://example.com/files/document.pdf"</span><span class="p">)</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="c1">// Result: pdf</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -2000,14 +1811,14 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Java</label><label for="__tabbed_10_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="n">String</span><span class="w"> </span><span class="n">mimeType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">getMimeFromExtension</span><span class="p">(</span><span class="s">"pdf"</span><span class="p">);</span>
-<span class="c1">// Result: application/pdf</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">String</span><span class="w"> </span><span class="n">mimeType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">getMimeFromExtension</span><span class="p">(</span><span class="s">"pdf"</span><span class="p">);</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="c1">// Result: application/pdf</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">mimeType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">getMimeFromExtension</span><span class="p">(</span><span class="s">"pdf"</span><span class="p">)</span>
-<span class="c1">// Result: application/pdf</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">mimeType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">getMimeFromExtension</span><span class="p">(</span><span class="s">"pdf"</span><span class="p">)</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="c1">// Result: application/pdf</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -2016,12 +1827,12 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">Java</label><label for="__tabbed_11_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kt">boolean</span><span class="w"> </span><span class="n">supported</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">hasExtension</span><span class="p">(</span><span class="s">"pdf"</span><span class="p">);</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kt">boolean</span><span class="w"> </span><span class="n">supported</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">hasExtension</span><span class="p">(</span><span class="s">"pdf"</span><span class="p">);</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">supported</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">hasExtension</span><span class="p">(</span><span class="s">"pdf"</span><span class="p">)</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">supported</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">hasExtension</span><span class="p">(</span><span class="s">"pdf"</span><span class="p">)</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -2031,12 +1842,12 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">Java</label><label for="__tabbed_12_2">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kt">boolean</span><span class="w"> </span><span class="n">supported</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">hasMime</span><span class="p">(</span><span class="s">"application/pdf"</span><span class="p">);</span>
-</code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kt">boolean</span><span class="w"> </span><span class="n">supported</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">hasMime</span><span class="p">(</span><span class="s">"application/pdf"</span><span class="p">);</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">supported</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">hasMime</span><span class="p">(</span><span class="s">"application/pdf"</span><span class="p">)</span>
-</code></pre></div>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">supported</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TypeResolver</span><span class="p">.</span><span class="na">hasMime</span><span class="p">(</span><span class="s">"application/pdf"</span><span class="p">)</span>
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -2196,7 +2007,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.path", "content.code.copy", "content.tabs.link", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
