@@ -4,11 +4,9 @@ SimpleDownloader supports foreground service execution and built-in download not
 
 ## Foreground mode
 
-Enable foreground mode through the builder:
-
 === "Java"
 
-    ```java
+    ```java title="Enable foreground mode through the builder"
     SimpleDownloader downloader = SimpleDownloader.builder(context)
         .enableForeground(true)
         .build();
@@ -16,7 +14,7 @@ Enable foreground mode through the builder:
 
 === "Kotlin"
 
-    ```kotlin
+    ```kotlin title="Enable foreground mode through the builder"
     val downloader = SimpleDownloader.builder(context)
         .enableForeground(true)
         .build()
@@ -24,19 +22,17 @@ Enable foreground mode through the builder:
 
 Foreground mode automatically enables notifications.
 
-**Important:**
+!!! tip "Important"
 
-- Foreground mode cannot be enabled without notifications.
-- Notifications can be enabled without foreground mode.
-- Foreground mode requires the appropriate manifest permissions.
+    - Foreground mode cannot be enabled without notifications.
+    - Notifications can be enabled without foreground mode.
+    - Foreground mode requires the appropriate manifest permissions.
 
 See [Setup](../getting-started/installation-and-setup.md#Setup) for permission configuration.
 
 ## Enable notifications without foreground mode
 
-Notifications are disabled by default.
-
-You can enable them independently:
+Notifications are disabled by default. You can enable them independently:
 
 === "Java"
 
@@ -58,9 +54,7 @@ When notifications are enabled without a custom configuration, SimpleDownloader 
 
 ## Customize the default notification
 
-Use `DownloadNotification.getInstance()` to obtain a copy of the default notification configuration.
-
-You can then change only the options you need.
+Use `DownloadNotification.getInstance()` to obtain a copy of the default notification configuration. You can then change only the options you need.
 
 === "Java"
 
@@ -174,9 +168,7 @@ Pass your `DownloadNotification` instance to the downloader using `setNotificati
 
 ## Custom notification factory
 
-For more control over notification content, use `DownloadNotification.Factory`.
-
-Override only the notification methods you want to customize. Returning `null` uses the library's default notification.
+For more control over notification content, use `DownloadNotification.Factory`. Override only the notification methods you want to customize. Returning `null` uses the library's default notification.
 
 The factory provides four notification methods:
 
@@ -301,9 +293,7 @@ You can use the returned `PendingIntent` when building custom notification actio
 
 ## Notification thumbnails
 
-SimpleDownloader includes a built-in thumbnail system for supported file types.
-
-It can generate thumbnails for:
+SimpleDownloader includes a built-in thumbnail system for supported file types. It can generate thumbnails for:
 
 - Video files
 - Image files
@@ -311,46 +301,42 @@ It can generate thumbnails for:
 - APK files
 - PDF files
 
-You can also provide a thumbnail manually:
-
 === "Java"
 
-    ```java
+    ```java title="You can also provide a thumbnail manually"
     notification.setThumbnail(bitmap);
     ```
 
 === "Kotlin"
 
-    ```kotlin
+    ```kotlin title="You can also provide a thumbnail manually"
     notification.setThumbnail(bitmap)
     ```
 
-Control whether thumbnails are displayed:
 
 === "Java"
 
-    ```java
-    notification.setShowThumbnail(true);
+    ```java title="Control whether thumbnails are displayed"
+notification.setShowThumbnail(true);
     ```
 
 === "Kotlin"
 
-    ```kotlin
+    ```kotlin title="Control whether thumbnails are displayed"
     notification.setShowThumbnail(true)
     ```
 
-## Important notes
+!!! tip "Important notes"
 
-- Notifications are disabled by default.
-- Foreground mode automatically enables notifications.
-- Foreground mode cannot run without notifications.
-- Notifications can be enabled without foreground mode.
-- A custom `DownloadNotification` configuration is optional.
-- Without a custom configuration, the library uses its default notification configuration.
-- Returning `null` from a custom factory method uses the library's default notification for that method.
+    - Notifications are disabled by default.
+    - Foreground mode automatically enables notifications.
+    - Foreground mode cannot run without notifications.
+    - Notifications can be enabled without foreground mode.
+    - A custom `DownloadNotification` configuration is optional.
+    - Without a custom configuration, the library uses its default notification configuration.
+    - Returning `null` from a custom factory method uses the library's default notification for that method.
 
 ## Related documentation
-
 - [Installation and Setup](../getting-started/installation-and-setup.md)
 - [DownloadTask](download-task.md)
 - [Listeners and Callbacks](listeners-and-callbacks.md)
