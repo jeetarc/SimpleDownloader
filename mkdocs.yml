@@ -8,6 +8,8 @@ repo_name: jeetarc/SimpleDownloader
 docs_dir: docs
 site_dir: site
 
+copyright: Copyright (C) 2026 Jeet / Jeetarc. All rights reserved.
+
 theme:
   name: material
   language: en
