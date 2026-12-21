@@ -10,10 +10,19 @@ SimpleDownloader is an all-in-one Android file downloader library. It handles th
 
 **A simple API:**
 
-```java
-DownloadTask task = SimpleDownloader.getInstance(context)
-    .startDownload(DownloadRequest.from(folderPath, FileName.AUTO, fileUrl));
-```
+=== "Java"
+
+    ```java
+    DownloadTask task = SimpleDownloader.getInstance(context)
+        .startDownload(DownloadRequest.from(folderPath, FileName.AUTO, fileUrl));
+    ```
+
+=== "Kotlin"
+
+    ```kotlin
+    val task = SimpleDownloader.getInstance(context)
+        .startDownload(DownloadRequest.from(folderPath, FileName.AUTO, fileUrl))
+    ```
 
 **Screenshots:**
 
