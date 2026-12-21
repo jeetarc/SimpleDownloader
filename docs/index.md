@@ -43,26 +43,26 @@ SimpleDownloader is an all-in-one Android file downloader library. It handles th
 **Sample APK to test:**
 [SimpleDownloader-sample-1.1.0.apk](https://github.com/jeetarc/SimpleDownloader/releases/download/1.1.0/SimpleDownloader-1.1.0.apk)
 
-## Features
+!!! abstract "Features"
 
-- Multi-download management
-- Multiple downloads with queue and priority support
-- automatic download concurrency
-- Pause, resume, cancel, retry, remove, requeue, and force download
-- Resume using HTTP range requests
-- Network loss handling and Wi-Fi-only downloads
-- Task persistence and restoration with filters.
-- Complete built-in storage support for filesystem paths, SAF/document-tree output, and MediaStore output.
-- Built-in Subfolder support
-- Built-in file overwrite support
-- Automatic file name and MIME type resolution
-- Progress, speed, ETA, status, and lifecycle callbacks
-- Progress, completion, and error notifications with actions, thumbnails, customization and more.
-- Optional foreground execution
-- Custom OkHttpClient support
-- Custom task Comparator
-- RetryPolicy, timeouts, headers, cookies, checksums and many more
-- Minimum Android version: API 21
+    - Multi-download management
+    - Multiple downloads with queue and priority support
+    - automatic download concurrency
+    - Pause, resume, cancel, retry, remove, requeue, and force download
+    - Resume using HTTP range requests
+    - Network loss handling and Wi-Fi-only downloads
+    - Task persistence and restoration with filters.
+    - Complete built-in storage support for filesystem paths, SAF/document-tree output, and MediaStore output.
+    - Built-in Subfolder support
+    - Built-in file overwrite support
+    - Automatic file name and MIME type resolution
+    - Progress, speed, ETA, status, and lifecycle callbacks
+    - Progress, completion, and error notifications with actions, thumbnails, customization and more.
+    - Optional foreground execution
+    - Custom OkHttpClient support
+    - Custom task Comparator
+    - RetryPolicy, timeouts, headers, cookies, checksums and many more
+    - Minimum Android version: API 21
 
 ## Dependency
 
@@ -179,30 +179,30 @@ SimpleDownloader provides:
 
 Explore [Listeners and Callbacks](api-reference/listeners-and-callbacks.md) for complete instruction.
 
-!!! abstract "Getting Started"
-    - [Installation and Setup](getting-started/installation-and-setup.md)
-    - [Quick Start](getting-started/quick-start.md)
+## Getting Started
+- [Installation and Setup](getting-started/installation-and-setup.md)
+- [Quick Start](getting-started/quick-start.md)
 
-!!! abstract "API Documentation"
-    - [SimpleDownloader](api-reference/simple-downloader.md)
-    - [Download Request](api-reference/download-request.md)
-    - [Download Task](api-reference/download-task.md)
-    - [Listeners and Callbacks](api-reference/listeners-and-callbacks.md)
-    - [Queue and Concurrency](api-reference/queue-and-concurrency.md)
-    - [Restore Tasks and Database](api-reference/restore-tasks-and-database.md)
-    - [Retry Policy](api-reference/retry-policy.md)
-    - [Task Status and Priority](api-reference/task-status-and-priority.md)
-    - [Task Fields](api-reference/task-field.md)
-    - [Foreground and Notifications](api-reference/foreground-and-notifications.md)
-    - [Error Handling](api-reference/error-handling.md)
-    - [Custom HTTP Client](api-reference/custom-http-client.md)
-    - [Custom Task List Order](api-reference/custom-task-list-order.md)
-    - [File Name and MIME Type](api-reference/file-name-and-mime-type.md)
-    - [Authorization](api-reference/authorization.md)
-    - [Network](api-reference/network.md)
-    - [Checksums](api-reference/checksums.md)
-    - [Cleanup](api-reference/cleanup.md)
-    - [Utilities](api-reference/utilities.md)
+## API Documentation
+- [SimpleDownloader](api-reference/simple-downloader.md)
+- [Download Request](api-reference/download-request.md)
+- [Download Task](api-reference/download-task.md)
+- [Listeners and Callbacks](api-reference/listeners-and-callbacks.md)
+- [Queue and Concurrency](api-reference/queue-and-concurrency.md)
+- [Restore Tasks and Database](api-reference/restore-tasks-and-database.md)
+- [Retry Policy](api-reference/retry-policy.md)
+- [Task Status and Priority](api-reference/task-status-and-priority.md)
+- [Task Fields](api-reference/task-field.md)
+- [Foreground and Notifications](api-reference/foreground-and-notifications.md)
+- [Error Handling](api-reference/error-handling.md)
+- [Custom HTTP Client](api-reference/custom-http-client.md)
+- [Custom Task List Order](api-reference/custom-task-list-order.md)
+- [File Name and MIME Type](api-reference/file-name-and-mime-type.md)
+- [Authorization](api-reference/authorization.md)
+- [Network](api-reference/network.md)
+- [Checksums](api-reference/checksums.md)
+- [Cleanup](api-reference/cleanup.md)
+- [Utilities](api-reference/utilities.md)
 
 ## Support
 
