@@ -322,7 +322,7 @@
 
     See [Listeners and Callbacks](api-reference/listeners-and-callbacks.md) for callback details and examples.
 
-    ??? question "24. What is a subfolder, and how do I use it?"
+??? question "24. What is a subfolder, and how do I use it?"
     A subfolder allows you to download files inside a sub-folder in the selected output directly, instead of saving everything directly in the selected directory.
 
     You can set a subfolder using `.setSubFolder("folderName")` when building a `DownloadRequest`.
