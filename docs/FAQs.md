@@ -332,7 +332,7 @@
         ```java
         DownloadRequest request = DownloadRequest.builder()
             .setOutput(folderPath, FileName.AUTO)
-            .setSubFolder("MyDownloads/Documents")
+            .setSubFolder("Movies")
             .setFileUrl(fileUrl)
             .build();
         ```
@@ -342,7 +342,7 @@
         ```kotlin
         val request = DownloadRequest.builder()
             .setOutput(folderPath, FileName.AUTO)
-            .setSubFolder("MyDownloads/Documents")
+            .setSubFolder("Movies")
             .setFileUrl(fileUrl)
             .build()
         ```
@@ -351,5 +351,59 @@
 
     See [Download Request](api-reference/download-request.md) for more details about output locations and request configuration.
 
-??? question "25. Where can I get help or report issues?"
+??? question "25. Can I create multiple downloader instances with different configurations or profiles?"
+    Yes. You can create multiple independent `SimpleDownloader` instances, each with its own configuration and download tasks.
+
+    Useful when different sections of your app need different download settings.
+
+    **Java:**
+
+    ```java
+    SimpleDownloader mediaDownloader = new SimpleDownloader.Builder(context)
+        .setOwnerId("media")
+        .setMaxConcurrent(3)
+        .setRetryCount(3)
+        .build();
+
+    SimpleDownloader updateDownloader = new SimpleDownloader.Builder(context)
+        .setOwnerId("update")
+        .setMaxConcurrent(1)
+        .setRetryCount(2)
+        .build();
+    ```
+
+    **Kotlin:**
+
+    ```kotlin
+    val mediaDownloader = SimpleDownloader.Builder(context)
+        .setOwnerId("media")
+        .setMaxConcurrent(3)
+        .setRetryCount(3)
+        .build()
+
+    val updateDownloader = SimpleDownloader.Builder(context)
+        .setOwnerId("update")
+        .setMaxConcurrent(1)
+        .setRetryCount(2)
+        .build()
+    ```
+
+    See [SimpleDownloader](api-reference/simple-downloader.md) for details.
+
+??? question "26. What is ownerId?"
+    `ownerId` is an identifier used to maintain separate download profiles within your application.
+
+    For example, you can use different owner IDs for different sections of your app:
+
+    - `"media"` for media downloads.
+    - `"documents"` for document downloads.
+    - `"update"` for update downloads.
+
+    Set the owner ID using `.setOwnerId()` when creating a downloader instance.
+
+    Tasks restored by a downloader belong to its configured owner ID. The default instance obtained through `SimpleDownloader.getInstance(context)` or `SimpleDownloader.Builder` configurations without explicitly setting the owner Id uses `"default_owner"` as a ID internally.
+
+    See [SimpleDownloader](api-reference/simple-downloader.md) and [Restore Tasks and Database](api-reference/restore-tasks-and-database.md) for details.
+
+??? question "27. Where can I get help or report issues?"
     Open an issue on the [GitHub Issues page](https://github.com/jeetarc/SimpleDownloader/issues).
