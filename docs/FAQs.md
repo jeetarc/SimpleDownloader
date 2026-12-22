@@ -365,10 +365,10 @@
             .setRetryCount(3)
             .build();
 
-        SimpleDownloader documentDownloader = new SimpleDownloader.Builder(context)
-            .setOwnerId("documents")
-            .setMaxConcurrent(2)
-            .setRetryCount(5)
+        SimpleDownloader updateDownloader = new SimpleDownloader.Builder(context)
+            .setOwnerId("update")
+            .setMaxConcurrent(1)
+            .setRetryCount(2)
             .build();
         ```
 
@@ -381,10 +381,10 @@
             .setRetryCount(3)
             .build()
 
-        val documentDownloader = SimpleDownloader.Builder(context)
-            .setOwnerId("documents")
-            .setMaxConcurrent(2)
-            .setRetryCount(5)
+        val updateDownloader = SimpleDownloader.Builder(context)
+            .setOwnerId("update")
+            .setMaxConcurrent(1)
+            .setRetryCount(2)
             .build()
         ```
 
