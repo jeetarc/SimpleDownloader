@@ -82,7 +82,7 @@ SimpleDownloader is an all-in-one Android file downloader library. It handles th
     ```
 For complete setup instructions, see the [Installation and Setup](getting-started/installation-and-setup.md) guide.
 
-## API Reference
+## Core Classes
 
 ### SimpleDownloader
 
@@ -182,7 +182,7 @@ Explore [Listeners and Callbacks](api-reference/listeners-and-callbacks.md) for 
 - [Installation and Setup](getting-started/installation-and-setup.md)
 - [Quick Start](getting-started/quick-start.md)
 
-## API Documentation
+## API Reference
 - [SimpleDownloader](api-reference/simple-downloader.md)
 - [Download Request](api-reference/download-request.md)
 - [Download Task](api-reference/download-task.md)
@@ -212,4 +212,4 @@ Found a problem or have a suggestion? Open an issue:
   <img src="https://raw.githubusercontent.com/jeetarc/SimpleDownloader/refs/heads/main/assets/SimpleDownloader-logo-rounded-512x512px.png" style="width: 25%;" />
 </p>
 
-*SimpleDownloader is distributed under the [Apache-2.0 License](apache-license.md).*
+*SimpleDownloader is under the [Apache-2.0 License](apache-license.md).*
