@@ -390,7 +390,7 @@
 
     See [SimpleDownloader](api-reference/simple-downloader.md) for details.
 
-??? question "26. What is ownerId?"
+??? question "26. What is owner ID?"
     `ownerId` is an identifier used to maintain separate download profiles within your application.
 
     For example, you can use different owner IDs for different sections of your app:
