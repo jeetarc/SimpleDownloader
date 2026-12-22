@@ -21,7 +21,7 @@
 
     See [Quick Start](getting-started/quick-start.md) for a complete working example and [Download Request](api-reference/download-request.md) for available request options.
 
-!!! question "4. What permissions do I need?"
+??? question "4. What permissions do I need?"
     - **Notifications** (Android 13+): `POST_NOTIFICATIONS` and request at runtime.
     - **Foreground service**: `FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_DATA_SYNC`.
     - **Traditional filesystem paths**: `WRITE_EXTERNAL_STORAGE` / `READ_EXTERNAL_STORAGE` (request at runtime where required).
