@@ -1659,7 +1659,7 @@
 <div class="tabbed-block">
 <div class="language-java highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">DownloadRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="p">.</span><span class="na">setOutput</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">AUTO</span><span class="p">)</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setSubFolder</span><span class="p">(</span><span class="s">"MyDownloads/Documents"</span><span class="p">)</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setSubFolder</span><span class="p">(</span><span class="s">"Movies"</span><span class="p">)</span>
 </span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="p">.</span><span class="na">setFileUrl</span><span class="p">(</span><span class="n">fileUrl</span><span class="p">)</span>
 </span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
 </span></code></pre></div>
@@ -1667,7 +1667,7 @@
 <div class="tabbed-block">
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadRequest</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="p">.</span><span class="na">setOutput</span><span class="p">(</span><span class="n">folderPath</span><span class="p">,</span><span class="w"> </span><span class="n">FileName</span><span class="p">.</span><span class="na">AUTO</span><span class="p">)</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setSubFolder</span><span class="p">(</span><span class="s">"MyDownloads/Documents"</span><span class="p">)</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setSubFolder</span><span class="p">(</span><span class="s">"Movies"</span><span class="p">)</span>
 </span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="p">.</span><span class="na">setFileUrl</span><span class="p">(</span><span class="n">fileUrl</span><span class="p">)</span>
 </span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
 </span></code></pre></div>
@@ -1678,7 +1678,58 @@
 <p>See <a href="../api-reference/download-request/">Download Request</a> for more details about output locations and request configuration.</p>
 </details>
 <details class="question">
-<summary>25. Where can I get help or report issues?</summary>
+<summary>25. Can I create multiple downloader instances with different configurations or profiles?</summary>
+<p>Yes. You can create multiple independent <code>SimpleDownloader</code> instances, each with its own configuration and download tasks.</p>
+<p>Useful when different sections of your app need different download settings.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Java</label><label for="__tabbed_8_2">Kotlin</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-java highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">SimpleDownloader</span><span class="w"> </span><span class="n">mediaDownloader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SimpleDownloader</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="p">.</span><span class="na">setOwnerId</span><span class="p">(</span><span class="s">"media"</span><span class="p">)</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setMaxConcurrent</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="p">.</span><span class="na">setRetryCount</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="n">SimpleDownloader</span><span class="w"> </span><span class="n">updateDownloader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SimpleDownloader</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">    </span><span class="p">.</span><span class="na">setOwnerId</span><span class="p">(</span><span class="s">"update"</span><span class="p">)</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">    </span><span class="p">.</span><span class="na">setMaxConcurrent</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">    </span><span class="p">.</span><span class="na">setRetryCount</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">mediaDownloader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SimpleDownloader</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="p">.</span><span class="na">setOwnerId</span><span class="p">(</span><span class="s">"media"</span><span class="p">)</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="p">.</span><span class="na">setMaxConcurrent</span><span class="p">(</span><span class="m">3</span><span class="p">)</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="p">.</span><span class="na">setRetryCount</span><span class="p">(</span><span class="m">3</span><span class="p">)</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="kd">val</span><span class="w"> </span><span class="nv">updateDownloader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SimpleDownloader</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">    </span><span class="p">.</span><span class="na">setOwnerId</span><span class="p">(</span><span class="s">"update"</span><span class="p">)</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">    </span><span class="p">.</span><span class="na">setMaxConcurrent</span><span class="p">(</span><span class="m">1</span><span class="p">)</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">    </span><span class="p">.</span><span class="na">setRetryCount</span><span class="p">(</span><span class="m">2</span><span class="p">)</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>See <a href="../api-reference/simple-downloader/">SimpleDownloader</a> for details.</p>
+</details>
+<details class="question">
+<summary>26. What is ownerId?</summary>
+<p><code>ownerId</code> is an identifier used to maintain separate download profiles within your application.</p>
+<p>For example, you can use different owner IDs for different sections of your app:</p>
+<ul>
+<li><code>"media"</code> for media downloads.</li>
+<li><code>"documents"</code> for document downloads.</li>
+<li><code>"update"</code> for update downloads.</li>
+</ul>
+<p>Set the owner ID using <code>.setOwnerId()</code> when creating a downloader instance.</p>
+<p>Tasks restored by a downloader belong to its configured owner ID. The default instance obtained through <code>SimpleDownloader.getInstance(context)</code> or <code>SimpleDownloader.Builder</code> configurations without explicitly setting the owner Id uses <code>"default_owner"</code> as a ID internally.</p>
+<p>See <a href="../api-reference/simple-downloader/">SimpleDownloader</a> and <a href="../api-reference/restore-tasks-and-database/">Restore Tasks and Database</a> for details.</p>
+</details>
+<details class="question">
+<summary>27. Where can I get help or report issues?</summary>
 <p>Open an issue on the <a href="https://github.com/jeetarc/SimpleDownloader/issues">GitHub Issues page</a>.</p>
 </details>
 
