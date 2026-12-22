@@ -356,37 +356,37 @@
 
     Useful when different sections of your app need different download settings.
 
-    **Java:**
+    === "Java"
 
-    ```java
-    SimpleDownloader mediaDownloader = new SimpleDownloader.Builder(context)
-        .setOwnerId("media")
-        .setMaxConcurrent(3)
-        .setRetryCount(3)
-        .build();
+        ```java
+        SimpleDownloader mediaDownloader = new SimpleDownloader.Builder(context)
+            .setOwnerId("media")
+            .setMaxConcurrent(3)
+            .setRetryCount(3)
+            .build();
 
-    SimpleDownloader updateDownloader = new SimpleDownloader.Builder(context)
-        .setOwnerId("update")
-        .setMaxConcurrent(1)
-        .setRetryCount(2)
-        .build();
-    ```
+        SimpleDownloader documentDownloader = new SimpleDownloader.Builder(context)
+            .setOwnerId("documents")
+            .setMaxConcurrent(2)
+            .setRetryCount(5)
+            .build();
+        ```
 
-    **Kotlin:**
+    === "Kotlin"
 
-    ```kotlin
-    val mediaDownloader = SimpleDownloader.Builder(context)
-        .setOwnerId("media")
-        .setMaxConcurrent(3)
-        .setRetryCount(3)
-        .build()
+        ```kotlin
+        val mediaDownloader = SimpleDownloader.Builder(context)
+            .setOwnerId("media")
+            .setMaxConcurrent(3)
+            .setRetryCount(3)
+            .build()
 
-    val updateDownloader = SimpleDownloader.Builder(context)
-        .setOwnerId("update")
-        .setMaxConcurrent(1)
-        .setRetryCount(2)
-        .build()
-    ```
+        val documentDownloader = SimpleDownloader.Builder(context)
+            .setOwnerId("documents")
+            .setMaxConcurrent(2)
+            .setRetryCount(5)
+            .build()
+        ```
 
     See [SimpleDownloader](api-reference/simple-downloader.md) for details.
 
