@@ -117,7 +117,7 @@ The builder allows you to configure the downloader before creating the instance.
 
 `ownerId` is an identifier used to maintain separate download profiles within your application.
 
-    For example, you can use different owner IDs for different sections of your app:
+For example, you can use different owner IDs for different sections of your app:
 
 - `"media"` for media downloads.
 - `"documents"` for document downloads.
